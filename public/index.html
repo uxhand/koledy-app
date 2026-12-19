@@ -567,7 +567,7 @@ function ibtn(icon,text,cls,fn,after){
 }
 function navRow(){
   const r=el("div","row eq");
-  r.append(ibtn("left","Poprzednia",null,()=>stepSong(-1)),ibtn("shuffle","Losuj",null,randomSong),ibtn("right","Następna",null,()=>stepSong(1),true));
+  r.append(ibtn("left","Poprzednia",null,()=>stepSong(-1)),ibtn("shuffle","Losuj",null,randomSong),ibtn("right","Następna",null,()=>stepSong(1)));
   return r;
 }
 function renderLibrary(){
