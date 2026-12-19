@@ -22,42 +22,7 @@ Na [C]Ciebie [G]króle, prorocy
 Cze[D]kali, a Tyś tej [G]nocy
 Nam się [D]obja[G]wił
 Nam się [D]obja[G]wił`.split("\n")},
-{id:"b",t:"Bóg się rodzi",k:"Am",l:`#1 zwr.
-[Am]Bóg się rodzi, [E]moc truchleje
-[Am]Pan niebiosów [E]obnażony
-[Am]Ogień krzepnie, [Dm]blask ciemnieje
-[E]Ma granice [Am]Nieskończony
-[Am]Wzgardzony, okryty [E]chwałą
-[Am]Śmiertelny Król nad [E]wiekami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#2 zwr.
-[Am]Cóż masz, Niebo, [E]nad ziemiany?
-[Am]Bóg porzucił [E]szczęście twoje
-[Am]Wszedł między lud [Dm]ukochany
-[E]Dzieląc z nim trudy i [Am]znoje
-[Am]Niemało cierpiał, [E]niemało
-[Am]Żeśmy byli winni [E]sami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#3 zwr.
-[Am]W nędznej szopie [E]urodzony
-[Am]Żłób Mu za kolebkę [E]dano!
-[Am]Cóż jest, czym był [Dm]otoczony?
-[E]Bydło, pasterze i [Am]siano
-[Am]Ubodzy, was to [E]spotkało
-[Am]Witać Go przed [E]bogaczami!
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#4 zwr.
-[Am]Podnieś rękę, [E]Boże Dziecię!
-[Am]Błogosław ojczyznę [E]miłą
-[Am]W dobrych radach, w [Dm]dobrym bycie
-[E]Wspieraj jej siłę swą [Am]siłą
-[Am]Dom nasz i majętność [E]całą
-[Am]I wszystkie wioski z [E]miastami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami`.split("\n")},
+{id:"b",t:"Bóg się rodzi",k:"C",l:["#1 zwr.","[C]Bóg się rodzi, [F]moc truchleje: [C]Pan niebiosów ob[G]nażony,","[C]Ogień krzepnie, [F]blask ciemnieje, [C]ma granice Nie[G]skończony;","[G]Wzgardzony, o[C]kryty chwałą, [F]śmiertelny Król [C]nad wiekami","[F]A Słowo Cia[C]łem się stało [F]i mieszkało [G]między [C]nami.","#2 zwr.","[C]Cóż masz niebo, [F]nad ziemiany? [C]Bóg porzucił [G]szczęście Swoje,","[C]Wszedł między lud u[F]kochany, [C]dzieląc z nim trudy i [G]znoje,","[G]Niemało cierpiał, [C]niemało, [F]żeśmy byli winni [C]sami","[F]A Słowo Cia[C]łem się stało [F]i mieszkało [G]między [C]nami.","#3 zwr.","[C]W nędznej szopie [F]urodzony, [C]Żłób Mu za kolebkę [G]dano!","[C]Cóż jest, czym był [F]otoczony? Byd[C]ło, pasterze i [G]siano.","[G]Ubodzy, was to [C]spotkało, [F]Witać Go przed boga[C]czami,","[F]A Słowo cia[C]łem się stało, [F]i mieszkało [G]między [C]nami.","#4 zwr.","[C]Potem i króle [F]widziani, [C]Cisną się między pro[G]stotą,","[C]Niosąc dary Panu w [F]dani: [C]Mirrę, kadzidło i [G]złoto.","[G]Bóstwo to razem [C]zmieszało, [F]Z wieśniaczymi ofia[C]rami,","[F]A Słowo cia[C]łem się stało, [F]i mieszkało [G]między [C]nami."]},
 {id:"c",t:"Lulajże, Jezuniu",k:"D",l:`#1 zwr.
 [D]Lulajże, Jezuniu, [G]moja [A]perełko
 [D]Lulaj, ulubione [G]me [A]pieścidełko
@@ -457,3 +422,5 @@ for(const song of K){
  for(const verse of extra.split(/(?=^#\d)/m).filter(Boolean)){song.l.push(...verse.trim().split("\n"),...refrain)}
  song.harmony.coverage="minimum trzy zwrotki";
 }
+
+Object.assign(K.find(s=>s.id==="b").harmony,{source:"Obraz dostarczony przez użytkownika",status:"transcribed",coverage:"4 zwrotki"});
