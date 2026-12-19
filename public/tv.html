@@ -47,7 +47,10 @@ function showJoin(msg){
 }
 showJoin();
 
-const ably=new Ably.Realtime({authUrl:"/api/ably-token"});
+const ably=new Ably.Realticonst ably = AblyPubSub.createClient({
+  authUrl: "/api/ably-token",
+  clientId: "koledy-tv"
+});me({authUrl:"/api/ably-token"});
 const ch=ably.channels.get("koledy:"+code);
 ch.subscribe("tv",m=>{
   const d=m.data;
