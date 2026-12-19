@@ -360,7 +360,26 @@ function startScroll(){
   if(y<=endY)y=y0;
   playing=true;last=performance.now();raf=requestAnimationFrame(tick);
 }
+let keepScreen=false,wakeLock=null,wakePending=false;
+async function requestScreenWake(){
+  if(!keepScreen||wakeLock||wakePending||document.visibilityState!=="visible"||!navigator.wakeLock)return;
+  wakePending=true;
+  try{
+    const lock=await navigator.wakeLock.request("screen");
+    if(!keepScreen||document.visibilityState!=="visible"){await lock.release();return}
+    wakeLock=lock;
+    lock.addEventListener("release",()=>{if(wakeLock===lock)wakeLock=null});
+  }catch(e){console.warn("Screen wake lock unavailable",e)}
+  finally{wakePending=false}
+}
+function releaseScreenWake(){
+  keepScreen=false;
+  const lock=wakeLock;wakeLock=null;
+  if(lock)lock.release().catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")requestScreenWake()});
 function stopAll(reset){
+  releaseScreenWake();
   playing=false;counting=false;held=false;ov.className="ov";cancelAnimationFrame(raf);stopClicks();
   ov.textContent="";dots.forEach(d=>d.classList.remove("on"));
   if(reset){y=y0;apply()}
@@ -368,6 +387,7 @@ function stopAll(reset){
 function start(){
   if(playing||counting||held)return;
   stopAll(true);
+  keepScreen=true;requestScreenWake();
   if(intro){held=true;ov.className="ov s";ov.textContent="Wstęp";startClicks(Infinity,-1,null);return}
   const go=()=>{counting=false;ov.textContent="";if(!metro)dots.forEach(d=>d.classList.remove("on"));startScroll()};
   if(nabij){counting=true;startClicks(Infinity,beats*2,go)}
