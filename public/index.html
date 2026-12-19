@@ -629,7 +629,7 @@ function renderPilot(){
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const meter=el("div","row eq");
   for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
-  c2.append(r5,r4,tb,el("span","lbl","Metrum"),meter,speedBox(),soundBox(),d);
+  c2.append(speedBox(),r5,r4,tb,el("span","lbl","Metrum"),meter,soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
   kv.append(el("span","lbl","Tonacja"),el("div","ttl",tr(song.k,pol)+(pol?" ("+(pol>0?"+":"")+pol+")":"")));
