@@ -446,7 +446,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=beats===2?3:2;renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -595,7 +595,22 @@ function renderPilot(){
   const m=ibtn("vol","CLICK",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
   const wi=ibtn("pause","Wstęp",null,toggleIntro);wi.setAttribute("aria-pressed",String(intro));ui.intro=wi;
   
-  const bd=btn("REF x2",null,()=>{dbl=!dbl;renderTV();renderPilot()});
+  const bd=btn("REF x2",null,()=>{
+    // Preserve the line currently at the reading position, including its pixel offset.
+    const keys=(repeat)=>blocks(song.l).flatMap((b,bi)=>Array.from({length:repeat&&isRef("#"+b.label)?2:1},(_,ri)=>b.lines.map((_,li)=>bi+":"+ri+":"+li)).flat());
+    const before=keys(dbl);
+    let anchor=0;
+    for(let i=0;i<lines.length;i++){if(lines[i].offsetTop+y<=readY)anchor=i;else break}
+    const offset=lines[anchor]?lines[anchor].offsetTop+y:0;
+    const key=before[anchor];
+    dbl=!dbl;
+    renderTV();
+    const after=keys(dbl);
+    let target=after.indexOf(key);
+    if(target<0&&key)target=after.indexOf(key.replace(/:1:/,":0:"));
+    if(target>=0&&lines[target]){y=offset-lines[target].offsetTop;apply()}
+    renderPilot();
+  });
   bd.setAttribute("aria-pressed",String(dbl));bd.setAttribute("aria-label","Podwójny refren");bd.title="Podwójny refren";
   if(!hasRef(song)){bd.disabled=true;bd.title="Ta kolęda nie ma refrenu"}
   r5.append(nb,m,bd);
@@ -611,7 +626,7 @@ function renderPilot(){
   tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const meter=el("div","row eq");
-  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
+  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;if(n===2)bpl=3;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
   c2.append(r5,r4,tb,el("span","lbl","Metrum"),meter,speedBox(),soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
