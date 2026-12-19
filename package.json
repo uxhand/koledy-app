@@ -1,7 +1,1 @@
-{
-  "name": "koledy",
-  "private": true,
-  "dependencies": {
-    "ably": "^2.0.0"
-  }
-}
+"ably": "^2.0.0"
