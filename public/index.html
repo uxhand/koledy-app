@@ -133,115 +133,8 @@ button{touch-action:manipulation;min-width:0}
 </div>
 <div id="pilot"></div>
 </main>
+<script src="/data/songs.js"></script>
 <script>
-const R=`[D]Lulajże, Jezuniu, [G]lulajże, [A]lulaj
-[D]A Ty Go, Matulu, [G]w płaczu [A]utulaj`;
-const K=[
-{id:"a",t:"Wśród nocnej ciszy",k:"G",l:`#1 zwr.
-[G]Wśród nocnej [D]ciszy głos się roz[G]chodzi
-[G]Wstańcie, pasterze, [D]Bóg się wam [G]rodzi
-Czym [C]prędzej się [G]wybierajcie
-Do Be[D]tlejem po[G]spieszajcie
-Przywi[D]tać [G]Pana
-Przywi[D]tać [G]Pana
-#2 zwr.
-[G]Poszli, znaleźli [D]Dzieciątko w [G]żłobie
-[G]Z wszystkimi znaki [D]danymi [G]sobie
-Jako [C]Bogu cześć [G]Mu dali
-A wi[D]tając zawo[G]łali
-Z wielkiej [D]rado[G]ści
-Z wielkiej [D]rado[G]ści
-#3 zwr.
-[G]Ach, witaj, Zbawco, [D]z dawna żą[G]dany
-[G]Wiele tysięcy [D]lat wyglą[G]dany
-Na [C]Ciebie [G]króle, prorocy
-Cze[D]kali, a Tyś tej [G]nocy
-Nam się [D]obja[G]wił
-Nam się [D]obja[G]wił`.split("\n")},
-{id:"b",t:"Bóg się rodzi",k:"Am",l:`#1 zwr.
-[Am]Bóg się rodzi, [E]moc truchleje
-[Am]Pan niebiosów [E]obnażony
-[Am]Ogień krzepnie, [Dm]blask ciemnieje
-[E]Ma granice [Am]Nieskończony
-[Am]Wzgardzony, okryty [E]chwałą
-[Am]Śmiertelny Król nad [E]wiekami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#2 zwr.
-[Am]Cóż masz, Niebo, [E]nad ziemiany?
-[Am]Bóg porzucił [E]szczęście twoje
-[Am]Wszedł między lud [Dm]ukochany
-[E]Dzieląc z nim trudy i [Am]znoje
-[Am]Niemało cierpiał, [E]niemało
-[Am]Żeśmy byli winni [E]sami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#3 zwr.
-[Am]W nędznej szopie [E]urodzony
-[Am]Żłób Mu za kolebkę [E]dano!
-[Am]Cóż jest, czym był [Dm]otoczony?
-[E]Bydło, pasterze i [Am]siano
-[Am]Ubodzy, was to [E]spotkało
-[Am]Witać Go przed [E]bogaczami!
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#4 zwr.
-[Am]Podnieś rękę, [E]Boże Dziecię!
-[Am]Błogosław ojczyznę [E]miłą
-[Am]W dobrych radach, w [Dm]dobrym bycie
-[E]Wspieraj jej siłę swą [Am]siłą
-[Am]Dom nasz i majętność [E]całą
-[Am]I wszystkie wioski z [E]miastami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami`.split("\n")},
-{id:"c",t:"Lulajże, Jezuniu",k:"D",l:`#1 zwr.
-[D]Lulajże, Jezuniu, [G]moja [A]perełko
-[D]Lulaj, ulubione [G]me [A]pieścidełko
-#Refren
-${R}
-#2 zwr.
-[D]Zamknijże znużone [G]płaczem po[A]wieczki
-[D]Utulże zemdlone [G]łkaniem u[A]steczki
-#Refren
-${R}
-#3 zwr.
-[D]Lulajże, piękniuchny [G]nasz Anio[A]łeczku
-[D]Lulajże, wdzięczniuchny [G]świata Kwia[A]teczku
-#Refren
-${R}
-#4 zwr.
-[D]Lulajże, różyczko [G]najozdo[A]bniejsza
-[D]Lulajże, lilijko [G]najprzyjem[A]niejsza
-#Refren
-${R}
-#5 zwr.
-[D]Lulajże, przyjemna [G]oczom gwiaz[A]deczko
-[D]Lulajże, najśliczniejsze [G]świata sło[A]neczko
-#Refren
-${R}`.split("\n")},
-{id:"d",t:"Dzisiaj w Betlejem",k:"D",l:`#1 zwr.
-[D]Dzisiaj w Betlejem, dzisiaj w [A]Betlejem wesoła no[D]wina,
-[D]Że Panna czysta, że Panna [A]czysta porodziła [D]Syna.
-#Refren
-[D]Chrystus się rodzi, [A]nas oswobodzi
-[D]Anieli grają, [A]króle witają
-[D]Pasterze śpiewają, [A]bydlęta klękają
-[D]Cuda, cuda [A]ogłaszają!`.split("\n")},
-{id:"e",t:"Ach, ubogi żłobie",k:"C",l:`#1 zwr.
-[C]Ach ubogi [Am]żłobie,
-[C]cóż ja widzę w [G]tobie?
-[C]Droższy widok, niż ma [F]niebo,
-w [G]maleńkiej [C]Osobie.
-[C]Droższy widok, niż ma [F]niebo,
-w [G]maleńkiej [C]Osobie.
-#2 zwr.
-[C]Zbawicielu [Am]drogi,
-[C]takżeś to u[G]bogi?
-[C]Zamieniłeś chwałę [F]nieba
-na [G]nędzne [C]barłogi.
-[C]Zamieniłeś chwałę [F]nieba
-na [G]nędzne [C]barłogi.`.split("\n")}
-];
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
 const SF=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","H"];
@@ -258,6 +151,19 @@ let connected=false,cur="",pol=0,bpm=90,beats=4,bpl=2;
 let q="",libOpen=true,dbl=false;
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
 let playing=false,counting=false,metro=false,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
+const storageKey="koledy-song-settings-v2";
+let savedSongs={};
+try{savedSongs=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{}
+const originalLines=new Map(K.map(s=>[s.id,s.l.slice()]));
+for(const song of K){
+ const saved=savedSongs[song.id];
+ if(saved&&Array.isArray(saved.lines)&&saved.lines.length===song.l.length&&saved.lines.every(x=>typeof x==="string"&&x.length<2000))song.l=saved.lines.slice();
+}
+function saveSong(){
+ const song=K.find(s=>s.id===cur);if(!song)return;
+ savedSongs[song.id]={lines:song.l.slice(),bpm,beats};
+ try{localStorage.setItem(storageKey,JSON.stringify(savedSongs))}catch{const b=document.getElementById("status");b.hidden=false;b.textContent="Nie udało się zapisać ustawień na tym urządzeniu."}
+}
 let lines=[],readY=0,y0=0,step=1,endY=0,dots=[],ui={};
 
 function measure(){
@@ -382,7 +288,7 @@ function startClicks(total,after,fn){
     if(bt>=total){clearInterval(timer);timer=null}
   },25);
 }
-function setBpm(v){bpm=Math.min(200,Math.max(20,Math.round(v)));if(ui.bpm)ui.bpm.textContent=bpm}
+function setBpm(v){bpm=Math.min(200,Math.max(20,Math.round(v)));if(ui.bpm)ui.bpm.textContent=bpm;saveSong()}
 function tap(){
   const t=performance.now();
   if(taps.length&&t-taps[taps.length-1]>2000)taps=[];
@@ -457,10 +363,10 @@ function mutate(fn){
   const before=s.l[pos.li];
   s.l[pos.li]=build(p.t,p.c);
   syncRefrain(s.l,pos.li);
-  renderTV();renderPilot();
+  saveSong();renderTV();renderPilot();
 }
 function setChord(ch){if(!pos){renderPilot();return}mutate(c=>{c[pos.i]=tr(ch,-pol)})}
-function undo(){if(!hist.length)return;songNow().l=JSON.parse(hist.pop());renderTV();renderPilot()}
+function undo(){if(!hist.length)return;songNow().l=JSON.parse(hist.pop());saveSong();renderTV();renderPilot()}
 function renderEdit(song){
   const host=el("div","card");pi.append(host);
   host.append(el("p",null,"Tryb edycji. Dotknij litery, przed którą ma stać akord."));
@@ -498,7 +404,7 @@ function renderEdit(song){
   ri.append(inp,btn("Wstaw",null,ok));
   const ra=el("div","row"),del=btn("Usuń akord",null,()=>mutate(c=>{delete c[pos.i]})),un=btn("Cofnij",null,undo);
   del.disabled=!now;un.disabled=!hist.length;
-  ra.append(del,un,btn("Gotowe","go",()=>toggleEdit(false)));
+  ra.append(del,un,btn("Przywróć oryginał",null,()=>{if(confirm("Przywrócić akordy z biblioteki?")){song.l=originalLines.get(song.id).slice();pos=null;hist=[];saveSong();renderTV();renderPilot()}}),btn("Gotowe","go",()=>toggleEdit(false)));
   pn.append(rn,rk,ri,ra);pi.append(pn);
 }
 
@@ -540,7 +446,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -589,9 +495,9 @@ function renderLibrary(){
     if(!res.length){list.append(el("p",null,"Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu."));return}
     res.forEach(s=>{
       const b=el("button","song");
-      b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+plain(s).slice(0,40)+"…"));
+      b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+s.meter.join("/")+" · "+s.bpm+" BPM · harmonizacja do weryfikacji"));
       b.setAttribute("aria-pressed",String(s.id===cur));
-      b.onclick=()=>{stopAll(true);cur=s.id;pol=0;libOpen=false;renderTV(true);renderPilot()};
+      b.onclick=()=>goSong(s);
       list.append(b);
     });
   };
@@ -704,7 +610,9 @@ function renderPilot(){
   pm.append(mi,pl);st.append(bv,pm);
   tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
-  c2.append(r5,r4,tb,speedBox(),soundBox(),d);
+  const meter=el("div","row eq");
+  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
+  c2.append(r5,r4,tb,el("span","lbl","Metrum"),meter,speedBox(),soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
   kv.append(el("span","lbl","Tonacja"),el("div","ttl",tr(song.k,pol)+(pol?" ("+(pol>0?"+":"")+pol+")":"")));
