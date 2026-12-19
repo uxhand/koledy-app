@@ -111,6 +111,33 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .panel input[aria-invalid="true"]{border-color:#c0392b}
 .banner{margin:10px 0 0;padding:10px 14px;border:1px solid #c0392b;border-radius:14px;background:var(--card);color:var(--fg)}
 .banner[hidden]{display:none}
+/* V2: stable mobile controls */
+*,*::before,*::after{box-sizing:border-box}
+button{touch-action:manipulation;min-width:0}
+.grid3>button,.row.eq>button{min-width:0;gap:4px;padding:6px 3px;font-size:clamp(12px,3.5vw,16px);height:64px;flex-direction:column;white-space:nowrap}
+.grid3>button svg,.row.eq>button svg{width:18px;height:18px}
+.tempo>*{min-width:0;height:112px}
+.tap,.sw-txt{font-size:clamp(12px,3.4vw,16px)}
+.stopbtn{background:#84333d;color:white;border-color:#c45c66}
+.stopbtn:active,.stopbtn.flash{background:#e14c56;color:white;box-shadow:0 0 0 3px #e14c5655}
+@media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
+@media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
+
+#sc .tag:not(:first-of-type){margin-top:1.2em}
+#tv{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#tv.dragging{cursor:grabbing}
+.songrow{display:flex;align-items:stretch;gap:8px;min-width:0;margin-bottom:8px}
+.songrow .song{flex:1;min-width:0;width:auto;margin:0}
+button.favheart{flex:0 0 48px;min-width:48px;font-size:25px;line-height:1;color:var(--muted);padding:0}
+button.favheart[aria-pressed="true"]{color:#d34b60}
+.favfilter{width:100%;margin-bottom:8px}
+.songrow .favheart{margin:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.hd.selectedsong{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+.selectedsong .songactions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.selectedsong .songactions .favheart{flex:none;width:48px;height:40px;min-height:40px;margin:0}
+.selectedsong .songactions .sm{white-space:nowrap;margin:0}
+.selectedsong .ttl{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -122,115 +149,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 </div>
 <div id="pilot"></div>
 </main>
+<script src="/data/songs.js"></script>
 <script>
-const R=`[D]Lulajże, Jezuniu, [G]lulajże, [A]lulaj
-[D]A Ty Go, Matulu, [G]w płaczu [A]utulaj`;
-const K=[
-{id:"a",t:"Wśród nocnej ciszy",k:"G",l:`#1 zwr.
-[G]Wśród nocnej [D]ciszy głos się roz[G]chodzi
-[G]Wstańcie, pasterze, [D]Bóg się wam [G]rodzi
-Czym [C]prędzej się [G]wybierajcie
-Do Be[D]tlejem po[G]spieszajcie
-Przywi[D]tać [G]Pana
-Przywi[D]tać [G]Pana
-#2 zwr.
-[G]Poszli, znaleźli [D]Dzieciątko w [G]żłobie
-[G]Z wszystkimi znaki [D]danymi [G]sobie
-Jako [C]Bogu cześć [G]Mu dali
-A wi[D]tając zawo[G]łali
-Z wielkiej [D]rado[G]ści
-Z wielkiej [D]rado[G]ści
-#3 zwr.
-[G]Ach, witaj, Zbawco, [D]z dawna żą[G]dany
-[G]Wiele tysięcy [D]lat wyglą[G]dany
-Na [C]Ciebie [G]króle, prorocy
-Cze[D]kali, a Tyś tej [G]nocy
-Nam się [D]obja[G]wił
-Nam się [D]obja[G]wił`.split("\n")},
-{id:"b",t:"Bóg się rodzi",k:"Am",l:`#1 zwr.
-[Am]Bóg się rodzi, [E]moc truchleje
-[Am]Pan niebiosów [E]obnażony
-[Am]Ogień krzepnie, [Dm]blask ciemnieje
-[E]Ma granice [Am]Nieskończony
-[Am]Wzgardzony, okryty [E]chwałą
-[Am]Śmiertelny Król nad [E]wiekami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#2 zwr.
-[Am]Cóż masz, Niebo, [E]nad ziemiany?
-[Am]Bóg porzucił [E]szczęście twoje
-[Am]Wszedł między lud [Dm]ukochany
-[E]Dzieląc z nim trudy i [Am]znoje
-[Am]Niemało cierpiał, [E]niemało
-[Am]Żeśmy byli winni [E]sami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#3 zwr.
-[Am]W nędznej szopie [E]urodzony
-[Am]Żłób Mu za kolebkę [E]dano!
-[Am]Cóż jest, czym był [Dm]otoczony?
-[E]Bydło, pasterze i [Am]siano
-[Am]Ubodzy, was to [E]spotkało
-[Am]Witać Go przed [E]bogaczami!
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami
-#4 zwr.
-[Am]Podnieś rękę, [E]Boże Dziecię!
-[Am]Błogosław ojczyznę [E]miłą
-[Am]W dobrych radach, w [Dm]dobrym bycie
-[E]Wspieraj jej siłę swą [Am]siłą
-[Am]Dom nasz i majętność [E]całą
-[Am]I wszystkie wioski z [E]miastami
-[Dm]A Słowo [Am]Ciałem się [E]stało
-[Am]I mieszkało [E]między [Am]nami`.split("\n")},
-{id:"c",t:"Lulajże, Jezuniu",k:"D",l:`#1 zwr.
-[D]Lulajże, Jezuniu, [G]moja [A]perełko
-[D]Lulaj, ulubione [G]me [A]pieścidełko
-#Refren
-${R}
-#2 zwr.
-[D]Zamknijże znużone [G]płaczem po[A]wieczki
-[D]Utulże zemdlone [G]łkaniem u[A]steczki
-#Refren
-${R}
-#3 zwr.
-[D]Lulajże, piękniuchny [G]nasz Anio[A]łeczku
-[D]Lulajże, wdzięczniuchny [G]świata Kwia[A]teczku
-#Refren
-${R}
-#4 zwr.
-[D]Lulajże, różyczko [G]najozdo[A]bniejsza
-[D]Lulajże, lilijko [G]najprzyjem[A]niejsza
-#Refren
-${R}
-#5 zwr.
-[D]Lulajże, przyjemna [G]oczom gwiaz[A]deczko
-[D]Lulajże, najśliczniejsze [G]świata sło[A]neczko
-#Refren
-${R}`.split("\n")},
-{id:"d",t:"Dzisiaj w Betlejem",k:"D",l:`#1 zwr.
-[D]Dzisiaj w Betlejem, dzisiaj w [A]Betlejem wesoła no[D]wina,
-[D]Że Panna czysta, że Panna [A]czysta porodziła [D]Syna.
-#Refren
-[D]Chrystus się rodzi, [A]nas oswobodzi
-[D]Anieli grają, [A]króle witają
-[D]Pasterze śpiewają, [A]bydlęta klękają
-[D]Cuda, cuda [A]ogłaszają!`.split("\n")},
-{id:"e",t:"Ach, ubogi żłobie",k:"C",l:`#1 zwr.
-[C]Ach ubogi [Am]żłobie,
-[C]cóż ja widzę w [G]tobie?
-[C]Droższy widok, niż ma [F]niebo,
-w [G]maleńkiej [C]Osobie.
-[C]Droższy widok, niż ma [F]niebo,
-w [G]maleńkiej [C]Osobie.
-#2 zwr.
-[C]Zbawicielu [Am]drogi,
-[C]takżeś to u[G]bogi?
-[C]Zamieniłeś chwałę [F]nieba
-na [G]nędzne [C]barłogi.
-[C]Zamieniłeś chwałę [F]nieba
-na [G]nędzne [C]barłogi.`.split("\n")}
-];
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
 const SF=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","H"];
@@ -244,9 +164,33 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const tv=document.getElementById("tv"),sc=document.getElementById("sc"),ov=document.getElementById("ov"),pi=document.getElementById("pilot");
 
 let connected=false,cur="",pol=0,bpm=90,beats=4,bpl=2;
-let q="",libOpen=true,dbl=false;
+let q="",libOpen=true,dbl=false,favOnly=false;
+let favorites=new Set();
+try{const a=JSON.parse(localStorage.getItem("koledy-favorites-v1")||"[]");if(Array.isArray(a))favorites=new Set(a.filter(x=>typeof x==="string"))}catch{}
+function toggleFavorite(id){
+ if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ try{localStorage.setItem("koledy-favorites-v1",JSON.stringify([...favorites]))}catch{}
+}
+function heart(song,onChange){
+ const b=el("button","favheart");b.type="button";
+ const paint=()=>{const on=favorites.has(song.id);b.textContent=on?"♥":"♡";b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",(on?"Usuń z ulubionych: ":"Dodaj do ulubionych: ")+song.t);b.title=b.getAttribute("aria-label")};
+ b.onclick=()=>{toggleFavorite(song.id);paint();if(onChange)onChange()};paint();return b;
+}
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
 let playing=false,counting=false,metro=false,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
+const storageKey="koledy-song-settings-v2";
+let savedSongs={};
+try{savedSongs=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{}
+const originalLines=new Map(K.map(s=>[s.id,s.l.slice()]));
+for(const song of K){
+ const saved=savedSongs[song.id];
+ if(saved&&Array.isArray(saved.lines)&&saved.lines.length===song.l.length&&saved.lines.every(x=>typeof x==="string"&&x.length<2000))song.l=saved.lines.slice();
+}
+function saveSong(){
+ const song=K.find(s=>s.id===cur);if(!song)return;
+ savedSongs[song.id]={lines:song.l.slice(),bpm,beats};
+ try{localStorage.setItem(storageKey,JSON.stringify(savedSongs))}catch{const b=document.getElementById("status");b.hidden=false;b.textContent="Nie udało się zapisać ustawień na tym urządzeniu."}
+}
 let lines=[],readY=0,y0=0,step=1,endY=0,dots=[],ui={};
 
 function measure(){
@@ -260,6 +204,29 @@ function measure(){
 function apply(){
   sc.style.transform="translateY("+y+"px)";
 }
+let dragPointer=null,dragLast=0;
+function shiftPreview(delta){
+  if(!connected||!lines.length||edit)return;
+  y=Math.max(endY,Math.min(y0,y+delta));apply();
+}
+tv.addEventListener("pointerdown",e=>{
+  if(!connected||!lines.length||edit||dragPointer!==null||e.button!==0)return;
+  dragPointer=e.pointerId;dragLast=e.clientY;
+  tv.setPointerCapture(e.pointerId);tv.classList.add("dragging");
+});
+tv.addEventListener("pointermove",e=>{
+  if(e.pointerId!==dragPointer)return;
+  shiftPreview(e.clientY-dragLast);dragLast=e.clientY;
+});
+function endDrag(e){
+  if(e.pointerId!==dragPointer)return;
+  dragPointer=null;tv.classList.remove("dragging");last=performance.now();
+}
+for(const type of ["pointerup","pointercancel","lostpointercapture"])tv.addEventListener(type,endDrag);
+tv.addEventListener("wheel",e=>{
+  if(!connected||!lines.length||edit)return;
+  e.preventDefault();shiftPreview(-e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?tv.clientHeight:1));
+},{passive:false});
 function renderTV(reset){
   sc.replaceChildren();lines=[];
   const song=K.find(s=>s.id===cur);
@@ -360,7 +327,7 @@ function startClicks(total,after,fn){
     while(bt<total&&next<ctx.currentTime+.2){
       const sub=eighths?2:1,k=bt,t=next;
       if(ph>=sub)ph=0;
-      click(t,ph>0);
+      if(metro||counting)click(t,ph>0);
       if(ph===0)setTimeout(()=>flash(k,g),Math.max(0,(t-ctx.currentTime)*1000));
       next+=60/bpm/sub;
       if(++ph>=sub){
@@ -371,7 +338,7 @@ function startClicks(total,after,fn){
     if(bt>=total){clearInterval(timer);timer=null}
   },25);
 }
-function setBpm(v){bpm=Math.min(200,Math.max(20,Math.round(v)));if(ui.bpm)ui.bpm.textContent=bpm}
+function setBpm(v){bpm=Math.min(200,Math.max(20,Math.round(v)));if(ui.bpm)ui.bpm.textContent=bpm;saveSong()}
 function tap(){
   const t=performance.now();
   if(taps.length&&t-taps[taps.length-1]>2000)taps=[];
@@ -382,8 +349,9 @@ function tap(){
 /* przewijanie */
 function tick(ts){
   if(!playing)return;
-  const dt=(ts-last)/1000;last=ts;
-  y-=step/(bpl*beats*60/bpm)*dt;
+  const dt=Math.max(0,(ts-last)/1000);last=ts;
+  if(dragPointer!==null){raf=requestAnimationFrame(tick);return}
+  y-=0.75*step/(bpl*beats*60/bpm)*dt;
   if(y<=endY){y=endY;apply();playing=false;return}
   apply();raf=requestAnimationFrame(tick);
 }
@@ -402,22 +370,18 @@ function start(){
   stopAll(true);
   if(intro){held=true;ov.className="ov s";ov.textContent="Wstęp";startClicks(Infinity,-1,null);return}
   const go=()=>{counting=false;ov.textContent="";if(!metro)dots.forEach(d=>d.classList.remove("on"));startScroll()};
-  if(nabij){counting=true;startClicks(metro?Infinity:beats*2,beats*2,go)}
-  else if(metro){startClicks(Infinity,-1,null);startScroll()}
-  else startScroll();
+  if(nabij){counting=true;startClicks(Infinity,beats*2,go)}
+  else {startClicks(Infinity,-1,null);startScroll()}
 }
 
 function toggleMetro(){
   metro=!metro;ui.metro.setAttribute("aria-pressed",String(metro));
-  if(counting||held)return;
-  if(metro){if(playing||(lines.length&&y<=endY))startClicks(Infinity,-1,null)}
-  else{stopClicks();dots.forEach(d=>d.classList.remove("on"))}
+  if(metro&&ctx)ctx.resume();
 }
 function toggleIntro(){
   intro=!intro;ui.intro.setAttribute("aria-pressed",String(intro));
   if(!intro&&held){
     held=false;ov.className="ov";ov.textContent="";
-    if(!metro){stopClicks();dots.forEach(d=>d.classList.remove("on"))}
     startScroll();
   }else if(intro&&playing){
     held=true;playing=false;cancelAnimationFrame(raf);
@@ -450,10 +414,10 @@ function mutate(fn){
   const before=s.l[pos.li];
   s.l[pos.li]=build(p.t,p.c);
   syncRefrain(s.l,pos.li);
-  renderTV();renderPilot();
+  saveSong();renderTV();renderPilot();
 }
 function setChord(ch){if(!pos){renderPilot();return}mutate(c=>{c[pos.i]=tr(ch,-pol)})}
-function undo(){if(!hist.length)return;songNow().l=JSON.parse(hist.pop());renderTV();renderPilot()}
+function undo(){if(!hist.length)return;songNow().l=JSON.parse(hist.pop());saveSong();renderTV();renderPilot()}
 function renderEdit(song){
   const host=el("div","card");pi.append(host);
   host.append(el("p",null,"Tryb edycji. Dotknij litery, przed którą ma stać akord."));
@@ -480,7 +444,7 @@ function renderEdit(song){
   const hs=btn("#",null,()=>{eSharp=!eSharp;setChord(compose())});
   hs.setAttribute("aria-pressed",String(eSharp));hs.disabled="EBH".includes(eNote);rn.append(hs);
   const rk=el("div","row");
-  [["","dur"],["m","moll"],["7","7"],["m7","moll 7"],["dim","zmniejszony"],["sus4","sus4"]].forEach(([k,n])=>{
+  [["","dur"],["m","moll"],["dim","zmniejszony"],["aug","zwiększony"],["sus2","sus2"],["sus4","sus4"],["7","7"],["maj7","maj7"],["m7","moll 7"]].forEach(([k,n])=>{
     const b=btn(n,null,()=>{eKind=k;setChord(compose())});
     b.setAttribute("aria-pressed",String(k===eKind));rk.append(b);
   });
@@ -491,7 +455,7 @@ function renderEdit(song){
   ri.append(inp,btn("Wstaw",null,ok));
   const ra=el("div","row"),del=btn("Usuń akord",null,()=>mutate(c=>{delete c[pos.i]})),un=btn("Cofnij",null,undo);
   del.disabled=!now;un.disabled=!hist.length;
-  ra.append(del,un,btn("Gotowe","go",()=>toggleEdit(false)));
+  ra.append(del,un,btn("Przywróć oryginał",null,()=>{if(confirm("Przywrócić akordy z biblioteki?")){song.l=originalLines.get(song.id).slice();pos=null;hist=[];saveSong();renderTV();renderPilot()}}),btn("Gotowe","go",()=>toggleEdit(false)));
   pn.append(rn,rk,ri,ra);pi.append(pn);
 }
 
@@ -533,7 +497,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=2;renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -546,6 +510,7 @@ const ICON={
   shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
   play:'<polygon points="6 3 20 12 6 21 6 3"/>',
   stop:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  pause:'<path d="M9 4v16M15 4v16"/>',
   vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'
 };
 function svg(n){
@@ -559,36 +524,40 @@ function ibtn(icon,text,cls,fn,after){
 }
 function navRow(){
   const r=el("div","row eq");
-  r.append(ibtn("left","Poprzednia",null,()=>stepSong(-1)),ibtn("shuffle","Losuj",null,randomSong),ibtn("right","Następna",null,()=>stepSong(1),true));
+  r.append(ibtn("left","Poprzednia",null,()=>stepSong(-1)),ibtn("shuffle","Losuj",null,randomSong),ibtn("right","Następna",null,()=>stepSong(1)));
   return r;
 }
 function renderLibrary(){
   const s0=songNow(),c=el("div","card");
   if(s0&&!libOpen){
-    const h=el("div","hd"),L=el("div");
+    const h=el("div","hd selectedsong"),L=el("div");
     L.append(el("span","lbl","Wybrana kolęda"),el("div","ttl",s0.t));
-    h.append(L,btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}));
+    const actions=el("div","songactions");
+    actions.append(btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}),heart(s0));
+    h.append(L,actions);
     c.append(h,navRow());pi.append(c);return;
   }
   const lab=el("label","lbl","Szukaj w bibliotece ("+K.length+" kolęd)"),inp=document.createElement("input");
   inp.type="search";inp.className="search";inp.value=q;inp.placeholder="tytuł lub fragment tekstu";
   lab.append(inp);
   const list=el("div","lib");
+  const filter=btn("","favfilter",()=>{favOnly=!favOnly;fill()});
   const fill=()=>{
     list.replaceChildren();
     const n=norm(q.trim());
-    const res=K.filter(s=>!n||norm(s.t).includes(n)||norm(plain(s)).includes(n)).sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-    if(!res.length){list.append(el("p",null,"Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu."));return}
+    filter.textContent="♥ Ulubione ("+favorites.size+")";filter.setAttribute("aria-pressed",String(favOnly));
+    const res=K.filter(s=>(!favOnly||favorites.has(s.id))&&(!n||norm(s.t).includes(n)||norm(plain(s)).includes(n))).sort((a,b)=>a.t.localeCompare(b.t,"pl"));
+    if(!res.length){list.append(el("p",null,favOnly&&!favorites.size?"Nie masz jeszcze ulubionych. Wyłącz filtr i dotknij serduszka przy utworze.":"Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu."));return}
     res.forEach(s=>{
       const b=el("button","song");
-      b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+plain(s).slice(0,40)+"…"));
+      b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+s.meter.join("/")+" · "+s.bpm+" BPM · harmonizacja do weryfikacji"));
       b.setAttribute("aria-pressed",String(s.id===cur));
-      b.onclick=()=>{stopAll(true);cur=s.id;pol=0;libOpen=false;renderTV(true);renderPilot()};
-      list.append(b);
+      b.onclick=()=>goSong(s);
+      const row=el("div","songrow");row.append(b,heart(s,()=>{if(favOnly)fill();else filter.textContent="♥ Ulubione ("+favorites.size+")"}));list.append(row);
     });
   };
   inp.oninput=()=>{q=inp.value;fill()};
-  fill();c.append(navRow(),lab,list);pi.append(c);
+  fill();c.append(navRow(),filter,lab,list);pi.append(c);
 }
 function pulseBtn(){
   const b=document.createElement("button"),k=el("span","knob"),t=el("span","sw-txt"),w=el("span","swwrap");
@@ -665,9 +634,9 @@ function renderPilot(){
   pi.replaceChildren();ui={};dots=[];
   if(!connected){
     const c=el("div","card"),inp=document.createElement("input");
-    inp.className="search";inp.placeholder="kod z telewizora, np. ABCD";inp.maxLength=6;inp.autocapitalize="characters";
+    inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj kod QR na telewizorze albo wpisz kod:"),inp,btn("Połącz","go",()=>connect(inp.value)));
+    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp,btn("Połącz","go",()=>connect(inp.value)));
     pi.append(c);return;
   }
   if(edit&&songNow()){renderEdit(songNow());return}
@@ -677,14 +646,31 @@ function renderPilot(){
   if(!song)return;
 
   const c2=el("div","card"),r5=el("div","grid3"),r4=el("div","grid3");
-  const nb=btn("Nabij 2 takty",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
-  const m=ibtn("vol","Metronom",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
-  const wi=btn("Wstęp",null,toggleIntro);wi.setAttribute("aria-pressed",String(intro));ui.intro=wi;
-  r5.append(nb,m,wi);
-  const bd=btn("REF x2",null,()=>{dbl=!dbl;renderTV();renderPilot()});
+  const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
+  const m=ibtn("vol","CLICK",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
+  const wi=ibtn("pause","Wstęp",null,toggleIntro);wi.setAttribute("aria-pressed",String(intro));ui.intro=wi;
+  
+  const bd=btn("REF x2",null,()=>{
+    // Preserve the line currently at the reading position, including its pixel offset.
+    const keys=(repeat)=>blocks(song.l).flatMap((b,bi)=>Array.from({length:repeat&&isRef("#"+b.label)?2:1},(_,ri)=>b.lines.map((_,li)=>bi+":"+ri+":"+li)).flat());
+    const before=keys(dbl);
+    let anchor=0;
+    for(let i=0;i<lines.length;i++){if(lines[i].offsetTop+y<=readY)anchor=i;else break}
+    const offset=lines[anchor]?lines[anchor].offsetTop+y:0;
+    const key=before[anchor];
+    dbl=!dbl;
+    renderTV();
+    const after=keys(dbl);
+    let target=after.indexOf(key);
+    if(target<0&&key)target=after.indexOf(key.replace(/:1:/,":0:"));
+    if(target>=0&&lines[target]){y=offset-lines[target].offsetTop;apply()}
+    renderPilot();
+  });
   bd.setAttribute("aria-pressed",String(dbl));bd.setAttribute("aria-label","Podwójny refren");bd.title="Podwójny refren";
   if(!hasRef(song)){bd.disabled=true;bd.title="Ta kolęda nie ma refrenu"}
-  r4.append(ibtn("play","Start","go",start),ibtn("stop","Stop",null,()=>stopAll(true)),bd);
+  r5.append(nb,m,bd);
+  const sb=ibtn("stop","Stop","stopbtn",()=>{stopAll(true);sb.classList.add("flash");setTimeout(()=>sb.classList.remove("flash"),350)});
+  r4.append(ibtn("play","Start","go",start),sb,wi);
   const tb=el("div","tempo"),bp=el("b",null,bpm),bv=el("button","bpmv");ui.bpm=bp;
   bv.title="Dotknij, żeby ustawić tempo ręcznie";bv.setAttribute("aria-haspopup","dialog");bv.onclick=()=>openTempo(bv);
   bv.append(bp,el("small",null,"BPM"));
@@ -692,9 +678,11 @@ function renderPilot(){
   mi.setAttribute("aria-label","Zwolnij tempo");pl.setAttribute("aria-label","Przyspiesz tempo");
   const pm=el("div","pm"),st=el("div","stepper");
   pm.append(mi,pl);st.append(bv,pm);
-  tb.append(st,btn("Wystukaj tempo","tap",tap),pulseBtn());
+  tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
-  c2.append(r5,r4,tb,speedBox(),soundBox(),d);
+  const meter=el("div","row eq");
+  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
+  c2.append(speedBox(),r5,r4,tb,el("span","lbl","Metrum"),meter,soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
   kv.append(el("span","lbl","Tonacja"),el("div","ttl",tr(song.k,pol)+(pol?" ("+(pol>0?"+":"")+pol+")":"")));
@@ -712,7 +700,8 @@ window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
 renderTV();renderPilot();
 
 /* ---------- połączenie z telewizorem (Ably) ---------- */
-const room=new URLSearchParams(location.search).get("pokoj");
+const room=new URLSearchParams(location.hash.slice(1)).get("pokoj");
+if(room){try{sessionStorage.setItem("koledy-ticket",room)}catch{} history.replaceState(null,"",location.pathname);}
 let ch=null,lastH="",lastM="";
 function setStatus(st){
   const b=document.getElementById("status");
@@ -722,20 +711,23 @@ function setStatus(st){
 }
 function pushTV(force){
   if(!ch)return;
-  const h=sc.innerHTML,yy=Math.round(y/tv.clientWidth*1000)/10;
+  const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className,Array.from(n.childNodes,pack)];
+  const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
   const m=JSON.stringify([yy,ov.textContent,ov.className]);
   if(!force&&h===lastH&&m===lastM)return;
   const msg={y:yy,o:ov.textContent,oc:ov.className};
-  if(force||h!==lastH)msg.h=h;
+  if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
-  ch.publish("tv",msg);
+  ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
 }
 
 async function connect(code){
 
-  code = (code || "").trim().toUpperCase();
+  code = (code || "").trim();
+  try {const u=new URL(code);if(u.origin===location.origin)code=new URLSearchParams(u.hash.slice(1)).get("pokoj")||code;}catch{}
 
-  if(!code || ch) return;
+  if(ch)return;
+  if(!/^[a-f0-9]{32}\.pilot\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(code)){const b=document.getElementById("status");b.hidden=false;b.textContent="Zeskanuj aktualny kod QR z telewizora.";return;}
 
   const status = document.getElementById("status");
 
@@ -745,11 +737,11 @@ async function connect(code){
   try {
 
     const ably = AblyPubSub.createClient({
-      authUrl: "/api/ably-token?clientId=koledy-pilot",
+      authUrl: "/api/ably-token?clientId=koledy-pilot&ticket="+encodeURIComponent(code),
       clientId: "koledy-pilot"
     });
 
-    ch = ably.channels.get("koledy:" + code);
+    ch = ably.channels.get("koledy:" + code.split(".")[0]);
 
     ably.connection.on(c => {
 
@@ -765,17 +757,19 @@ async function connect(code){
 
     });
 
-    await ch.subscribe("hello", () => pushTV(true));
+
 
     await ch.attach();
 
     connected = true;
+    try{sessionStorage.setItem("koledy-ticket",code)}catch{}
 
     renderTV();
     renderPilot();
     pushTV(true);
 
     setInterval(() => pushTV(false),120);
+    setInterval(() => pushTV(true),5000);
 
     status.hidden = true;
 
@@ -783,6 +777,7 @@ async function connect(code){
 
     ch = null;
     connected = false;
+    try{sessionStorage.removeItem("koledy-ticket")}catch{}
 
     status.hidden = false;
     status.textContent = "Błąd: " + error.message;
@@ -793,7 +788,8 @@ async function connect(code){
 
 }
 
-if(room) connect(room);
+let savedRoom=room;try{savedRoom=savedRoom||sessionStorage.getItem("koledy-ticket")}catch{}
+if(savedRoom) connect(savedRoom);
 
 </script>
 </body>
