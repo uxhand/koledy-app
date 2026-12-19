@@ -105,7 +105,7 @@ body{
 
 .join{
   text-align:center;
-  padding-top:4cqw;
+  padding-top:1cqw;
 }
 
 .join h1{
@@ -115,7 +115,7 @@ body{
 }
 
 .qr{
-  width:20cqw;
+  width:32cqw;
   margin:0 auto;
   background:#fff;
   padding:1.6cqw;
@@ -171,10 +171,11 @@ function showJoin(msg){
   let qrSvg = "";
 
   try {
+    if(!ticket)throw new Error("Brak sesji");
     const q = qrcode(0,"M");
     q.addData(url);
     q.make();
-    qrSvg = q.createSvgTag(6,0);
+    qrSvg = q.createSvgTag(6,24);
   } catch(error) {
     console.error("Błąd QR:",error);
   }
@@ -186,7 +187,7 @@ function showJoin(msg){
     '<h1>Kolędy</h1>' +
     (qrSvg ? '<div class="qr">'+qrSvg+'</div>' : '') +
     '<p id="connection-status"></p>' +
-    '<b>QR</b>' +
+    (ticket && !qrSvg ? '<p>Nie udało się wygenerować QR. Odśwież stronę.</p>' : '') +
     '</div>';
 
   document.getElementById("connection-status").textContent =
@@ -216,14 +217,13 @@ async function start(){
 
   try {
 
-    if(typeof AblyPubSub === "undefined"){
-      throw new Error("Nie udało się załadować biblioteki Ably.");
-    }
 
     const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});
-    if(!response.ok)throw new Error("Nie można utworzyć sesji");
+    if(!response.ok)throw new Error("API sesji: HTTP "+response.status);
     const session=await response.json();code=session.room;ticket=session.pilot;
+    if(!code||!ticket||!session.tv)throw new Error("Nieprawidłowa odpowiedź API sesji");
     showJoin("Łączenie z Ably...");
+    if(typeof AblyPubSub==="undefined")throw new Error("Nie załadowano Ably");
     const ably = AblyPubSub.createClient({
       authUrl: "/api/ably-token?clientId=koledy-tv&ticket="+encodeURIComponent(session.tv),
       clientId: "koledy-tv"
