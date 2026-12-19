@@ -300,7 +300,7 @@ function tap(){
 function tick(ts){
   if(!playing)return;
   const dt=(ts-last)/1000;last=ts;
-  y-=step/(bpl*beats*60/bpm)*dt;
+  y-=0.75*step/(bpl*beats*60/bpm)*dt;
   if(y<=endY){y=endY;apply();playing=false;return}
   apply();raf=requestAnimationFrame(tick);
 }
