@@ -126,6 +126,11 @@ button{touch-action:manipulation;min-width:0}
 #sc .tag:not(:first-of-type){margin-top:1.2em}
 #tv{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #tv.dragging{cursor:grabbing}
+.songrow{display:flex;align-items:stretch;gap:6px;min-width:0}
+.songrow .song{flex:1;min-width:0;width:auto}
+button.favheart{flex:0 0 48px;min-width:48px;font-size:25px;line-height:1;color:var(--muted);padding:0}
+button.favheart[aria-pressed="true"]{color:#d34b60}
+.favfilter{width:100%;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -152,7 +157,18 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const tv=document.getElementById("tv"),sc=document.getElementById("sc"),ov=document.getElementById("ov"),pi=document.getElementById("pilot");
 
 let connected=false,cur="",pol=0,bpm=90,beats=4,bpl=2;
-let q="",libOpen=true,dbl=false;
+let q="",libOpen=true,dbl=false,favOnly=false;
+let favorites=new Set();
+try{const a=JSON.parse(localStorage.getItem("koledy-favorites-v1")||"[]");if(Array.isArray(a))favorites=new Set(a.filter(x=>typeof x==="string"))}catch{}
+function toggleFavorite(id){
+ if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ try{localStorage.setItem("koledy-favorites-v1",JSON.stringify([...favorites]))}catch{}
+}
+function heart(song,onChange){
+ const b=el("button","favheart");b.type="button";
+ const paint=()=>{const on=favorites.has(song.id);b.textContent=on?"♥":"♡";b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",(on?"Usuń z ulubionych: ":"Dodaj do ulubionych: ")+song.t);b.title=b.getAttribute("aria-label")};
+ b.onclick=()=>{toggleFavorite(song.id);paint();if(onChange)onChange()};paint();return b;
+}
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
 let playing=false,counting=false,metro=false,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
 const storageKey="koledy-song-settings-v2";
@@ -509,28 +525,30 @@ function renderLibrary(){
   if(s0&&!libOpen){
     const h=el("div","hd"),L=el("div");
     L.append(el("span","lbl","Wybrana kolęda"),el("div","ttl",s0.t));
-    h.append(L,btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}));
+    h.append(L,heart(s0),btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}));
     c.append(h,navRow());pi.append(c);return;
   }
   const lab=el("label","lbl","Szukaj w bibliotece ("+K.length+" kolęd)"),inp=document.createElement("input");
   inp.type="search";inp.className="search";inp.value=q;inp.placeholder="tytuł lub fragment tekstu";
   lab.append(inp);
   const list=el("div","lib");
+  const filter=btn("","favfilter",()=>{favOnly=!favOnly;fill()});
   const fill=()=>{
     list.replaceChildren();
     const n=norm(q.trim());
-    const res=K.filter(s=>!n||norm(s.t).includes(n)||norm(plain(s)).includes(n)).sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-    if(!res.length){list.append(el("p",null,"Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu."));return}
+    filter.textContent="♥ Ulubione ("+favorites.size+")";filter.setAttribute("aria-pressed",String(favOnly));
+    const res=K.filter(s=>(!favOnly||favorites.has(s.id))&&(!n||norm(s.t).includes(n)||norm(plain(s)).includes(n))).sort((a,b)=>a.t.localeCompare(b.t,"pl"));
+    if(!res.length){list.append(el("p",null,favOnly&&!favorites.size?"Nie masz jeszcze ulubionych. Wyłącz filtr i dotknij serduszka przy utworze.":"Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu."));return}
     res.forEach(s=>{
       const b=el("button","song");
       b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+s.meter.join("/")+" · "+s.bpm+" BPM · harmonizacja do weryfikacji"));
       b.setAttribute("aria-pressed",String(s.id===cur));
       b.onclick=()=>goSong(s);
-      list.append(b);
+      const row=el("div","songrow");row.append(b,heart(s,()=>{if(favOnly)fill();else filter.textContent="♥ Ulubione ("+favorites.size+")"}));list.append(row);
     });
   };
   inp.oninput=()=>{q=inp.value;fill()};
-  fill();c.append(navRow(),lab,list);pi.append(c);
+  fill();c.append(navRow(),filter,lab,list);pi.append(c);
 }
 function pulseBtn(){
   const b=document.createElement("button"),k=el("span","knob"),t=el("span","sw-txt"),w=el("span","swwrap");
