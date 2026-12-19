@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolędy – telewizor</title>
+<script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+html,body{height:100%;margin:0;background:#0c1224;color:#f1f2f6;font:16px system-ui,sans-serif}
+body{display:grid;place-items:center}
+.tv{container-type:inline-size;position:relative;overflow:hidden;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#0c1224}
+.sc{position:absolute;left:0;top:0;width:100%;padding:4cqw 5cqw;box-sizing:border-box;will-change:transform}
+.sc h2{font:700 6cqw Georgia,"Times New Roman",serif;color:#e6c97e;margin:0 0 3cqw}
+.sc h2 small{font:600 3.6cqw system-ui,sans-serif;margin-left:3cqw}
+.wait{text-align:center;font-size:4.4cqw;padding-top:10cqw;color:#9aa3ba}
+.l{font:4.4cqw/1.15 Georgia,"Times New Roman",serif;margin-bottom:2.2cqw;white-space:pre-wrap}
+.f{display:inline-flex;flex-direction:column;vertical-align:bottom}
+.f b{font:700 3.4cqw system-ui,sans-serif;color:#e6c97e;min-height:3.8cqw}
+.tag{font:700 2.6cqw system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8ea0c8;margin:2.4cqw 0 1cqw}
+.ov{position:absolute;inset:0;display:grid;place-items:center;font:700 22cqw system-ui,sans-serif;color:#e6c97e;pointer-events:none}
+.ov.s{font-size:6cqw;place-items:start end;padding:2.5cqw}
+.sc{transition:transform .14s linear}
+.join{text-align:center;padding-top:4cqw}
+.join h1{font:700 7cqw Georgia,"Times New Roman",serif;color:#e6c97e;margin:0 0 2cqw}
+.qr{width:20cqw;margin:0 auto;background:#fff;padding:1.6cqw;border-radius:2cqw;box-sizing:border-box}
+.qr svg{display:block;width:100%;height:auto}
+.join p{font-size:3cqw;color:#9aa3ba;margin:2cqw 0 1cqw}
+.join b{font-size:4.6cqw;letter-spacing:.3em;color:#e6c97e}
+</style>
+</head>
+<body>
+<div class="tv" id="tv"><div class="sc" id="sc"></div><div class="ov" id="ov"></div></div>
+<script>
+const letters="ABCDEFGHJKLMNPRSTUWXYZ";
+const code=Array.from({length:4},()=>letters[Math.floor(Math.random()*letters.length)]).join("");
+const sc=document.getElementById("sc"),ov=document.getElementById("ov");
+let joined=false;
+
+function showJoin(msg){
+  const url=location.origin+"/?pokoj="+code;
+  let qrSvg="";
+  try{const q=qrcode(0,"M");q.addData(url);q.make();qrSvg=q.createSvgTag(6,0)}catch(e){}
+  sc.style.transform="";
+  sc.innerHTML='<div class="join"><h1>Kolędy</h1>'+(qrSvg?'<div class="qr">'+qrSvg+'</div>':'')+
+    '<p>'+(msg||"Zeskanuj kod telefonem")+'</p><b>'+code+'</b></div>';
+}
+showJoin();
+
+const ably=new Ably.Realtime({authUrl:"/api/ably-token"});
+const ch=ably.channels.get("koledy:"+code);
+ch.subscribe("tv",m=>{
+  const d=m.data;
+  if(d.h!==undefined){joined=true;sc.innerHTML=d.h}
+  if(!joined)return;
+  sc.style.transform="translateY("+d.y+"cqw)";
+  ov.textContent=d.o;ov.className=d.oc;
+});
+ch.attach().then(()=>ch.publish("hello",{}));
+ably.connection.on(c=>{
+  if(!joined&&["failed","suspended","disconnected"].includes(c.current))showJoin("Brak połączenia. Sprawdź ABLY_API_KEY w Vercelu.");
+});
+</script>
+</body>
+</html>
