@@ -1,5 +1,5 @@
 
-const Ably = require("ably");
+const { createHttpClient } = require("@ably/pubsub-server");
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -13,9 +13,18 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const rest = new Ably.Rest({ key });
+    const clientId = req.query.clientId;
 
-    const token = await rest.auth.requestToken({
+    if (!["koledy-tv", "koledy-pilot"].includes(clientId)) {
+      return res.status(400).json({
+        error: "Brak lub nieprawidlowy clientId"
+      });
+    }
+
+    const ably = createHttpClient({ key });
+
+    const token = await ably.auth.requestToken({
+      clientId: clientId,
       capability: {
         "koledy:*": ["publish", "subscribe"]
       }
@@ -24,10 +33,9 @@ module.exports = async (req, res) => {
     return res.status(200).json(token);
 
   } catch (error) {
-    console.error("Ably auth error:", error.code);
-
     return res.status(500).json({
       error: "Ably authentication failed",
+      message: error.message,
       code: error.code || null,
       statusCode: error.statusCode || null
     });
