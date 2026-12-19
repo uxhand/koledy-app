@@ -673,9 +673,9 @@ function renderPilot(){
   pi.replaceChildren();ui={};dots=[];
   if(!connected){
     const c=el("div","card"),inp=document.createElement("input");
-    inp.className="search";inp.placeholder="kod z telewizora, np. ABCD";inp.maxLength=6;inp.autocapitalize="characters";
+    inp.className="search";inp.placeholder="Wklej token sesji";inp.maxLength=150;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj kod QR na telewizorze albo wpisz kod:"),inp,btn("Połącz","go",()=>connect(inp.value)));
+    c.append(el("p",null,"Zeskanuj kod QR na telewizorze lub wklej token sesji:"),inp,btn("Połącz","go",()=>connect(inp.value)));
     pi.append(c);return;
   }
   if(edit&&songNow()){renderEdit(songNow());return}
@@ -722,7 +722,8 @@ window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
 renderTV();renderPilot();
 
 /* ---------- połączenie z telewizorem (Ably) ---------- */
-const room=new URLSearchParams(location.search).get("pokoj");
+const room=new URLSearchParams(location.hash.slice(1)).get("pokoj");
+if(room)history.replaceState(null,"",location.pathname);
 let ch=null,lastH="",lastM="";
 function setStatus(st){
   const b=document.getElementById("status");
@@ -732,20 +733,22 @@ function setStatus(st){
 }
 function pushTV(force){
   if(!ch)return;
-  const h=sc.innerHTML,yy=Math.round(y/tv.clientWidth*1000)/10;
+  const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className,Array.from(n.childNodes,pack)];
+  const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
   const m=JSON.stringify([yy,ov.textContent,ov.className]);
   if(!force&&h===lastH&&m===lastM)return;
   const msg={y:yy,o:ov.textContent,oc:ov.className};
-  if(force||h!==lastH)msg.h=h;
+  if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
-  ch.publish("tv",msg);
+  ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
 }
 
 async function connect(code){
 
-  code = (code || "").trim().toUpperCase();
+  code = (code || "").trim();
 
-  if(!code || ch) return;
+  if(ch)return;
+  if(!/^[a-f0-9]{32}\.pilot\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(code)){const b=document.getElementById("status");b.hidden=false;b.textContent="Zeskanuj aktualny kod QR z telewizora.";return;}
 
   const status = document.getElementById("status");
 
@@ -755,11 +758,11 @@ async function connect(code){
   try {
 
     const ably = AblyPubSub.createClient({
-      authUrl: "/api/ably-token?clientId=koledy-pilot",
+      authUrl: "/api/ably-token?clientId=koledy-pilot&ticket="+encodeURIComponent(code),
       clientId: "koledy-pilot"
     });
 
-    ch = ably.channels.get("koledy:" + code);
+    ch = ably.channels.get("koledy:" + code.split(".")[0]);
 
     ably.connection.on(c => {
 
@@ -775,7 +778,7 @@ async function connect(code){
 
     });
 
-    await ch.subscribe("hello", () => pushTV(true));
+
 
     await ch.attach();
 
@@ -786,6 +789,7 @@ async function connect(code){
     pushTV(true);
 
     setInterval(() => pushTV(false),120);
+    setInterval(() => pushTV(true),5000);
 
     status.hidden = true;
 
