@@ -157,12 +157,7 @@ body{
 
 <script>
 
-const letters = "ABCDEFGHJKLMNPRSTUWXYZ";
-
-const code = Array.from(
-  {length:4},
-  () => letters[Math.floor(Math.random()*letters.length)]
-).join("");
+let code="",ticket="";
 
 const sc = document.getElementById("sc");
 const ov = document.getElementById("ov");
@@ -171,7 +166,7 @@ let joined = false;
 
 function showJoin(msg){
 
-  const url = location.origin + "/?pokoj=" + code;
+  const url = location.origin + "/#pokoj=" + encodeURIComponent(ticket);
 
   let qrSvg = "";
 
@@ -191,7 +186,7 @@ function showJoin(msg){
     '<h1>Kolędy</h1>' +
     (qrSvg ? '<div class="qr">'+qrSvg+'</div>' : '') +
     '<p id="connection-status"></p>' +
-    '<b>'+code+'</b>' +
+    '<b>QR</b>' +
     '</div>';
 
   document.getElementById("connection-status").textContent =
@@ -215,7 +210,7 @@ function showError(error){
   }
 }
 
-showJoin("Łączenie z Ably...");
+
 
 async function start(){
 
@@ -225,8 +220,12 @@ async function start(){
       throw new Error("Nie udało się załadować biblioteki Ably.");
     }
 
+    const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});
+    if(!response.ok)throw new Error("Nie można utworzyć sesji");
+    const session=await response.json();code=session.room;ticket=session.pilot;
+    showJoin("Łączenie z Ably...");
     const ably = AblyPubSub.createClient({
-      authUrl: "/api/ably-token?clientId=koledy-tv",
+      authUrl: "/api/ably-token?clientId=koledy-tv&ticket="+encodeURIComponent(session.tv),
       clientId: "koledy-tv"
     });
 
@@ -256,22 +255,32 @@ async function start(){
 
       if(!d) return;
 
-      if(d.h !== undefined){
-        joined = true;
-        sc.innerHTML = d.h;
+      if(Array.isArray(d.h)&&d.h.length<=500){
+        const frag=document.createDocumentFragment();
+        let budget=50000;
+        function safe(n,depth=0){
+          if(depth>5||!n||--budget<0)return null;
+          if(typeof n==="string")return document.createTextNode(n.slice(0,2000));
+          if(!Array.isArray(n)||n.length!==3||!["h2","small","div","span","b"].includes(n[0])||!["","wait","tag","l","f"].includes(n[1])||!Array.isArray(n[2])||n[2].length>500)return null;
+          const e=document.createElement(n[0]);e.className=n[1];
+          for(const child of n[2]){const x=safe(child,depth+1);if(x)e.append(x)}
+          return e;
+        }
+        for(const n of d.h){const x=safe(n);if(x)frag.append(x)}
+        joined=true;sc.replaceChildren(frag);
       }
 
       if(!joined) return;
 
-      if(d.y !== undefined){
+      if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
         sc.style.transform = "translateY(" + d.y + "cqw)";
       }
 
-      if(d.o !== undefined){
+      if(typeof d.o==="string" && d.o.length<=32){
         ov.textContent = d.o;
       }
 
-      if(d.oc !== undefined){
+      if(["ov","ov s"].includes(d.oc)){
         ov.className = d.oc;
       }
 
@@ -279,7 +288,7 @@ async function start(){
 
     await ch.attach();
 
-    await ch.publish("hello",{});
+
 
   } catch(error){
 
