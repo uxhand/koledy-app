@@ -1,1 +1,6 @@
-"ably": "^2.0.0"
+{
+  "name": "koledy",
+  "private": true,
+  "dependencies": {
+"@ably/pubsub-server": "^3.0.0"  }
+}
