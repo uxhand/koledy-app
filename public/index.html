@@ -733,7 +733,10 @@ function pushTV(force){
 function connect(code){
   code=(code||"").trim().toUpperCase();
   if(!code||ch)return;
-  const ably=new Ably.Realtime({authUrl:"/api/ably-token"});
+const ably = AblyPubSub.createClient({
+  authUrl: "/api/ably-token",
+  clientId: "koledy-pilot"
+});
   ch=ably.channels.get("koledy:"+code);
   ch.subscribe("hello",()=>pushTV(true));
   ably.connection.on(c=>setStatus(c.current));
