@@ -124,6 +124,8 @@ button{touch-action:manipulation;min-width:0}
 @media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
 
 #sc .tag:not(:first-of-type){margin-top:1.2em}
+#tv{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#tv.dragging{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -179,6 +181,29 @@ function measure(){
 function apply(){
   sc.style.transform="translateY("+y+"px)";
 }
+let dragPointer=null,dragLast=0;
+function shiftPreview(delta){
+  if(!connected||!lines.length||edit)return;
+  y=Math.max(endY,Math.min(y0,y+delta));apply();
+}
+tv.addEventListener("pointerdown",e=>{
+  if(!connected||!lines.length||edit||dragPointer!==null||e.button!==0)return;
+  dragPointer=e.pointerId;dragLast=e.clientY;
+  tv.setPointerCapture(e.pointerId);tv.classList.add("dragging");
+});
+tv.addEventListener("pointermove",e=>{
+  if(e.pointerId!==dragPointer)return;
+  shiftPreview(e.clientY-dragLast);dragLast=e.clientY;
+});
+function endDrag(e){
+  if(e.pointerId!==dragPointer)return;
+  dragPointer=null;tv.classList.remove("dragging");last=performance.now();
+}
+for(const type of ["pointerup","pointercancel","lostpointercapture"])tv.addEventListener(type,endDrag);
+tv.addEventListener("wheel",e=>{
+  if(!connected||!lines.length||edit)return;
+  e.preventDefault();shiftPreview(-e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?tv.clientHeight:1));
+},{passive:false});
 function renderTV(reset){
   sc.replaceChildren();lines=[];
   const song=K.find(s=>s.id===cur);
@@ -301,7 +326,8 @@ function tap(){
 /* przewijanie */
 function tick(ts){
   if(!playing)return;
-  const dt=(ts-last)/1000;last=ts;
+  const dt=Math.max(0,(ts-last)/1000);last=ts;
+  if(dragPointer!==null){raf=requestAnimationFrame(tick);return}
   y-=0.75*step/(bpl*beats*60/bpm)*dt;
   if(y<=endY){y=endY;apply();playing=false;return}
   apply();raf=requestAnimationFrame(tick);
