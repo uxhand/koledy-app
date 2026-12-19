@@ -730,20 +730,72 @@ function pushTV(force){
   lastH=h;lastM=m;
   ch.publish("tv",msg);
 }
-function connect(code){
-  code=(code||"").trim().toUpperCase();
-  if(!code||ch)return;
-const ably = AblyPubSub.createClient({
-  authUrl: "/api/ably-token",
-  clientId: "koledy-pilot"
-});
-  ch=ably.channels.get("koledy:"+code);
-  ch.subscribe("hello",()=>pushTV(true));
-  ably.connection.on(c=>setStatus(c.current));
-  connected=true;renderTV();renderPilot();pushTV(true);
-  setInterval(()=>pushTV(false),120);
+
+async function connect(code){
+
+  code = (code || "").trim().toUpperCase();
+
+  if(!code || ch) return;
+
+  const status = document.getElementById("status");
+
+  status.hidden = false;
+  status.textContent = "Łączenie z telewizorem...";
+
+  try {
+
+    const ably = AblyPubSub.createClient({
+      authUrl: "/api/ably-token?clientId=koledy-pilot",
+      clientId: "koledy-pilot"
+    });
+
+    ch = ably.channels.get("koledy:" + code);
+
+    ably.connection.on(c => {
+
+      if(c.current === "connected"){
+        status.hidden = true;
+      }
+
+      if(["failed","suspended","disconnected"].includes(c.current)){
+        status.hidden = false;
+        status.textContent = "Błąd połączenia: " +
+          (c.reason?.message || c.current);
+      }
+
+    });
+
+    await ch.subscribe("hello", () => pushTV(true));
+
+    await ch.attach();
+
+    connected = true;
+
+    renderTV();
+    renderPilot();
+    pushTV(true);
+
+    setInterval(() => pushTV(false),120);
+
+    status.hidden = true;
+
+  } catch(error){
+
+    ch = null;
+    connected = false;
+
+    status.hidden = false;
+    status.textContent = "Błąd: " + error.message;
+
+    console.error(error);
+
+  }
+
 }
-if(room)connect(room);
+
+if(room) connect(room);
+
 </script>
 </body>
 </html>
+
