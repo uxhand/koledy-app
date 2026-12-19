@@ -122,6 +122,8 @@ button{touch-action:manipulation;min-width:0}
 .stopbtn:active,.stopbtn.flash{background:#e14c56;color:white;box-shadow:0 0 0 3px #e14c5655}
 @media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
 @media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
+
+#sc .tag:not(:first-of-type){margin-top:1.2em}
 </style>
 </head>
 <body>
@@ -446,7 +448,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=beats===2?3:2;renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=2;renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -626,7 +628,7 @@ function renderPilot(){
   tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const meter=el("div","row eq");
-  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;if(n===2)bpl=3;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
+  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
   c2.append(r5,r4,tb,el("span","lbl","Metrum"),meter,speedBox(),soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
