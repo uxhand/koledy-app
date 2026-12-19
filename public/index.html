@@ -111,6 +111,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .panel input[aria-invalid="true"]{border-color:#c0392b}
 .banner{margin:10px 0 0;padding:10px 14px;border:1px solid #c0392b;border-radius:14px;background:var(--card);color:var(--fg)}
 .banner[hidden]{display:none}
+/* V2: stable mobile controls */
+*,*::before,*::after{box-sizing:border-box}
+button{touch-action:manipulation;min-width:0}
+.grid3>button,.row.eq>button{min-width:0;gap:4px;padding:6px 3px;font-size:clamp(12px,3.5vw,16px);height:64px;flex-direction:column;white-space:nowrap}
+.grid3>button svg,.row.eq>button svg{width:18px;height:18px}
+.tempo>*{min-width:0;height:112px}
+.tap,.sw-txt{font-size:clamp(12px,3.4vw,16px)}
+.stopbtn{background:#84333d;color:white;border-color:#c45c66}
+.stopbtn:active,.stopbtn.flash{background:#e14c56;color:white;box-shadow:0 0 0 3px #e14c5655}
+@media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
+@media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
 </style>
 </head>
 <body>
@@ -360,7 +371,7 @@ function startClicks(total,after,fn){
     while(bt<total&&next<ctx.currentTime+.2){
       const sub=eighths?2:1,k=bt,t=next;
       if(ph>=sub)ph=0;
-      click(t,ph>0);
+      if(metro||counting)click(t,ph>0);
       if(ph===0)setTimeout(()=>flash(k,g),Math.max(0,(t-ctx.currentTime)*1000));
       next+=60/bpm/sub;
       if(++ph>=sub){
@@ -384,7 +395,7 @@ function tick(ts){
   if(!playing)return;
   const dt=(ts-last)/1000;last=ts;
   y-=step/(bpl*beats*60/bpm)*dt;
-  if(y<=endY){y=endY;apply();playing=false;return}
+  if(y<=endY){y=endY;apply();playing=false;stopClicks();return}
   apply();raf=requestAnimationFrame(tick);
 }
 function startScroll(){
@@ -402,22 +413,18 @@ function start(){
   stopAll(true);
   if(intro){held=true;ov.className="ov s";ov.textContent="Wstęp";startClicks(Infinity,-1,null);return}
   const go=()=>{counting=false;ov.textContent="";if(!metro)dots.forEach(d=>d.classList.remove("on"));startScroll()};
-  if(nabij){counting=true;startClicks(metro?Infinity:beats*2,beats*2,go)}
-  else if(metro){startClicks(Infinity,-1,null);startScroll()}
-  else startScroll();
+  if(nabij){counting=true;startClicks(Infinity,beats*2,go)}
+  else {startClicks(Infinity,-1,null);startScroll()}
 }
 
 function toggleMetro(){
   metro=!metro;ui.metro.setAttribute("aria-pressed",String(metro));
-  if(counting||held)return;
-  if(metro){if(playing||(lines.length&&y<=endY))startClicks(Infinity,-1,null)}
-  else{stopClicks();dots.forEach(d=>d.classList.remove("on"))}
+  if(metro&&ctx)ctx.resume();
 }
 function toggleIntro(){
   intro=!intro;ui.intro.setAttribute("aria-pressed",String(intro));
   if(!intro&&held){
     held=false;ov.className="ov";ov.textContent="";
-    if(!metro){stopClicks();dots.forEach(d=>d.classList.remove("on"))}
     startScroll();
   }else if(intro&&playing){
     held=true;playing=false;cancelAnimationFrame(raf);
@@ -546,6 +553,7 @@ const ICON={
   shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
   play:'<polygon points="6 3 20 12 6 21 6 3"/>',
   stop:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  pause:'<path d="M9 4v16M15 4v16"/>',
   vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'
 };
 function svg(n){
@@ -677,14 +685,16 @@ function renderPilot(){
   if(!song)return;
 
   const c2=el("div","card"),r5=el("div","grid3"),r4=el("div","grid3");
-  const nb=btn("Nabij 2 takty",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
-  const m=ibtn("vol","Metronom",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
-  const wi=btn("Wstęp",null,toggleIntro);wi.setAttribute("aria-pressed",String(intro));ui.intro=wi;
-  r5.append(nb,m,wi);
+  const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
+  const m=ibtn("vol","CLICK",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
+  const wi=ibtn("pause","Wstęp",null,toggleIntro);wi.setAttribute("aria-pressed",String(intro));ui.intro=wi;
+  
   const bd=btn("REF x2",null,()=>{dbl=!dbl;renderTV();renderPilot()});
   bd.setAttribute("aria-pressed",String(dbl));bd.setAttribute("aria-label","Podwójny refren");bd.title="Podwójny refren";
   if(!hasRef(song)){bd.disabled=true;bd.title="Ta kolęda nie ma refrenu"}
-  r4.append(ibtn("play","Start","go",start),ibtn("stop","Stop",null,()=>stopAll(true)),bd);
+  r5.append(nb,m,bd);
+  const sb=ibtn("stop","Stop","stopbtn",()=>{stopAll(true);sb.classList.add("flash");setTimeout(()=>sb.classList.remove("flash"),350)});
+  r4.append(ibtn("play","Start","go",start),sb,wi);
   const tb=el("div","tempo"),bp=el("b",null,bpm),bv=el("button","bpmv");ui.bpm=bp;
   bv.title="Dotknij, żeby ustawić tempo ręcznie";bv.setAttribute("aria-haspopup","dialog");bv.onclick=()=>openTempo(bv);
   bv.append(bp,el("small",null,"BPM"));
@@ -692,7 +702,7 @@ function renderPilot(){
   mi.setAttribute("aria-label","Zwolnij tempo");pl.setAttribute("aria-label","Przyspiesz tempo");
   const pm=el("div","pm"),st=el("div","stepper");
   pm.append(mi,pl);st.append(bv,pm);
-  tb.append(st,btn("Wystukaj tempo","tap",tap),pulseBtn());
+  tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   c2.append(r5,r4,tb,speedBox(),soundBox(),d);
 
