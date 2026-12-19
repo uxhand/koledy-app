@@ -434,3 +434,26 @@ K.push(...[
     }
   }
 ]);
+
+// Additional traditional verses, draft chord placement.
+const EXTRA_VERSES={
+  "d": "#2 zwr.\n[D]Maryja Panna, Maryja [A]Panna Dzieciątko pia[D]stuje,\n[D]I Józef święty, i Józef [A]święty Ono pielę[D]gnuje.\n#3 zwr.\n[D]Choć w stajeneczce, choć w staje[A]neczce Panna Syna [D]rodzi,\n[D]Przecież On wkrótce, przecież On [A]wkrótce ludzi oswo[D]bodzi.",
+  "e": "#3 zwr.\n[C]Czyżeś nie mógł [Am]sobie\n[C]W największej oz[G]dobie\n[C]Obrać pałacu [F]drogiego,\nNie w [G]tym leżeć [C]żłobie?\n[C]Obrać pałacu [F]drogiego,\nNie w [G]tym leżeć [C]żłobie?",
+  "f": "#3 zwr.\n[C]Cicha noc, święta noc,\n[G7]Narodzony [C]Boży Syn,\n[F]Pan wielkiego maje[C]statu\n[F]Niesie dziś całemu [C]światu\n[G7]Odkupienie [C]win,\n[C/G]Odku[G7]pienie [C]win.",
+  "g": "#3 zwr.\n[G]Anioł Pański sam ogłosił [D7]te dziwy,\n[G]Których oni nie słyszeli, [D7]jak żywi.",
+  "h": "#3 zwr.\n[D]Witaj, Dzieciąteczko w żłobie,\n[A7]Wyznajemy Boga w [D]Tobie.\n[D]Coś się narodził tej nocy,\n[G]Byś nas wyrwał [A7]z czarta [D]mocy.",
+  "i": "#2 zwr.\n[G]Mówią do pasterzy,\n[D7]Którzy trzód swych [G]strzegli,\n[G]Aby do Betlejem\n[D7]Czym prędzej po[G]biegli,\n[C]Bo się narodził Zba[G]wiciel,\n[Am]Wszego świata [D7]Odkupiciel.\n#3 zwr.\n[G]O niebieskie duchy\n[D7]I posłowie [G]nieba,\n[G]Powiedzcież wyraźniej,\n[D7]Co nam czynić [G]trzeba,\n[C]Bo my nic nie pojmu[G]jemy,\n[Am]Ledwo od strachu [D7]żyjemy.",
+  "j": "#3 zwr.\n[Am]Nie ma kolebeczki [E7]ani podu[Am]szeczki,\n[Dm]We żłobie Mu położyła [E7]siana pod gło[Am]weczki.",
+  "k": "#2 zwr.\n[C]Nad Nim anieli [G7]w locie sta[C]nęli\n[F]I pochyleni klę[C]czą,\n[C]Z włosy złotymi, [G7]z skrzydły bia[C]łymi,\n[F]Pod malo[G7]waną [C]tęczą.\n#3 zwr.\n[C]Wielkie zdziwienie: [G7]wszelkie stwo[C]rzenie,\n[F]Cały świat orzeź[C]wiony;\n[C]Mądrość Mądrości, [G7]Światłość Świa[C]tłości,\n[F]Bóg-człowiek [G7]tu wcie[C]lony.",
+  "l": "#2 zwr.\n[D]My zaś sami z piosneczkami\n[A7]Za wami pośpie[D]szymy,\n[D]A tak Tego Maleńkiego\n[A7]Niech wszyscy zoba[D]czymy:\n[G]Jak ubogo naro[D]dzony,\n[G]Płacze w stajni poło[D]żony,\n[A7]Więc Go dziś ucie[D]szymy.\n#3 zwr.\n[D]Naprzód tedy niechaj wszędy\n[A7]Zabrzmi świat w weso[D]łości,\n[D]Że posłany nam jest dany\n[A7]Emmanuel w ni[D]skości.\n[G]Jego tedy przywi[D]tajmy,\n[G]Z aniołami zaśpie[D]wajmy:\n[A7]Chwała na wyso[D]kości.",
+  "m": "#2 zwr.\n[G]Chcąc się dowiedzieć [D7]tego\n[G]Poselstwa weso[D7]łego,\n[G]Bieżeli do Betlejem [C]skwapliwie,\n[G]Znaleźli Dziecię [D7]w żłobie,\n[C]Maryję [D7]z Józe[G]fem.\n#3 zwr.\n[G]Taki Pan chwały [D7]wielkiej\n[G]Uniżył się Wy[D7]soki,\n[G]Pałacu kosztownego [C]żadnego\n[G]Nie miał zbudowa[D7]nego\n[C]Pan wszego [D7]stwo[G]rzenia.",
+  "n": "#2 zwr.\n[C]Padnijmy na kolana,\n[G7]To Dziecię to nasz [C]Bóg,\n[C]Uczcijmy niebios Pana,\n[G7]Miłości złóżmy [C]dług.\n#3 zwr.\n[C]O Boże niepojęty,\n[G7]Kto pojmie miłość [C]Twą?\n[C]Na sianie wśród bydlęty\n[G7]Masz tron i służbę [C]swą.",
+  "o": "#2 zwr.\n[G]Cy nie lepiej by Tobie, by Tobie\n[D7]Siedzieć było w [G]niebie?\n[G]Wszak Twój Tatuś kochany, kochany\n[D7]Nie wyganiał [G]Ciebie.\n#3 zwr.\n[G]Tam wciornaska wygoda, wygoda,\n[D7]A tu bieda [G]wsędzie,\n[G]Ta Ci teraz dokuca, dokuca,\n[D7]Ta i potem [G]będzie."
+};
+for(const song of K){
+ const extra=EXTRA_VERSES[song.id];if(!extra)continue;
+ const refIndex=song.l.indexOf("#Refren");
+ const refrain=refIndex<0?[]:song.l.slice(refIndex, song.l.findIndex((x,i)=>i>refIndex&&/^#\d/.test(x))<0?undefined:song.l.findIndex((x,i)=>i>refIndex&&/^#\d/.test(x)));
+ for(const verse of extra.split(/(?=^#\d)/m).filter(Boolean)){song.l.push(...verse.trim().split("\n"),...refrain)}
+ song.harmony.coverage="minimum trzy zwrotki";
+}
