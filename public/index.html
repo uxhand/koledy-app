@@ -126,11 +126,18 @@ button{touch-action:manipulation;min-width:0}
 #sc .tag:not(:first-of-type){margin-top:1.2em}
 #tv{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #tv.dragging{cursor:grabbing}
-.songrow{display:flex;align-items:stretch;gap:6px;min-width:0}
-.songrow .song{flex:1;min-width:0;width:auto}
+.songrow{display:flex;align-items:stretch;gap:8px;min-width:0;margin-bottom:8px}
+.songrow .song{flex:1;min-width:0;width:auto;margin:0}
 button.favheart{flex:0 0 48px;min-width:48px;font-size:25px;line-height:1;color:var(--muted);padding:0}
 button.favheart[aria-pressed="true"]{color:#d34b60}
 .favfilter{width:100%;margin-bottom:8px}
+.songrow .favheart{margin:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.hd.selectedsong{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+.selectedsong .songactions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.selectedsong .songactions .favheart{flex:none;width:48px;height:40px;min-height:40px;margin:0}
+.selectedsong .songactions .sm{white-space:nowrap;margin:0}
+.selectedsong .ttl{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -523,9 +530,11 @@ function navRow(){
 function renderLibrary(){
   const s0=songNow(),c=el("div","card");
   if(s0&&!libOpen){
-    const h=el("div","hd"),L=el("div");
+    const h=el("div","hd selectedsong"),L=el("div");
     L.append(el("span","lbl","Wybrana kolęda"),el("div","ttl",s0.t));
-    h.append(L,heart(s0),btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}));
+    const actions=el("div","songactions");
+    actions.append(btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}),heart(s0));
+    h.append(L,actions);
     c.append(h,navRow());pi.append(c);return;
   }
   const lab=el("label","lbl","Szukaj w bibliotece ("+K.length+" kolęd)"),inp=document.createElement("input");
