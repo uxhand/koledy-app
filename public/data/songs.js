@@ -56,20 +56,7 @@ ${R}`.split("\n")},
 [D]Anieli grają, [A]króle witają
 [D]Pasterze śpiewają, [A]bydlęta klękają
 [D]Cuda, cuda [A]ogłaszają!`.split("\n")},
-{id:"e",t:"Ach, ubogi żłobie",k:"C",l:`#1 zwr.
-[C]Ach ubogi [Am]żłobie,
-[C]cóż ja widzę w [G]tobie?
-[C]Droższy widok, niż ma [F]niebo,
-w [G]maleńkiej [C]Osobie.
-[C]Droższy widok, niż ma [F]niebo,
-w [G]maleńkiej [C]Osobie.
-#2 zwr.
-[C]Zbawicielu [Am]drogi,
-[C]takżeś to u[G]bogi?
-[C]Zamieniłeś chwałę [F]nieba
-na [G]nędzne [C]barłogi.
-[C]Zamieniłeś chwałę [F]nieba
-na [G]nędzne [C]barłogi.`.split("\n")}
+{id:"e",t:"Ach, ubogi żłobie",k:"C",l:["#1 zwr.","[C]Ach, u[G]bogi żło[C]bi[G]e, [C]cóż ja wi[F]dzę w [G]tobie?","Dr[G]oższy widok, n[C]iż ma niebo, w [G]maleńkiej o[C]sobie.","[C]Ach, u[G]bogi żło[C]bi[G]e, [C]cóż ja wi[F]dzę w [G]tobie?","Dr[G]oższy widok, n[C]iż ma niebo, w [G]maleńkiej o[C]sobie.","#2 zwr.","Zb[C]awicie[G]lu dro[C]g[G]i, t[C]akżeś to [F]ub[G]ogi!","[G]Opuściłeś śli[C]czne niebo, o[G]brałeś bar[C]łogi.","Zb[C]awicie[G]lu dro[C]g[G]i, t[C]akżeś to [F]ub[G]ogi!","[G]Opuściłeś śli[C]czne niebo, o[G]brałeś bar[C]łogi.","#3 zwr.","[C]Czyżeś n[G]ie mógł so[C]b[G]ie, w na[C]jwiększej [F]oz[G]dobie","[G]obrać pała[C]cu drogiego, n[G]ie w tym leżeć ż[C]łobie?","[C]Czyżeś n[G]ie mógł so[C]b[G]ie, w na[C]jwiększej [F]oz[G]dobie","[G]obrać pała[C]cu drogiego, n[G]ie w tym leżeć ż[C]łobie?","#4 zwr.","[C]Gdy na św[G]iat przy[C]b[G]ywasz, grz[C]echy z nie[F]go z[G]mywasz;","[G]A na zmycie t[C]ej sprosności g[G]orzkie łzy wy[C]lewasz.","[C]Gdy na św[G]iat przy[C]b[G]ywasz, grz[C]echy z nie[F]go z[G]mywasz;","[G]A na zmycie t[C]ej sprosności g[G]orzkie łzy wy[C]lewasz."]}
 ];
 
 // Metadata: editorial starting tempos, not verified performance editions.
@@ -403,7 +390,6 @@ K.push(...[
 // Additional traditional verses, draft chord placement.
 const EXTRA_VERSES={
   "d": "#2 zwr.\n[D]Maryja Panna, Maryja [A]Panna Dzieciątko pia[D]stuje,\n[D]I Józef święty, i Józef [A]święty Ono pielę[D]gnuje.\n#3 zwr.\n[D]Choć w stajeneczce, choć w staje[A]neczce Panna Syna [D]rodzi,\n[D]Przecież On wkrótce, przecież On [A]wkrótce ludzi oswo[D]bodzi.",
-  "e": "#3 zwr.\n[C]Czyżeś nie mógł [Am]sobie\n[C]W największej oz[G]dobie\n[C]Obrać pałacu [F]drogiego,\nNie w [G]tym leżeć [C]żłobie?\n[C]Obrać pałacu [F]drogiego,\nNie w [G]tym leżeć [C]żłobie?",
   "f": "#3 zwr.\n[C]Cicha noc, święta noc,\n[G7]Narodzony [C]Boży Syn,\n[F]Pan wielkiego maje[C]statu\n[F]Niesie dziś całemu [C]światu\n[G7]Odkupienie [C]win,\n[C/G]Odku[G7]pienie [C]win.",
   "g": "#3 zwr.\n[G]Anioł Pański sam ogłosił [D7]te dziwy,\n[G]Których oni nie słyszeli, [D7]jak żywi.",
   "h": "#3 zwr.\n[D]Witaj, Dzieciąteczko w żłobie,\n[A7]Wyznajemy Boga w [D]Tobie.\n[D]Coś się narodził tej nocy,\n[G]Byś nas wyrwał [A7]z czarta [D]mocy.",
@@ -424,3 +410,5 @@ for(const song of K){
 }
 
 Object.assign(K.find(s=>s.id==="b").harmony,{source:"Obraz dostarczony przez użytkownika",status:"transcribed",coverage:"4 zwrotki"});
+
+Object.assign(K.find(s=>s.id==="e").harmony,{source:"Obraz dostarczony przez użytkownika",status:"transcribed",coverage:"4 zwrotki z powtórzeniami"});
