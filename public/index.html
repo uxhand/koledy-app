@@ -673,9 +673,9 @@ function renderPilot(){
   pi.replaceChildren();ui={};dots=[];
   if(!connected){
     const c=el("div","card"),inp=document.createElement("input");
-    inp.className="search";inp.placeholder="Wklej token sesji";inp.maxLength=150;inp.autocapitalize="none";
+    inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj kod QR na telewizorze lub wklej token sesji:"),inp,btn("Połącz","go",()=>connect(inp.value)));
+    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp,btn("Połącz","go",()=>connect(inp.value)));
     pi.append(c);return;
   }
   if(edit&&songNow()){renderEdit(songNow());return}
@@ -723,7 +723,7 @@ renderTV();renderPilot();
 
 /* ---------- połączenie z telewizorem (Ably) ---------- */
 const room=new URLSearchParams(location.hash.slice(1)).get("pokoj");
-if(room)history.replaceState(null,"",location.pathname);
+if(room){try{sessionStorage.setItem("koledy-ticket",room)}catch{} history.replaceState(null,"",location.pathname);}
 let ch=null,lastH="",lastM="";
 function setStatus(st){
   const b=document.getElementById("status");
@@ -746,6 +746,7 @@ function pushTV(force){
 async function connect(code){
 
   code = (code || "").trim();
+  try {const u=new URL(code);if(u.origin===location.origin)code=new URLSearchParams(u.hash.slice(1)).get("pokoj")||code;}catch{}
 
   if(ch)return;
   if(!/^[a-f0-9]{32}\.pilot\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(code)){const b=document.getElementById("status");b.hidden=false;b.textContent="Zeskanuj aktualny kod QR z telewizora.";return;}
@@ -783,6 +784,7 @@ async function connect(code){
     await ch.attach();
 
     connected = true;
+    try{sessionStorage.setItem("koledy-ticket",code)}catch{}
 
     renderTV();
     renderPilot();
@@ -797,6 +799,7 @@ async function connect(code){
 
     ch = null;
     connected = false;
+    try{sessionStorage.removeItem("koledy-ticket")}catch{}
 
     status.hidden = false;
     status.textContent = "Błąd: " + error.message;
@@ -807,7 +810,8 @@ async function connect(code){
 
 }
 
-if(room) connect(room);
+let savedRoom=room;try{savedRoom=savedRoom||sessionStorage.getItem("koledy-ticket")}catch{}
+if(savedRoom) connect(savedRoom);
 
 </script>
 </body>
