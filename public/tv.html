@@ -143,6 +143,8 @@ body{
 
 .sc .tag{margin-top:2.4cqw}
 .sc .tag ~ .tag{margin-top:calc(2.4cqw + 7.26cqw)}
+.mobile .tv{width:100vw;height:100dvh;aspect-ratio:auto}.mobile .sc{transition:transform .14s linear}
+#inviteLink{position:fixed;right:8px;top:8px;z-index:10;background:#25314b;color:white;border:1px solid #8794ad;border-radius:8px;padding:8px}
 </style>
 </head>
 
@@ -161,6 +163,10 @@ body{
 <script>
 
 let code="",ticket="";
+const invite=new URLSearchParams(location.hash.slice(1)).get("pokoj");
+const mobile=!!invite;
+if(mobile){document.body.classList.add("mobile");history.replaceState(null,"",location.pathname);}
+
 
 const sc = document.getElementById("sc");
 const ov = document.getElementById("ov");
@@ -169,7 +175,7 @@ let joined = false;
 
 function showJoin(msg){
 
-  const url = location.origin + "/#pokoj=" + encodeURIComponent(ticket);
+  const url = location.origin + "/join#pokoj=" + encodeURIComponent(ticket);
 
   let qrSvg = "";
 
@@ -210,7 +216,7 @@ function showError(error){
     : "Nieznany błąd połączenia";
 
   if(!joined){
-    showJoin("Błąd Ably" + errorCode + ": " + message);
+    if(mobile)sc.textContent="Błąd połączenia: "+message;else showJoin("Błąd Ably" + errorCode + ": " + message);
   }
 }
 
@@ -221,11 +227,12 @@ async function start(){
   try {
 
 
-    const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});
+    const response=await fetch(mobile?"/api/ably-token?action=viewer&ticket="+encodeURIComponent(invite):"/api/ably-token?action=session",{cache:"no-store"});
     if(!response.ok)throw new Error("API sesji: HTTP "+response.status);
-    const session=await response.json();code=session.room;ticket=session.pilot;
+    const session=await response.json();code=session.room;ticket=mobile?invite:session.pilot;
     if(!code||!ticket||!session.tv)throw new Error("Nieprawidłowa odpowiedź API sesji");
-    showJoin("Łączenie z Ably...");
+    if(mobile){sc.textContent="Łączenie z sesją...";}else showJoin("Łączenie z Ably...");
+    const link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=()=>{const u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(()=>{});else prompt("Link do sesji",u)};document.body.append(link);
     if(typeof AblyPubSub==="undefined")throw new Error("Nie załadowano Ably");
     const ably = AblyPubSub.createClient({
       authUrl: "/api/ably-token?clientId=koledy-tv&ticket="+encodeURIComponent(session.tv),
@@ -237,7 +244,7 @@ async function start(){
       console.log("Stan połączenia:",state.current);
 
       if(state.current === "connected" && !joined){
-        showJoin("Zeskanuj kod telefonem");
+        if(mobile)sc.textContent="Oczekiwanie na prowadzącego...";else showJoin("Zeskanuj kod telefonem");
       }
 
       if(
@@ -276,7 +283,7 @@ async function start(){
       if(!joined) return;
 
       if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
-        sc.style.transform = "translateY(" + d.y + "cqw)";
+        sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) + "cqw)";
       }
 
       if(typeof d.o==="string" && d.o.length<=32){
