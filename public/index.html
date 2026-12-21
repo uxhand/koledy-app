@@ -747,9 +747,9 @@ function pushTV(force){
   if(!ch)return;
   const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className,Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
-  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol]);
+  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol};
+  const msg={y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatRef:dbl,playing,bpm,beats,bpl,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
