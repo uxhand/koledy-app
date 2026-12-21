@@ -139,6 +139,7 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .selectedsong .songactions .sm{white-space:nowrap;margin:0}
 .selectedsong .ttl{overflow-wrap:anywhere}
 
+.connect-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:12px}.connect-actions button{margin:0;max-width:100%}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -655,12 +656,12 @@ function openTempo(trigger){
 function renderPilot(){
   pi.replaceChildren();ui={};dots=[];
   if(!connected){
-    const c=el("div","card"),inp=document.createElement("input");
+    const c=el("div","card"),inp=document.createElement("input"),actions=el("div","connect-actions");
     inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp,btn("Połącz","go",()=>connect(inp.value)));
-    c.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
-    pi.append(c);return;
+    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
+    actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
+    c.append(actions);pi.append(c);return;
   }
   pi.append(btn("Zaproś uczestników",null,showInvite));
   if(edit&&songNow()){renderEdit(songNow());return}
