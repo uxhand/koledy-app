@@ -140,6 +140,7 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .selectedsong .ttl{overflow-wrap:anywhere}
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
 <main>
@@ -658,8 +659,10 @@ function renderPilot(){
     inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
     c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp,btn("Połącz","go",()=>connect(inp.value)));
+    c.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
     pi.append(c);return;
   }
+  pi.append(btn("Zaproś uczestników",null,showInvite));
   if(edit&&songNow()){renderEdit(songNow());return}
   renderLibrary();
   if(libOpen)return;
@@ -723,7 +726,17 @@ renderTV();renderPilot();
 /* ---------- połączenie z telewizorem (Ably) ---------- */
 const room=new URLSearchParams(location.hash.slice(1)).get("pokoj");
 if(room){try{sessionStorage.setItem("koledy-ticket",room)}catch{} history.replaceState(null,"",location.pathname);}
-let ch=null,lastH="",lastM="";
+let ch=null,lastH="",lastM="",activeTicket="";
+function showInvite(){
+  if(!activeTicket)return;
+  const url=location.origin+"/join#pokoj="+encodeURIComponent(activeTicket);
+  const panel=document.createElement("dialog");panel.style.cssText="max-width:90vw;background:#fff;color:#111;border-radius:12px;padding:20px;text-align:center";
+  const title=document.createElement("h2");title.textContent="Zaproś uczestników";panel.append(title);
+  if(typeof qrcode==="function"){const q=qrcode(0,"M");q.addData(url);q.make();const img=document.createElement("img");img.src=q.createDataURL(5,20);img.style.cssText="max-width:100%;height:auto";panel.append(img)}
+  const input=document.createElement("input");input.value=url;input.readOnly=true;input.style.width="100%";input.onclick=()=>input.select();panel.append(input);
+  const share=document.createElement("button");share.textContent="Udostępnij link";share.onclick=()=>{if(navigator.share)navigator.share({url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>input.select());else input.select()};panel.append(share);
+  const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();panel.append(close);panel.addEventListener("close",()=>panel.remove());document.body.append(panel);panel.showModal();
+}
 function setStatus(st){
   const b=document.getElementById("status");
   const bad=["failed","suspended","disconnected"].includes(st);
@@ -783,6 +796,7 @@ async function connect(code){
     await ch.attach();
 
     connected = true;
+    activeTicket=code;
     try{sessionStorage.setItem("koledy-ticket",code)}catch{}
 
     renderTV();
