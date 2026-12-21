@@ -37,6 +37,11 @@ module.exports=async(req,res)=>{
       const room=crypto.randomBytes(16).toString("hex"),exp=now+SESSION_MS;
       return res.status(200).json({room,pilot:issue(key,room,"pilot",exp),tv:issue(key,room,"tv",exp)});
     }
+    if(req.query.action==="viewer"){
+      const session=verify(key,req.query.ticket,"pilot");
+      if(!session)return res.status(403).json({error:"Invalid or expired session"});
+      return res.status(200).json({room:session.room,tv:issue(key,session.room,"tv",Number(req.query.ticket.split(".")[2]))});
+    }
     const role=req.query.clientId==="koledy-tv"?"tv":req.query.clientId==="koledy-pilot"?"pilot":null;
     const session=role&&verify(key,req.query.ticket,role);
     if(!session)return res.status(403).json({error:"Invalid or expired session"});
