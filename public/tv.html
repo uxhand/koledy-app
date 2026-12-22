@@ -145,7 +145,7 @@ body{
 .sc .tag ~ .tag{margin-top:calc(2.4cqw + 7.26cqw)}
 .mobile .tv{width:100vw;height:100dvh;aspect-ratio:auto}.mobile .sc{transition:transform .14s linear}
 #inviteLink{position:fixed;right:8px;top:8px;z-index:10;background:#25314b;color:white;border:1px solid #8794ad;border-radius:8px;padding:8px}
-</style>
+.l.active-lyric{background:rgba(255,215,90,.16);border-radius:4px;box-shadow:inset 3px 0 #e6c97e}</style>
 </head>
 
 <body>
@@ -281,6 +281,7 @@ async function start(){
       }
 
       if(!joined) return;
+      sc.querySelectorAll(".l").forEach((line,i)=>line.classList.toggle("active-lyric",i===d.activeLine));
 
       if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
         sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) + "cqw)";
