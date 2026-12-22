@@ -294,6 +294,8 @@ body{
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
 .sc .tag{color:#ff6262}.sc.hide-chords .f b{visibility:hidden}
 body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;height:56.25vw;max-width:177.7778vh;max-height:100vh}.mobile .tv{height:100vh;max-width:none}.ov{top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}.ov.s{align-items:flex-start;justify-content:flex-end}
+.ov.s.interlude{top:2.5vw;right:2.5vw;bottom:auto;left:auto;display:block;max-width:90%;box-sizing:border-box;padding:1.3vw 2.3vw;border-radius:1.2vw;background:#0c1224;border:1px solid #53617b;box-shadow:0 2px 9px rgba(0,0,0,.6);text-align:center;line-height:1.2}
+@supports (container-type:inline-size){.ov.s.interlude{top:2.5cqw;right:2.5cqw;padding:1.3cqw 2.3cqw;border-radius:1.2cqw}}
 </style>
 </head>
 
@@ -457,8 +459,8 @@ function start(){
         ov.textContent = d.o;
       }
 
-      if(["ov","ov s"].indexOf(d.oc)!==-1){
-        ov.className = d.oc;
+      if(["ov","ov s","ov s interlude"].indexOf(d.oc)!==-1){
+        ov.className = d.oc==="ov s"&&d.interlude>0?"ov s interlude":d.oc;
       }
 
     }
