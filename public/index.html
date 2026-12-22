@@ -144,7 +144,8 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .sc.block-view .l{font-size:3.65cqw;line-height:1.12;margin-bottom:1.2cqw}
 .sc.block-view .f b{font-size:2.9cqw;min-height:3.2cqw}
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
-.sc .tag{color:#ff6262}</style>
+.sc .tag{color:#ff6262}.tempo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tempo>.tap{font-size:clamp(13px,3.8vw,17px);padding:10px 12px;white-space:normal}.row.eq.subdivisions{gap:6px}.row.eq.subdivisions>button{height:72px;min-height:72px;box-sizing:border-box;padding:8px 5px;gap:5px;white-space:normal;line-height:1.15;justify-content:center;font-weight:400}.row.eq.subdivisions>button svg{display:block;width:100%;height:30px;flex:none;overflow:visible}.row.eq.subdivisions>button span{font-size:clamp(10px,2.8vw,12px);text-align:center;overflow-wrap:normal;max-width:100%}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
@@ -594,17 +595,17 @@ function renderLibrary(){
   fill();c.append(navRow(),filter,lab,list);pi.append(c);
 }
 function subdivisionBox(){
- const row=el("div","row eq");row.setAttribute("role","group");row.setAttribute("aria-label","Podział miary");
+ const row=el("div","row eq subdivisions");row.setAttribute("role","group");row.setAttribute("aria-label","Podział miary");
  const options=beats===6?[["eighth","Ósemki"],["dotted","Ćwierćnuty z kropką"]]:[["quarter","Ćwierćnuta"],["eighth","Ósemki"],["swing","Swing"],["triplet","Triola"]];
  for(const [id,label] of options){
   const b=btn("",null,()=>{subdivision=id;saveSong();row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
-  b.setAttribute("aria-pressed",String(subdivision===id));b.setAttribute("aria-label",label);b.title=label;b.style.cssText="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:5px 2px";
+  b.setAttribute("aria-pressed",String(subdivision===id));b.setAttribute("aria-label",label);b.title=label;
   const wide=beats===6,w=wide?180:90,xs=wide?(id==="eighth"?[20,44,68,108,132,156]:[50,120]):id==="quarter"?[42]:id==="eighth"?[28,57]:[22,44,66];
-  let markup=xs.map(x=>'<ellipse cx="'+x+'" cy="50" rx="7" ry="4.7" transform="rotate(-18 '+x+' 50)" fill="currentColor"/><path d="M'+(x+6)+' 49 V20" stroke="currentColor" stroke-width="2"/>'+(id==="dotted"?'<circle cx="'+(x+15)+'" cy="48" r="2.5" fill="currentColor"/>':"")).join("");
-  if(id==="eighth")markup+='<path d="'+(wide?"M26 20 H74 M114 20 H162":"M34 20 H63")+'" stroke="currentColor" stroke-width="5"/>';
+  let markup=xs.map(x=>'<ellipse cx="'+x+'" cy="50" rx="6" ry="3.9" transform="rotate(-18 '+x+' 50)" fill="currentColor"/><path d="M'+(x+6)+' 49 V20" stroke="currentColor" stroke-width="1.25"/>'+(id==="dotted"?'<circle cx="'+(x+15)+'" cy="48" r="1.8" fill="currentColor"/>':"")).join("");
+  if(id==="eighth")markup+='<path d="'+(wide?"M26 20 H74 M114 20 H162":"M34 20 H63")+'" stroke="currentColor" stroke-width="3"/>';
   if(id==="swing"||id==="triplet")markup+='<path d="M28 20 H72" stroke="currentColor" stroke-width="5"/><text x="49" y="12" font-size="13" text-anchor="middle" fill="currentColor">3</text>';
-  if(id==="swing")markup+='<path d="M22 56 Q33 66 44 56" stroke="currentColor" stroke-width="1.5" fill="none"/>';
-  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' 65" style="width:100%;height:48px;max-width:'+(wide?180:90)+'px">'+markup+'</svg>';const caption=el("span",null,label);caption.style.fontSize="11px";b.append(caption);row.append(b);
+  if(id==="swing")markup+='<path d="M22 56 Q33 66 44 56" stroke="currentColor" stroke-width="1" fill="none"/>';
+  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+w+' 65" style="max-width:'+(wide?92:46)+'px">'+markup+'</svg>';const caption=el("span",null,label);b.append(caption);row.append(b);
  }return row;
 }
 function preview(){
@@ -719,7 +720,7 @@ function renderPilot(){
   mi.setAttribute("aria-label","Zwolnij tempo");pl.setAttribute("aria-label","Przyspiesz tempo");
   const pm=el("div","pm"),st=el("div","stepper");
   pm.append(mi,pl);st.append(bv,pm);
-  tb.append(st,btn("TAP Tempo","tap",tap));
+  tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   c2.append(speedBox(),r5,r4,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),soundBox(),d);
 
