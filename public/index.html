@@ -534,7 +534,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=2;renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;dbl=s.id==="e";pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=2;renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
