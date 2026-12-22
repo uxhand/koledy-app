@@ -6,10 +6,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolędy – telewizor</title>
 
+<script>window.onerror=function(m){var e=document.getElementById("connection-status")||document.getElementById("sc");if(e)e.textContent="Błąd przeglądarki: "+m;};</script>
 <script src="https://cdn.ably.com/lib/ably.min-3.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
 <style>
+html,body{
+  height:100%;
+  margin:0;
+  background:#0c1224;
+  color:#f1f2f6;
+  font:16px system-ui,sans-serif;
+}
+
+body{
+  display:grid;
+  place-items:center;
+}
+
+.tv{
+  container-type:inline-size;
+  position:relative;
+  overflow:hidden;
+  width:100vw;height:56.25vw;
+  aspect-ratio:16/9;
+  background:#0c1224;
+}
+
+.sc{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  padding:4vw 5vw;
+  box-sizing:border-box;
+  will-change:transform;
+  transition:transform .14s linear;
+}
+
+.sc h2{
+  font:700 6vw Georgia,"Times New Roman",serif;
+  color:#e6c97e;
+  margin:0 0 3vw;
+}
+
+.sc h2 small{
+  font:600 3.6vw system-ui,sans-serif;
+  margin-left:3vw;
+}
+
+.wait{
+  text-align:center;
+  font-size:4.4vw;
+  padding-top:10vw;
+  color:#9aa3ba;
+}
+
+.l{
+  font:4.4vw/1.15 Georgia,"Times New Roman",serif;
+  margin-bottom:2.2vw;
+  white-space:pre-wrap;
+}
+
+.f{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:bottom;
+}
+
+.f b{
+  font:700 3.4vw system-ui,sans-serif;
+  color:#e6c97e;
+  min-height:3.8vw;
+}
+
+.tag{
+  font:700 2.6vw system-ui,sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#8ea0c8;
+  margin:2.4vw 0 1vw;
+}
+
+.ov{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font:700 22vw system-ui,sans-serif;
+  color:#e6c97e;
+  pointer-events:none;
+}
+
+.ov.s{
+  font-size:6vw;
+  place-items:start end;
+  padding:2.5vw;
+}
+
+.join{
+  text-align:center;
+  padding-top:1vw;
+}
+
+.join h1{
+  font:700 7vw Georgia,"Times New Roman",serif;
+  color:#e6c97e;
+  margin:0 0 2vw;
+}
+
+.qr{
+  width:32vw;
+  margin:0 auto;
+  background:#fff;
+  padding:1.6vw;
+  border-radius:2vw;
+  box-sizing:border-box;
+}
+
+.qr svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.join p{
+  font-size:3vw;
+  color:#9aa3ba;
+  margin:2vw 0 1vw;
+}
+
+.join b{
+  font-size:4.6vw;
+  letter-spacing:.3em;
+  color:#e6c97e;
+}
+
+.sc .tag{margin-top:2.4vw}
+.sc .tag ~ .tag{margin-top:calc(2.4vw + 7.26vw)}
+.mobile .tv{width:100vw;height:100vh;aspect-ratio:auto}.mobile .sc{transition:transform .14s linear}
+#inviteLink{position:fixed;right:8px;top:8px;z-index:10;background:#25314b;color:white;border:1px solid #8794ad;border-radius:8px;padding:8px}
+.l.active-lyric{background:rgba(255,215,90,.16);border-radius:4px;box-shadow:inset 3px 0 #e6c97e}
+.sc.block-view .l{font-size:3.65vw;line-height:1.12;margin-bottom:1.2vw}
+.sc.block-view .f b{font-size:2.9vw;min-height:3.2vw}
+.sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1vw;margin:1.4vw 0 0.6vw}
+.sc .tag{color:#ff6262}.sc.hide-chords .f b{visibility:hidden}
+
+
 html,body{
   height:100%;
   margin:0;
@@ -150,6 +293,7 @@ body{
 .sc.block-view .f b{font-size:2.9cqw;min-height:3.2cqw}
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
 .sc .tag{color:#ff6262}.sc.hide-chords .f b{visibility:hidden}
+body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;height:56.25vw;max-width:177.7778vh;max-height:100vh}.mobile .tv{height:100vh;max-width:none}.ov{top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}.ov.s{align-items:flex-start;justify-content:flex-end}
 </style>
 </head>
 
@@ -168,7 +312,7 @@ body{
 <script>
 
 let code="",ticket="";
-const invite=new URLSearchParams(location.hash.slice(1)).get("pokoj");
+const match=location.hash.match(/(?:^#|&)pokoj=([^&]+)/);const invite=match?decodeURIComponent(match[1]):null;
 const mobile=!!invite;
 if(mobile){document.body.classList.add("mobile");history.replaceState(null,"",location.pathname);}
 
@@ -237,7 +381,7 @@ async function start(){
     const session=await response.json();code=session.room;ticket=mobile?invite:session.pilot;
     if(!code||!ticket||!session.tv)throw new Error("Nieprawidłowa odpowiedź API sesji");
     if(mobile){sc.textContent="Łączenie z sesją...";}else showJoin("Łączenie z Ably...");
-    const link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=()=>{const u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(()=>{});else prompt("Link do sesji",u)};document.body.append(link);
+    const link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=()=>{const u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(()=>{});else prompt("Link do sesji",u)};document.body.appendChild(link);
     if(typeof AblyPubSub==="undefined")throw new Error("Nie załadowano Ably");
     const ably = AblyPubSub.createClient({
       authUrl: "/api/ably-token?clientId=koledy-tv&ticket="+encodeURIComponent(session.tv),
@@ -278,21 +422,21 @@ async function start(){
           if(typeof n==="string")return document.createTextNode(n.slice(0,2000));
           if(!Array.isArray(n)||n.length!==3||!["h2","small","div","span","b"].includes(n[0])||!["","wait","tag","l","f"].includes(n[1])||!Array.isArray(n[2])||n[2].length>500)return null;
           const e=document.createElement(n[0]);e.className=n[1];
-          for(const child of n[2]){const x=safe(child,depth+1);if(x)e.append(x)}
+          for(const child of n[2]){const x=safe(child,depth+1);if(x)e.appendChild(x)}
           return e;
         }
-        for(const n of d.h){const x=safe(n);if(x)frag.append(x)}
-        joined=true;sc.replaceChildren(frag);
+        for(const n of d.h){const x=safe(n);if(x)frag.appendChild(x)}
+        joined=true;while(sc.firstChild)sc.removeChild(sc.firstChild);sc.appendChild(frag);
       }
 
       if(!joined) return;
       sc.classList.toggle("hide-chords",!invite&&d.hideChords===true);
       sc.classList.toggle("block-view",d.song==="f"||d.song==="n"||d.song==="e");
-      sc.querySelectorAll(".l").forEach((line,i)=>line.classList.toggle("active-lyric",i===d.activeLine));
+      Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===d.activeLine)});
 
       const windowLine=Number.isInteger(d.windowLine)&&d.windowLine>=0?sc.querySelectorAll(".l")[d.windowLine]:null;
       if(windowLine){const screen=document.getElementById("tv");const rows=sc.querySelectorAll(".l"),top=screen.clientWidth*.025,last=rows[Math.min(d.windowLine+3,rows.length-1)],active=rows[d.activeLine];let yy=Math.min(top-windowLine.offsetTop,screen.clientHeight-top-last.offsetTop-last.offsetHeight);if(active)yy=Math.max(yy,top-active.offsetTop);sc.style.transform="translateY("+yy+"px)"}else if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
-        sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) + "cqw)";
+        sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) * document.getElementById("tv").clientWidth/100 + "px)";
       }
 
       if(typeof d.o==="string" && d.o.length<=32){
