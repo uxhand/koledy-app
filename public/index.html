@@ -146,14 +146,15 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
 .sc .tag{color:#ff6262}.tempo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tempo>.tap{font-size:clamp(13px,3.8vw,17px);padding:10px 12px;white-space:normal}.row.eq.subdivisions{gap:6px}.row.eq.subdivisions>button{height:72px;min-height:72px;box-sizing:border-box;padding:8px 5px;gap:5px;white-space:normal;line-height:1.15;justify-content:center;font-weight:400}.row.eq.subdivisions>button svg{display:block;width:100%;height:30px;flex:none;overflow:visible}.row.eq.subdivisions>button span{font-size:clamp(10px,2.8vw,12px);text-align:center;overflow-wrap:normal;max-width:100%}
  .preview-tools{display:flex;gap:6px;margin:4px 0 7px}.preview-tools button{flex:1;min-height:36px;padding:5px 7px;border-radius:10px;font-size:13px;white-space:nowrap}.preview-tools button:last-child{flex:1.6}#previewScore{width:100%;height:clamp(220px,42vh,420px);border:0;border-radius:12px;background:white}#previewScore[hidden]{display:none}.tvwrap.notes #tv{position:absolute;left:0;top:0;visibility:hidden;width:100%;pointer-events:none}.tvwrap.expanded{position:fixed;inset:0;z-index:100;padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}.tvwrap.expanded #tv{flex:1;aspect-ratio:auto;min-height:0}.tvwrap.expanded #previewScore{flex:1;height:auto;min-height:0}.tvwrap.expanded.notes #tv{height:auto;aspect-ratio:16/9;flex:none}.sc .l{font-size:calc(4.4cqw * var(--preview-scale,1))}.sc .f b{font-size:calc(3.4cqw * var(--preview-scale,1));min-height:calc(3.8cqw * var(--preview-scale,1))}.sc.block-view .l{font-size:calc(3.65cqw * var(--preview-scale,1))}.sc.block-view .f b{font-size:calc(2.9cqw * var(--preview-scale,1));min-height:calc(3.2cqw * var(--preview-scale,1))}
-.preview-tools[hidden]{display:none}.preview-transport{display:none}.tvwrap.expanded .preview-transport{display:flex;gap:8px;padding-top:8px;flex:none}.preview-transport button{flex:1;min-height:48px;border-radius:12px}.preview-transport #previewStop{background:#a52c39;color:white;border-color:#a52c39}.preview-transport #previewStop.flash{background:#ed4255}.tvwrap.expanded{top:0;bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden}.tvwrap.expanded .preview-tools{flex:none}.tvwrap.expanded .preview-transport{order:1;padding:0 0 8px}.tvwrap.expanded .preview-tools{order:0}.tvwrap.expanded #tv,.tvwrap.expanded #previewScore{order:2;flex:1 1 0;min-height:0;height:0}.tvwrap.expanded.notes #tv{position:absolute;flex:none;height:auto;aspect-ratio:16/9}.selectedsong{display:flex;justify-content:flex-end}.selectedsong .songactions{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;grid-template-columns:none}.selectedsong .songactions>button:last-child{flex:1}.selectedsong+div .ttl{font-size:23px;line-height:1.15}.sc.local-hide-chords .f b{visibility:hidden}.interlude-btn{width:100%;min-height:44px;font-size:15px;white-space:normal;line-height:1.2;text-align:center}.selectedsong+div{text-align:center}.selectedsong .songactions>button:last-child{background:#e6c97e;color:#171c30;border-color:#e6c97e;font-weight:700}</style>
+.preview-tools[hidden],.tv-size-tools[hidden]{display:none}.tv-size-tools{display:flex;align-items:center;gap:6px;margin:0 0 7px}.tv-size-tools>span{flex:1;font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted)}.tv-size-tools button{min-width:44px;min-height:36px;padding:5px 9px;border-radius:10px;font-size:13px;white-space:nowrap}.tv-size-tools #tvTextReset{min-width:56px;font-variant-numeric:tabular-nums}.tvwrap.expanded .tv-size-tools{flex:none;order:1}.tvwrap.expanded .preview-transport{order:2}.tvwrap.expanded #tv,.tvwrap.expanded #previewScore{order:3}.preview-transport{display:none}.tvwrap.expanded .preview-transport{display:flex;gap:8px;padding-top:8px;flex:none}.preview-transport button{flex:1;min-height:48px;border-radius:12px}.preview-transport #previewStop{background:#a52c39;color:white;border-color:#a52c39}.preview-transport #previewStop.flash{background:#ed4255}.tvwrap.expanded{top:0;bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden}.tvwrap.expanded .preview-tools{flex:none}.tvwrap.expanded .preview-transport{order:2;padding:0 0 8px}.tvwrap.expanded .preview-tools{order:0}.tvwrap.expanded #tv,.tvwrap.expanded #previewScore{order:3;flex:1 1 0;min-height:0;height:0}.tvwrap.expanded.notes #tv{position:absolute;flex:none;height:auto;aspect-ratio:16/9}.selectedsong{display:flex;justify-content:flex-end}.selectedsong .songactions{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;grid-template-columns:none}.selectedsong .songactions>button:last-child{flex:1}.selectedsong+div .ttl{font-size:23px;line-height:1.15}.sc.local-hide-chords .f b{visibility:hidden}.interlude-btn{width:100%;min-height:44px;font-size:15px;white-space:normal;line-height:1.2;text-align:center}.selectedsong+div{text-align:center}.selectedsong .songactions>button:last-child{background:#e6c97e;color:#171c30;border-color:#e6c97e;font-weight:700}</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
 <main>
 <div id="status" class="banner" hidden></div>
 <div class="tvwrap">
-<div class="preview-tools" hidden><button id="previewMinus" aria-label="Zmniejsz tekst">A−</button><button id="previewPlus" aria-label="Powiększ tekst">A+</button><button id="previewMode" aria-pressed="false">Nuty</button><button id="previewFull">⛶ Pełny ekran</button></div>
+<div class="preview-tools" hidden><button id="previewMinus" aria-label="Zmniejsz podgląd na telefonie">A−</button><button id="previewPlus" aria-label="Powiększ podgląd na telefonie">A+</button><button id="previewMode" aria-pressed="false" aria-label="Pokaż nuty na telefonie">Nuty</button><button id="previewFull">⛶ Pełny ekran</button></div>
+<div class="tv-size-tools" hidden aria-label="Wielkość tekstu na telewizorze"><span>Tekst na TV</span><button id="tvTextMinus" aria-label="Zmniejsz tekst na TV">A−</button><button id="tvTextReset" aria-label="Przywróć domyślną wielkość tekstu na TV" title="Przywróć 100%">100%</button><button id="tvTextPlus" aria-label="Powiększ tekst na TV">A+</button></div>
 <div class="tv" id="tv"><div class="sc" id="sc"></div><div class="ov" id="ov"></div></div>
 <iframe id="previewScore" title="Podgląd nut" hidden></iframe><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button></div></div>
 <div id="pilot"></div>
@@ -788,12 +789,18 @@ function setStatus(st){
   if(bad)b.textContent="Brak połączenia z telewizorem. Sprawdź, czy w Vercelu jest zmienna ABLY_API_KEY.";
 }
 let previewScale=1,previewNotes=false,previewExpanded=false;
+let tvTextScale=1,sessionWithoutTV=false;
+try{const saved=Number(localStorage.getItem("koledy-tv-text-scale-v1"));if(saved>=.7&&saved<=1.5)tvTextScale=Math.round(saved*10)/10}catch{}
+const tvSizeTools=document.querySelector(".tv-size-tools"),tvTextMinus=document.getElementById("tvTextMinus"),tvTextReset=document.getElementById("tvTextReset"),tvTextPlus=document.getElementById("tvTextPlus");
+function paintTVTextScale(){tvTextReset.textContent=Math.round(tvTextScale*100)+"%";tvTextMinus.disabled=tvTextScale<=.7;tvTextPlus.disabled=tvTextScale>=1.5}
+function changeTVTextScale(value){tvTextScale=Math.max(.7,Math.min(1.5,Math.round(value*10)/10));paintTVTextScale();try{localStorage.setItem("koledy-tv-text-scale-v1",String(tvTextScale))}catch{}pushTV(true)}
+tvTextMinus.onclick=()=>changeTVTextScale(tvTextScale-.1);tvTextPlus.onclick=()=>changeTVTextScale(tvTextScale+.1);tvTextReset.onclick=()=>changeTVTextScale(1);paintTVTextScale();
 const previewWrap=document.querySelector(".tvwrap"),previewFrame=document.getElementById("previewScore"),previewMode=document.getElementById("previewMode"),previewFull=document.getElementById("previewFull");
 function resizePreview(){const oldSpan=Math.max(1,y0-endY),p=(y0-y)/oldSpan;measure();y=y0-p*Math.max(1,y0-endY);apply()}
 function changePreviewScale(delta){if(previewNotes){previewFrame.contentWindow?.postMessage({type:"preview-zoom",delta},location.origin);return}previewScale=Math.max(.65,Math.min(1.8,Math.round((previewScale+delta*.1)*100)/100));sc.style.setProperty("--preview-scale",previewScale);resizePreview()}
 document.getElementById("previewMinus").onclick=()=>changePreviewScale(-1);
 document.getElementById("previewPlus").onclick=()=>changePreviewScale(1);
-previewMode.onclick=()=>{if(!activeTicket){alert("Najpierw rozpocznij sesję.");return}previewNotes=!previewNotes;previewWrap.classList.toggle("notes",previewNotes);previewMode.textContent=previewNotes?"Tekst":"Nuty";previewMode.setAttribute("aria-pressed",String(previewNotes));previewFrame.hidden=!previewNotes;if(previewNotes){previewFrame.src="/score#pokoj="+encodeURIComponent(activeTicket)}else{previewFrame.src="about:blank";requestAnimationFrame(resizePreview)}};
+previewMode.onclick=()=>{if(!activeTicket){alert("Najpierw rozpocznij sesję.");return}previewNotes=!previewNotes;previewWrap.classList.toggle("notes",previewNotes);previewMode.textContent=previewNotes?"Tekst":"Nuty";previewMode.setAttribute("aria-pressed",String(previewNotes));previewMode.setAttribute("aria-label",previewNotes?"Pokaż tekst na telefonie":"Pokaż nuty na telefonie");document.getElementById("previewMinus").setAttribute("aria-label",previewNotes?"Zmniejsz nuty na telefonie":"Zmniejsz podgląd na telefonie");document.getElementById("previewPlus").setAttribute("aria-label",previewNotes?"Powiększ nuty na telefonie":"Powiększ podgląd na telefonie");previewFrame.hidden=!previewNotes;if(previewNotes){previewFrame.src="/score#pokoj="+encodeURIComponent(activeTicket)}else{previewFrame.src="about:blank";requestAnimationFrame(resizePreview)}};
 function expandPreview(on){previewExpanded=on;previewWrap.classList.toggle("expanded",on);previewFull.textContent=on?"✕ Zamknij":"⛶ Pełny ekran";document.body.style.overflow=on?"hidden":"";requestAnimationFrame(resizePreview)}
 previewFull.onclick=()=>expandPreview(!previewExpanded);
 document.getElementById("previewStart").onclick=()=>{if(!connected||!songNow())return;if(held&&intro){toggleIntro();return}start()};
@@ -804,9 +811,9 @@ function pushTV(force){
   const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
   const position=timelinePosition(K.find(s=>s.id===cur),timeline,scoreBeats);
-  const m=JSON.stringify([position.measure,position.verse,yy,ov.textContent,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
+  const m=JSON.stringify([tvTextScale,position.measure,position.verse,yy,ov.textContent,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={interlude:interludeRemaining>0?Math.ceil(interludeRemaining/beatLength()):0,hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={tvTextScale:sessionWithoutTV?1:tvTextScale,interlude:interludeRemaining>0?Math.ceil(interludeRemaining/beatLength()):0,hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
@@ -854,7 +861,7 @@ async function connect(code,withoutTV=false){
 
     connected = true;
     activeTicket=code;
-    document.querySelector(".preview-tools").hidden=!withoutTV;
+    sessionWithoutTV=withoutTV;document.querySelector(".preview-tools").hidden=false;tvSizeTools.hidden=withoutTV;paintTVTextScale();
     try{sessionStorage.setItem("koledy-local-preview",withoutTV?code:"")}catch{}
     try{sessionStorage.setItem("koledy-ticket",code)}catch{}
 
@@ -871,7 +878,7 @@ async function connect(code,withoutTV=false){
 
     ch = null;
     connected = false;
-    document.querySelector(".preview-tools").hidden=true;
+    document.querySelector(".preview-tools").hidden=true;tvSizeTools.hidden=true;
     try{sessionStorage.removeItem("koledy-local-preview");sessionStorage.removeItem("koledy-ticket")}catch{}
 
     status.hidden = false;
