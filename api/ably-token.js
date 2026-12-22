@@ -25,6 +25,17 @@ module.exports=async(req,res)=>{
   if(req.headers["sec-fetch-site"]==="cross-site") return res.status(403).json({error:"Forbidden"});
   const key=process.env.ABLY_API_KEY?.trim();
   if(!key) return res.status(503).json({error:"Service unavailable"});
+  if(req.query.action==="state"){
+    const session=verify(key,req.query.ticket,"tv");
+    if(!session)return res.status(403).json({error:"Invalid or expired session"});
+    try{
+      const ably=createHttpClient({key});
+      const page=await ably.channels.get("koledy:"+session.room).history({limit:60,direction:"backwards"});
+      const messages=page.items.filter(m=>m.name==="tv");
+      const latest=messages[0],full=messages.find(m=>Array.isArray(m.data?.h));
+      return res.status(200).json({id:latest?.id||null,data:latest?{...(full?{h:full.data.h}:{}),...latest.data}:null});
+    }catch(error){return res.status(503).json({error:"State unavailable"});}
+  }
   const now=Date.now();
   const ip=String(req.headers["x-vercel-forwarded-for"]||req.socket?.remoteAddress||"unknown").slice(0,128);
   for(const [k,v] of limits) if(v.until<=now) limits.delete(k);
