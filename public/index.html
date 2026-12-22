@@ -738,8 +738,9 @@ function showInvite(){
   const title=document.createElement("h2");title.textContent="Zaproś uczestników";panel.append(title);
   if(typeof qrcode==="function"){const q=qrcode(0,"M");q.addData(url);q.make();const img=document.createElement("img");img.src=q.createDataURL(5,20);img.style.cssText="max-width:100%;height:auto";panel.append(img)}
   const input=document.createElement("input");input.value=url;input.readOnly=true;input.style.width="100%";input.onclick=()=>input.select();panel.append(input);
-  const share=document.createElement("button");share.textContent="Udostępnij link";share.onclick=()=>{if(navigator.share)navigator.share({url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>input.select());else input.select()};panel.append(share);
-  const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();panel.append(close);panel.addEventListener("close",()=>panel.remove());document.body.append(panel);panel.showModal();
+  const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px";panel.append(actions);
+  const share=document.createElement("button");share.textContent="Udostępnij link";share.onclick=()=>{if(navigator.share)navigator.share({url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>input.select());else input.select()};share.style.margin="0";actions.append(share);
+  const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();close.style.margin="0";actions.append(close);panel.addEventListener("close",()=>panel.remove());document.body.append(panel);panel.showModal();
 }
 function setStatus(st){
   const b=document.getElementById("status");
