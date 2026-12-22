@@ -149,7 +149,8 @@ body{
 .sc.block-view .l{font-size:3.65cqw;line-height:1.12;margin-bottom:1.2cqw}
 .sc.block-view .f b{font-size:2.9cqw;min-height:3.2cqw}
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
-.sc .tag{color:#ff6262}</style>
+.sc .tag{color:#ff6262}.sc.hide-chords .f b{visibility:hidden}
+</style>
 </head>
 
 <body>
@@ -285,7 +286,8 @@ async function start(){
       }
 
       if(!joined) return;
-      sc.classList.toggle("block-view",d.song==="f"||d.song==="n");
+      sc.classList.toggle("hide-chords",!invite&&d.hideChords===true);
+      sc.classList.toggle("block-view",d.song==="f"||d.song==="n"||d.song==="e");
       sc.querySelectorAll(".l").forEach((line,i)=>line.classList.toggle("active-lyric",i===d.activeLine));
 
       const windowLine=Number.isInteger(d.windowLine)&&d.windowLine>=0?sc.querySelectorAll(".l")[d.windowLine]:null;
