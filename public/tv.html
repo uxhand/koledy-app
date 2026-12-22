@@ -314,6 +314,7 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 let code="",ticket="";
 const match=location.hash.match(/(?:^#|&)pokoj=([^&]+)/);const invite=match?decodeURIComponent(match[1]):null;
 const mobile=!!invite;
+function fitTV(){var el=document.getElementById("tv");var w=mobile?window.innerWidth:Math.min(window.innerWidth,window.innerHeight*16/9);el.style.width=w+"px";el.style.height=(mobile?window.innerHeight:w*9/16)+"px";}fitTV();window.addEventListener("resize",fitTV);
 if(mobile){document.body.classList.add("mobile");history.replaceState(null,"",location.pathname);}
 
 
