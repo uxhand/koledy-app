@@ -123,7 +123,8 @@ button{touch-action:manipulation;min-width:0}
 @media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
 @media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
 
-#sc .tag:not(:first-of-type){margin-top:1.2em}
+.sc .tag{margin-top:2.4cqw}
+.sc .tag ~ .tag{margin-top:calc(2.4cqw + 7.26cqw)}
 #tv{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #tv.dragging{cursor:grabbing}
 .songrow{display:flex;align-items:stretch;gap:8px;min-width:0;margin-bottom:8px}
@@ -138,7 +139,13 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .selectedsong .songactions .sm{white-space:nowrap;margin:0}
 .selectedsong .ttl{overflow-wrap:anywhere}
 
-</style>
+.connect-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:12px}.connect-actions button{margin:0;max-width:100%}
+.l.active-lyric{background:rgba(255,215,90,.16);border-radius:4px;box-shadow:inset 3px 0 #e6c97e}
+.sc.block-view .l{font-size:3.65cqw;line-height:1.12;margin-bottom:1.2cqw}
+.sc.block-view .f b{font-size:2.9cqw;min-height:3.2cqw}
+.sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
+.sc .tag{color:#ff6262}</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
 <main>
@@ -177,7 +184,7 @@ function heart(song,onChange){
  b.onclick=()=>{toggleFavorite(song.id);paint();if(onChange)onChange()};paint();return b;
 }
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
-let playing=false,counting=false,metro=false,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
+let playing=false,counting=false,metro=true,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
 const storageKey="koledy-song-settings-v2";
 let savedSongs={};
 try{savedSongs=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{}
@@ -201,9 +208,13 @@ function measure(){
   step=n>1?(lines[n-1].offsetTop-lines[0].offsetTop)/(n-1):lines[0].offsetHeight;
   endY=-(lines[n-1].offsetTop-readY);
 }
+function musicalLine(ahead=0){const bars=cur==="f"?4:(cur==="n"||cur==="e")?2:0;return bars?Math.min(lines.length-1,Math.floor((scoreBeats+ahead)/(bars*3))):-1}
+function lyricWindow(){const index=musicalLine();if(index<0)return -1;let start=0;const song=K.find(s=>s.id===cur);if(!song)return index;for(const [bi,b] of blocks(song.l).entries()){const reps=repeatCount(b,bi);for(let r=0;r<reps;r++){const len=b.lines.length;if(index<start+len){const offset=index-start;return start+Math.floor(offset/2)*2}start+=len}}return index}
 function apply(){
+  const active=playing?musicalLine():selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
   sc.style.transform="translateY("+y+"px)";
 }
+let selectedStart=-1,dragOrigin=0,dragMoved=false,dragLine=null;
 let dragPointer=null,dragLast=0;
 function shiftPreview(delta){
   if(!connected||!lines.length||edit)return;
@@ -211,16 +222,16 @@ function shiftPreview(delta){
 }
 tv.addEventListener("pointerdown",e=>{
   if(!connected||!lines.length||edit||dragPointer!==null||e.button!==0)return;
-  dragPointer=e.pointerId;dragLast=e.clientY;
+  dragPointer=e.pointerId;dragLast=e.clientY;dragOrigin=e.clientY;dragMoved=false;dragLine=e.target.closest(".l");
   tv.setPointerCapture(e.pointerId);tv.classList.add("dragging");
 });
 tv.addEventListener("pointermove",e=>{
   if(e.pointerId!==dragPointer)return;
-  shiftPreview(e.clientY-dragLast);dragLast=e.clientY;
+  if(Math.abs(e.clientY-dragOrigin)>7)dragMoved=true;if(dragMoved)shiftPreview(e.clientY-dragLast);dragLast=e.clientY;
 });
 function endDrag(e){
   if(e.pointerId!==dragPointer)return;
-  dragPointer=null;tv.classList.remove("dragging");last=performance.now();
+  dragPointer=null;tv.classList.remove("dragging");last=performance.now();if(e.type==="pointerup"&&!dragMoved&&!playing&&!counting&&!held&&dragLine){selectedStart=lines.indexOf(dragLine);if(selectedStart>=0){scoreBeats=selectedStart*(cur==="f"?12:(cur==="n"||cur==="e")?6:bpl*beats/.75);y=(cur==="f"||cur==="n"||cur==="e"?tv.clientWidth*.025:readY)-lines[selectedStart].offsetTop;apply()}}dragLine=null;
 }
 for(const type of ["pointerup","pointercancel","lostpointercapture"])tv.addEventListener(type,endDrag);
 tv.addEventListener("wheel",e=>{
@@ -228,7 +239,7 @@ tv.addEventListener("wheel",e=>{
   e.preventDefault();shiftPreview(-e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?tv.clientHeight:1));
 },{passive:false});
 function renderTV(reset){
-  sc.replaceChildren();lines=[];
+  sc.replaceChildren();lines=[];sc.classList.toggle("block-view",cur==="f"||cur==="n"||cur==="e");
   const song=K.find(s=>s.id===cur);
   if(!connected||!song){sc.append(el("div","wait",connected?"Wybierz kolędę na telefonie":"Najpierw połącz z telewizorem."));sc.style.transform="";return}
   const h=el("h2",null,song.t);h.append(el("small",null,tr(song.k,pol)));sc.append(h);
@@ -282,7 +293,7 @@ function reverbIn(){
   return verb;
 }
 function click(t,soft){
-  const m=ctx.createGain();m.gain.value=soft?.55:1;m.connect(ctx.destination);if(rev)m.connect(reverbIn());dest=m;
+  const m=ctx.createGain();m.gain.value=typeof soft==="number"?soft:soft?.55:1;m.connect(ctx.destination);if(rev)m.connect(reverbIn());dest=m;
   if(snd==="shaker")noise(t,.13,"bandpass",4500,.9,.22,.02);
   else if(snd==="hihat")noise(t,.05,"highpass",7500,.7,.2,0);
   else if(snd==="klasyczny"){tone(t,950,.05,.28,"sine",650);noise(t,.02,"bandpass",2000,1,.15,0)}
@@ -325,11 +336,11 @@ function startClicks(total,after,fn){
   const g=++gen;let bt=0,ph=0,next=ctx.currentTime+.1;
   timer=setInterval(()=>{
     while(bt<total&&next<ctx.currentTime+.2){
-      const sub=eighths?2:1,k=bt,t=next;
+      const sub=beats===6?1:eighths?2:1,k=bt,t=next;
       if(ph>=sub)ph=0;
-      if(metro||counting)click(t,ph>0);
+      if(metro||counting)click(t,beats===6?(k%6===0?1:k%6===3?.8:.45):ph>0);
       if(ph===0)setTimeout(()=>flash(k,g),Math.max(0,(t-ctx.currentTime)*1000));
-      next+=60/bpm/sub;
+      next+=60/bpm/sub/(beats===6?3:1);
       if(++ph>=sub){
         ph=0;bt++;
         if(bt===after)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000));
@@ -347,27 +358,51 @@ function tap(){
 }
 
 /* przewijanie */
+let scoreBeats=0;
 function tick(ts){
   if(!playing)return;
   const dt=Math.max(0,(ts-last)/1000);last=ts;
+  scoreBeats+=dt*bpm/60*(beats===6?1.5:1);
   if(dragPointer!==null){raf=requestAnimationFrame(tick);return}
-  y-=0.75*step/(bpl*beats*60/bpm)*dt;
+  if(cur==="f"||cur==="n"||cur==="e"){const span=cur==="f"?12:6;const index=lyricWindow();if(lines[index]){const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)];const top=tv.clientWidth*.025;const bottom=lastLine.offsetTop+lastLine.offsetHeight;const desired=top-first.offsetTop;y=Math.min(desired,tv.clientHeight-top-bottom);const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop)}if(scoreBeats>=lines.length*span){playing=false;apply();return}apply();raf=requestAnimationFrame(tick);return}
+  y-=0.75*step/(bpl*(beats===6?2:beats)*60/bpm)*dt;
   if(y<=endY){y=endY;apply();playing=false;return}
   apply();raf=requestAnimationFrame(tick);
 }
 function startScroll(){
   if(!lines.length)return;
   if(y<=endY)y=y0;
-  playing=true;last=performance.now();raf=requestAnimationFrame(tick);
+  scoreBeats=Math.max(0,selectedStart)*(cur==="f"?12:(cur==="n"||cur==="e")?6:bpl*beats/.75);if(selectedStart>=0&&lines[selectedStart])y=readY-lines[selectedStart].offsetTop;playing=true;if(cur==="f"||cur==="n"||cur==="e"){const i=lyricWindow();if(lines[i])y=tv.clientWidth*.055-lines[i].offsetTop}apply();last=performance.now();raf=requestAnimationFrame(tick);
 }
+let keepScreen=false,wakeLock=null,wakePending=false;
+async function requestScreenWake(){
+  if(!keepScreen||wakeLock||wakePending||document.visibilityState!=="visible"||!navigator.wakeLock)return;
+  wakePending=true;
+  try{
+    const lock=await navigator.wakeLock.request("screen");
+    if(!keepScreen||document.visibilityState!=="visible"){await lock.release();return}
+    wakeLock=lock;
+    lock.addEventListener("release",()=>{if(wakeLock===lock)wakeLock=null});
+  }catch(e){console.warn("Screen wake lock unavailable",e)}
+  finally{wakePending=false}
+}
+function releaseScreenWake(){
+  keepScreen=false;
+  const lock=wakeLock;wakeLock=null;
+  if(lock)lock.release().catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")requestScreenWake()});
 function stopAll(reset){
+  releaseScreenWake();
+  scoreBeats=0;selectedStart=-1;repeatHistory.clear();
   playing=false;counting=false;held=false;ov.className="ov";cancelAnimationFrame(raf);stopClicks();
   ov.textContent="";dots.forEach(d=>d.classList.remove("on"));
-  if(reset){y=y0;apply()}
+  if(reset){renderTV(true)}
 }
 function start(){
   if(playing||counting||held)return;
-  stopAll(true);
+  const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=chosen*(cur==="f"?12:(cur==="n"||cur==="e")?6:bpl*beats/.75);y=readY-lines[chosen].offsetTop;apply()}
+  keepScreen=true;requestScreenWake();
   if(intro){held=true;ov.className="ov s";ov.textContent="Wstęp";startClicks(Infinity,-1,null);return}
   const go=()=>{counting=false;ov.textContent="";if(!metro)dots.forEach(d=>d.classList.remove("on"));startScroll()};
   if(nabij){counting=true;startClicks(Infinity,beats*2,go)}
@@ -474,10 +509,12 @@ function blocks(l){
   l.forEach(x=>{if(isLabel(x))o.push({label:x.slice(1),lines:[]});else if(o.length)o[o.length-1].lines.push(x);else o.push({label:"",lines:[x]})});
   return o;
 }
+let repeatHistory=new Map();
+function repeatCount(b,bi,enabled=dbl){return isRef("#"+b.label)?(repeatHistory.get(bi)??(enabled?2:1)):1}
 function disp(l){
   const o=[];
-  blocks(l).forEach(b=>{
-    const rep=dbl&&isRef("#"+b.label)?2:1;
+  blocks(l).forEach((b,bi)=>{
+    const rep=repeatCount(b,bi);
     for(let i=0;i<rep;i++){o.push("#"+b.label+(i?" (powt.)":""));o.push(...b.lines)}
   });
   return o;
@@ -497,7 +534,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=2;renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;dbl=s.id==="e";pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=[2,3,4,6].includes(v.beats)?v.beats:s.meter[0];bpl=2;renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -630,15 +667,18 @@ function openTempo(trigger){
   ov.onkeydown=e=>{if(e.key==="Escape")close()};
   w.scrollTop=(bpm-20)*44;paint();w.focus();
 }
+let hideTVChords=false;
 function renderPilot(){
   pi.replaceChildren();ui={};dots=[];
   if(!connected){
-    const c=el("div","card"),inp=document.createElement("input");
+    const c=el("div","card"),inp=document.createElement("input"),actions=el("div","connect-actions");
     inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp,btn("Połącz","go",()=>connect(inp.value)));
-    pi.append(c);return;
+    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
+    actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
+    c.append(actions);pi.append(c);return;
   }
+  pi.append(btn("Zaproś uczestników",null,showInvite));
   if(edit&&songNow()){renderEdit(songNow());return}
   renderLibrary();
   if(libOpen)return;
@@ -652,10 +692,13 @@ function renderPilot(){
   
   const bd=btn("REF x2",null,()=>{
     // Preserve the line currently at the reading position, including its pixel offset.
-    const keys=(repeat)=>blocks(song.l).flatMap((b,bi)=>Array.from({length:repeat&&isRef("#"+b.label)?2:1},(_,ri)=>b.lines.map((_,li)=>bi+":"+ri+":"+li)).flat());
+    const keys=(repeat)=>blocks(song.l).flatMap((b,bi)=>Array.from({length:repeatCount(b,bi,repeat)},(_,ri)=>b.lines.map((_,li)=>bi+":"+ri+":"+li)).flat());
     const before=keys(dbl);
     let anchor=0;
     for(let i=0;i<lines.length;i++){if(lines[i].offsetTop+y<=readY)anchor=i;else break}
+    if(playing&&musicalLine()>=0)anchor=musicalLine();
+    const currentBlock=Number(before[anchor]?.split(":")[0]);
+    if(playing||held){blocks(song.l).forEach((b,bi)=>{if(bi<currentBlock||(bi===currentBlock&&before[anchor]?.split(":")[1]==="1"))repeatHistory.set(bi,repeatCount(b,bi))})}
     const offset=lines[anchor]?lines[anchor].offsetTop+y:0;
     const key=before[anchor];
     dbl=!dbl;
@@ -681,7 +724,7 @@ function renderPilot(){
   tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const meter=el("div","row eq");
-  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
+  for(const n of [2,3,4,6]){const b=btn(n===6?"6/8":n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
   c2.append(speedBox(),r5,r4,tb,el("span","lbl","Metrum"),meter,soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
@@ -693,7 +736,7 @@ function renderPilot(){
   bf.setAttribute("aria-label","Zapis akordów: "+(flats?"bemole":"krzyżyki")+". Dotknij, żeby zmienić.");
   r1.append(btn("− półton",null,()=>{pol=Math.max(-6,pol-1);renderTV();renderPilot()}),btn("+ półton",null,()=>{pol=Math.min(6,pol+1);renderTV();renderPilot()}),bf);
   const rE=el("div","row eq");
-  rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)));
+  const hideBtn=btn(hideTVChords?"Pokaż akordy":"Ukryj akordy",null,()=>{hideTVChords=!hideTVChords;renderPilot();pushTV(true)});hideBtn.setAttribute("aria-pressed",String(hideTVChords));rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)),hideBtn);
   c3.append(h3,r1,rE);pi.append(c3,c2);
 }
 window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
@@ -702,7 +745,18 @@ renderTV();renderPilot();
 /* ---------- połączenie z telewizorem (Ably) ---------- */
 const room=new URLSearchParams(location.hash.slice(1)).get("pokoj");
 if(room){try{sessionStorage.setItem("koledy-ticket",room)}catch{} history.replaceState(null,"",location.pathname);}
-let ch=null,lastH="",lastM="";
+let ch=null,lastH="",lastM="",activeTicket="";
+function showInvite(){
+  if(!activeTicket)return;
+  const url=location.origin+"/join#pokoj="+encodeURIComponent(activeTicket);
+  const panel=document.createElement("dialog");panel.style.cssText="box-sizing:border-box;width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:#111;border-radius:12px;padding:clamp(12px,4vw,20px);text-align:center";
+  const title=document.createElement("h2");title.textContent="Zaproś uczestników";panel.append(title);
+  if(typeof qrcode==="function"){const q=qrcode(0,"M");q.addData(url);q.make();const img=document.createElement("img");img.src=q.createDataURL(5,20);img.style.cssText="max-width:100%;height:auto";panel.append(img)}
+  const input=document.createElement("input");input.value=url;input.readOnly=true;input.style.cssText="box-sizing:border-box;width:100%;min-width:0;font-size:16px;";input.onclick=()=>input.select();panel.append(input);
+  const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px";panel.append(actions);
+  const share=document.createElement("button");share.textContent="Udostępnij link";share.onclick=()=>{if(navigator.share)navigator.share({url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>input.select());else input.select()};share.style.margin="0";actions.append(share);
+  const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();close.style.margin="0";close.autofocus=true;actions.append(close);const opener=document.activeElement;panel.addEventListener("close",()=>{input.blur();panel.remove();if(opener instanceof HTMLElement)opener.focus({preventScroll:true});requestAnimationFrame(()=>{measure();apply()})});document.body.append(panel);panel.showModal();close.focus({preventScroll:true});
+}
 function setStatus(st){
   const b=document.getElementById("status");
   const bad=["failed","suspended","disconnected"].includes(st);
@@ -711,11 +765,11 @@ function setStatus(st){
 }
 function pushTV(force){
   if(!ch)return;
-  const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className,Array.from(n.childNodes,pack)];
+  const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
-  const m=JSON.stringify([yy,ov.textContent,ov.className]);
+  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={y:yy,o:ov.textContent,oc:ov.className};
+  const msg={hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatPlan:(cur==="n"||cur==="e")?blocks(K.find(s=>s.id===cur).l).flatMap((b,i)=>isRef("#"+b.label)?[repeatCount(b,i)]:[]):null,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
@@ -762,6 +816,7 @@ async function connect(code){
     await ch.attach();
 
     connected = true;
+    activeTicket=code;
     try{sessionStorage.setItem("koledy-ticket",code)}catch{}
 
     renderTV();
