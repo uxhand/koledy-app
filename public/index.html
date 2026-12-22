@@ -26,7 +26,6 @@ h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute
 .tag{font:700 2.6cqw system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8ea0c8;margin:2.4cqw 0 1cqw}
 .ov{position:absolute;inset:0;display:grid;place-items:center;font:700 22cqw system-ui,sans-serif;color:#e6c97e;pointer-events:none}
 .ov.s{font-size:6cqw;place-items:start end;padding:2.5cqw}
-.ov.s.interlude{inset:2.5cqw 2.5cqw auto auto;display:block;max-width:90%;box-sizing:border-box;padding:1.3cqw 2.3cqw;border-radius:1.2cqw;background:#0c1224;border:1px solid #53617b;box-shadow:0 2px 9px #0009;text-align:center;line-height:1.2}
 #pilot{display:grid;gap:14px}
 .card{background:var(--card);border:1px solid var(--cardl);border-radius:26px;padding:16px}
 .card>*+*{margin-top:12px}
@@ -149,6 +148,8 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
  .preview-tools{display:flex;gap:6px;margin:4px 0 7px}.preview-tools button{flex:1;min-height:36px;padding:5px 7px;border-radius:10px;font-size:13px;white-space:nowrap}.preview-tools button:last-child{flex:1.6}#previewScore{width:100%;height:clamp(220px,42vh,420px);border:0;border-radius:12px;background:white}#previewScore[hidden]{display:none}.tvwrap.notes #tv{position:absolute;left:0;top:0;visibility:hidden;width:100%;pointer-events:none}.tvwrap.expanded{position:fixed;inset:0;z-index:100;padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}.tvwrap.expanded #tv{flex:1;aspect-ratio:auto;min-height:0}.tvwrap.expanded #previewScore{flex:1;height:auto;min-height:0}.tvwrap.expanded.notes #tv{height:auto;aspect-ratio:16/9;flex:none}.sc .l{font-size:calc(4.4cqw * var(--preview-scale,1))}.sc .f b{font-size:calc(3.4cqw * var(--preview-scale,1));min-height:calc(3.8cqw * var(--preview-scale,1))}.sc.block-view .l{font-size:calc(3.65cqw * var(--preview-scale,1))}.sc.block-view .f b{font-size:calc(2.9cqw * var(--preview-scale,1));min-height:calc(3.2cqw * var(--preview-scale,1))}
 .preview-tools[hidden],.preview-tools button[hidden],.tv-size-tools[hidden]{display:none}.tv-size-tools{display:flex;align-items:center;gap:6px;margin:0 0 7px}.tv-size-tools>span{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.15;color:var(--muted)}.tv-size-tools button{min-width:44px;min-height:36px;padding:5px 9px;border-radius:10px;font-size:13px;white-space:nowrap}.tv-size-tools #tvTextReset{min-width:56px;font-variant-numeric:tabular-nums}.tvwrap.expanded .tv-size-tools{flex:none;order:1}.tvwrap.expanded .preview-transport{order:2}.tvwrap.expanded #tv,.tvwrap.expanded #previewScore{order:3}.preview-transport{display:none}.tvwrap.expanded .preview-transport{display:flex;gap:8px;padding-top:8px;flex:none}.preview-transport button{flex:1;min-height:48px;border-radius:12px}.preview-transport #previewStop{background:#a52c39;color:white;border-color:#a52c39}.preview-transport #previewStop.flash{background:#ed4255}.tvwrap.expanded{top:0;bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden}.tvwrap.expanded .preview-tools{flex:none}.tvwrap.expanded .preview-transport{order:2;padding:0 0 8px}.tvwrap.expanded .preview-tools{order:0}.tvwrap.expanded #tv,.tvwrap.expanded #previewScore{order:3;flex:1 1 0;min-height:0;height:0}.tvwrap.expanded.notes #tv{position:absolute;flex:none;height:auto;aspect-ratio:16/9}.selectedsong{display:flex;justify-content:flex-end}.selectedsong .songactions{display:flex;flex-direction:row;align-items:center;gap:8px;width:100%;grid-template-columns:none}.selectedsong .songactions>button:last-child{flex:1}.selectedsong+div .ttl{font-size:23px;line-height:1.15}.sc.local-hide-chords .f b{visibility:hidden}.interlude-btn{width:100%;min-height:44px;font-size:15px;white-space:normal;line-height:1.2;text-align:center}.selectedsong+div{text-align:center}.selectedsong .songactions>button:last-child{background:#e6c97e;color:#171c30;border-color:#e6c97e;font-weight:700}.sc h2{font-size:calc(6cqw * var(--preview-scale,1))}.sc h2 small{font-size:calc(3.6cqw * var(--preview-scale,1))}.sc .tag{font-size:calc(2.6cqw * var(--preview-scale,1))}.sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:calc(2.1cqw * var(--preview-scale,1))}</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<link rel="stylesheet" href="/data/interlude.css?v=1">
+<script src="/data/interlude.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -226,7 +227,10 @@ function showSyncedWindow(){
   const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop);
 }
 function apply(){
-  const active=playing?musicalLine():selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
+  const inInterlude=interludeRemaining>0&&playing;
+  if(inInterlude){const top=InterludeView.align(sc,lines,musicalLine(),tv);if(top!==null)y=top}
+  else InterludeView.clearLayout(sc);
+  const active=inInterlude?-1:playing?musicalLine():selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
   sc.style.transform="translateY("+y+"px)";
 }
 let selectedStart=-1,dragOrigin=0,dragMoved=false,dragLine=null;
@@ -371,8 +375,11 @@ function clickJanczary(t){
   kg.gain.setValueAtTime(.3,t);kg.gain.exponentialRampToValueAtTime(.001,t+.15);
   k.connect(kg);kg.connect(dest);k.start(t);k.stop(t+.16);
 }
+let metroPulseAt=0,metroPulsePeriod=0;
 function flash(k,g){
   if(g!==gen)return;
+  // The main beat (quarter, or dotted quarter in 6/8), at its audible time.
+  if(beats!==6||k%3===0){metroPulseAt=Date.now()+currentClickDelay()*1000;metroPulsePeriod=60000/bpm}
   const i=k%beats;
   dots.forEach((d,j)=>d.classList.toggle("on",j===i));
   if(counting)ov.textContent=i+1;
@@ -380,7 +387,7 @@ function flash(k,g){
 const retiringAudio=new Set();
 function disconnectAudio(bus){bus.output.disconnect();bus.delay.disconnect();bus.input.disconnect();retiringAudio.delete(bus)}
 function stopClicks(drain=false){
-  clearInterval(timer);timer=null;gen++;
+  clearInterval(timer);timer=null;gen++;metroPulseAt=0;metroPulsePeriod=0;
   if(!drain)for(const bus of retiringAudio)disconnectAudio(bus);
   if(transportAudio){
     const bus=transportAudio;transportAudio=null;
@@ -416,20 +423,30 @@ function tap(){
 /* przewijanie */
 let scoreBeats=0;
 let interludeEnabled=true,interludeRemaining=0,interludeDone=new Set();
+function paintInterlude(){
+  const now=Date.now();
+  ov.className="ov s interlude";
+  InterludeView.paint(ov,interludeRemaining/beatLength(),metroPulseAt||now,metroPulsePeriod||60000/bpm,now);
+  apply();
+}
 function tick(ts){
   if(!playing)return;
   const dt=Math.max(0,(ts-last)/1000);last=ts;
-  const delta=dt*bpm/60*(beats===6?1.5:1);
+  let delta=dt*bpm/60*(beats===6?1.5:1);
   if(interludeRemaining>0){
-    interludeRemaining=Math.max(0,interludeRemaining-delta);
-    ov.className=interludeRemaining?"ov s interlude":"ov";ov.textContent=interludeRemaining?"♫ Przygrywka "+Math.ceil(interludeRemaining/beatLength())+" / 4 takty":"";
-    raf=requestAnimationFrame(tick);return;
+    const spent=Math.min(interludeRemaining,delta);
+    interludeRemaining-=spent;delta-=spent;
+    if(interludeRemaining>1e-8){paintInterlude();raf=requestAnimationFrame(tick);return}
+    interludeRemaining=0;ov.className="ov";ov.textContent="";
   }
   if(interludeEnabled){
     const boundary=timeline.boundaries.find(n=>!interludeDone.has(n)&&scoreBeats<n&&scoreBeats+delta>=n);
     if(boundary!==undefined){
-      interludeDone.add(boundary);scoreBeats=boundary-.000001;interludeRemaining=4*beatLength();
-      ov.className="ov s interlude";ov.textContent="♫ Przygrywka 4 takty";raf=requestAnimationFrame(tick);return;
+      interludeDone.add(boundary);
+      // Hold the score on the first beat of the upcoming verse for exactly four measures.
+      interludeRemaining=Math.max(.000001,4*beatLength()-(scoreBeats+delta-boundary));
+      scoreBeats=boundary;
+      paintInterlude();raf=requestAnimationFrame(tick);return;
     }
   }
   scoreBeats=Math.min(timeline.duration,scoreBeats+delta);
@@ -488,7 +505,7 @@ function toggleIntro(){
     held=false;ov.className="ov";ov.textContent="";
     startScroll();
   }else if(intro&&playing){
-    held=true;playing=false;cancelAnimationFrame(raf);
+    held=true;playing=false;cancelAnimationFrame(raf);interludeRemaining=0;InterludeView.clearLayout(sc);
     ov.className="ov s";ov.textContent="♫ Wstęp muzyczny";
     if(timer===null)startClicks(Infinity,-1,null);
   }
@@ -878,9 +895,18 @@ function pushTV(force){
   const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
   const position=timelinePosition(K.find(s=>s.id===cur),timeline,scoreBeats);
-  const m=JSON.stringify([tvTextScale,position.measure,position.verse,yy,ov.textContent,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
+  const inInterlude=playing&&interludeRemaining>0,remainingBars=inInterlude?interludeRemaining/beatLength():0;
+  const interlude=inInterlude?InterludeView.barsLeft(remainingBars):0;
+  const overlayText=inInterlude?"♫ Przygrywka "+interlude+" / 4 takty":ov.textContent;
+  const m=JSON.stringify([tvTextScale,position.measure,position.verse,yy,overlayText,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart,inInterlude?metroPulseAt:0]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={tvTextScale:sessionWithoutTV?1:tvTextScale,interlude:interludeRemaining>0?Math.ceil(interludeRemaining/beatLength()):0,hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={tvTextScale:sessionWithoutTV?1:tvTextScale,interlude,hideChords:hideTVChords,y:yy,o:overlayText,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:inInterlude?-1:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  if(inInterlude){
+    const now=Date.now();
+    msg.interludeNextLine=musicalLine();msg.interludeRemainingBars=remainingBars;
+    msg.interludeAt=now;msg.interludeBarMs=60000*beatLength()/(bpm*(beats===6?1.5:1));
+    msg.interludePulseAt=metroPulseAt||now;msg.interludePulsePeriod=metroPulsePeriod||60000/bpm;
+  }
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
