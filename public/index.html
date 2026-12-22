@@ -140,7 +140,7 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .selectedsong .ttl{overflow-wrap:anywhere}
 
 .connect-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:12px}.connect-actions button{margin:0;max-width:100%}
-</style>
+.l.active-lyric{background:rgba(255,215,90,.16);border-radius:4px;box-shadow:inset 3px 0 #e6c97e}</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
@@ -204,7 +204,9 @@ function measure(){
   step=n>1?(lines[n-1].offsetTop-lines[0].offsetTop)/(n-1):lines[0].offsetHeight;
   endY=-(lines[n-1].offsetTop-readY);
 }
+function musicalLine(ahead=0){const bars=cur==="f"?4:cur==="n"?2:0;return bars?Math.min(lines.length-1,Math.floor((scoreBeats+ahead)/(bars*3))):-1}
 function apply(){
+  const active=playing?musicalLine():-1;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
   sc.style.transform="translateY("+y+"px)";
 }
 let dragPointer=null,dragLast=0;
@@ -356,6 +358,7 @@ function tick(ts){
   const dt=Math.max(0,(ts-last)/1000);last=ts;
   scoreBeats+=dt*bpm/60;
   if(dragPointer!==null){raf=requestAnimationFrame(tick);return}
+  if(cur==="f"||cur==="n"){const span=(cur==="f"?4:2)*3;const index=musicalLine(1.5);if(lines[index])y=readY-lines[index].offsetTop;if(scoreBeats>=lines.length*span){playing=false;apply();return}apply();raf=requestAnimationFrame(tick);return}
   y-=0.75*step/(bpl*beats*60/bpm)*dt;
   if(y<=endY){y=endY;apply();playing=false;return}
   apply();raf=requestAnimationFrame(tick);
@@ -363,7 +366,7 @@ function tick(ts){
 function startScroll(){
   if(!lines.length)return;
   if(y<=endY)y=y0;
-  scoreBeats=0;playing=true;last=performance.now();raf=requestAnimationFrame(tick);
+  scoreBeats=0;playing=true;apply();last=performance.now();raf=requestAnimationFrame(tick);
 }
 let keepScreen=false,wakeLock=null,wakePending=false;
 async function requestScreenWake(){
@@ -750,11 +753,11 @@ function setStatus(st){
 }
 function pushTV(force){
   if(!ch)return;
-  const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className,Array.from(n.childNodes,pack)];
+  const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
-  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl,Math.floor(scoreBeats)]);
+  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl,Math.floor(scoreBeats),playing?musicalLine():-1]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,activeLine:playing?musicalLine():-1,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
