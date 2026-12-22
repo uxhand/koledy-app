@@ -1,0 +1,25 @@
+/* Bottom half of the display; the next lyric line remains unobstructed above. */
+.sc.interlude-preview>*{visibility:hidden}
+.sc.interlude-preview>[data-interlude-visible]{visibility:visible}
+.ov.s.interlude{
+  position:absolute;top:50%;right:0;bottom:0;left:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  max-width:none;box-sizing:border-box;padding:0;border:0;border-radius:0;
+  background:#000;box-shadow:none;text-align:center;line-height:1.15;
+  color:#e6c97e;font-size:5vw;
+}
+.interlude-title{font-size:5vw;font-weight:700;white-space:nowrap}
+.interlude-dots{display:flex;justify-content:center;align-items:center;margin:2.2vw 0}
+.interlude-dots span{display:inline-block;width:2.8vw;height:2.8vw;min-width:8px;min-height:8px;margin:0 1.4vw;border-radius:50%;background:#343434;border:1px solid #676767;box-sizing:border-box}
+.interlude-dots span.done{background:#a68b49;border-color:#a68b49}
+.interlude-dots span.current{background:#6e5928;border-color:#e6c97e}
+.interlude-dots span.pulse{background:#fff0af;border-color:#fff0af;box-shadow:0 0 0 0.6vw rgba(230,201,126,.25)}
+.interlude-count{font-size:3.6vw;color:#fff;font-weight:600;white-space:nowrap}
+@supports (container-type:inline-size){
+  .ov.s.interlude{font-size:5cqw}
+  .interlude-title{font-size:5cqw}
+  .interlude-dots{margin:2.2cqw 0}
+  .interlude-dots span{width:2.8cqw;height:2.8cqw;margin:0 1.4cqw}
+  .interlude-dots span.pulse{box-shadow:0 0 0 0.6cqw rgba(230,201,126,.25)}
+  .interlude-count{font-size:3.6cqw}
+}
