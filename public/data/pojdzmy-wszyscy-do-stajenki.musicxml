@@ -1,0 +1,1696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0">
+  <work>
+    <work-title>Pójdźmy wszyscy do stajenki</work-title>
+    </work>
+  <movement-title>Pójdźmy wszyscy do stajenki</movement-title>
+  <identification>
+    <encoding>
+      <software>MuseScore Studio 4.7.7</software>
+      <encoding-date>2026-12-22</encoding-date>
+      <supports element="accidental" type="yes"/>
+      <supports element="beam" type="yes"/>
+      <supports element="print" attribute="new-page" type="yes" value="yes"/>
+      <supports element="print" attribute="new-system" type="yes" value="yes"/>
+      <supports element="stem" type="yes"/>
+      </encoding>
+    <miscellaneous>
+      <miscellaneous-field name="creationDate">2026-12-22</miscellaneous-field>
+      <miscellaneous-field name="platform">Apple Macintosh</miscellaneous-field>
+      </miscellaneous>
+    </identification>
+  <defaults>
+    <scaling>
+      <millimeters>7</millimeters>
+      <tenths>40</tenths>
+      </scaling>
+    <page-layout>
+      <page-height>1696.72</page-height>
+      <page-width>1200.33</page-width>
+      <page-margins type="even">
+        <left-margin>85.7143</left-margin>
+        <right-margin>85.7143</right-margin>
+        <top-margin>85.7143</top-margin>
+        <bottom-margin>85.7143</bottom-margin>
+        </page-margins>
+      <page-margins type="odd">
+        <left-margin>85.7143</left-margin>
+        <right-margin>85.7143</right-margin>
+        <top-margin>85.7143</top-margin>
+        <bottom-margin>85.7143</bottom-margin>
+        </page-margins>
+      </page-layout>
+    <appearance>
+      <line-width type="light barline">1.8</line-width>
+      <line-width type="heavy barline">5.5</line-width>
+      <line-width type="beam">5</line-width>
+      <line-width type="bracket">4.5</line-width>
+      <line-width type="dashes">1</line-width>
+      <line-width type="enclosure">1</line-width>
+      <line-width type="ending">1.1</line-width>
+      <line-width type="extend">1</line-width>
+      <line-width type="leger">1.6</line-width>
+      <line-width type="pedal">1.1</line-width>
+      <line-width type="octave shift">1.1</line-width>
+      <line-width type="slur middle">2.1</line-width>
+      <line-width type="slur tip">0.5</line-width>
+      <line-width type="staff">1.1</line-width>
+      <line-width type="stem">1</line-width>
+      <line-width type="tie middle">2.1</line-width>
+      <line-width type="tie tip">0.5</line-width>
+      <line-width type="tuplet bracket">1</line-width>
+      <line-width type="wedge">1.2</line-width>
+      <note-size type="cue">70</note-size>
+      <note-size type="grace">70</note-size>
+      <note-size type="grace-cue">49</note-size>
+      </appearance>
+    <music-font font-family="Leland"/>
+    <word-font font-family="Edwin" font-size="10"/>
+    <lyric-font font-family="Edwin" font-size="10"/>
+    </defaults>
+  <credit page="1">
+    <credit-type>title</credit-type>
+    <credit-words default-x="600.17" default-y="1611.01" justify="center" valign="top" font-size="22">Pójdźmy wszyscy do stajenki</credit-words>
+    </credit>
+  <part-list>
+    <score-part id="P1">
+      <part-name>Melodia</part-name>
+      <score-instrument id="P1-I1">
+        <instrument-name></instrument-name>
+        <instrument-sound>keyboard.piano.grand</instrument-sound>
+        </score-instrument>
+      <midi-device id="P1-I1" port="1"></midi-device>
+      <midi-instrument id="P1-I1">
+        <midi-channel>1</midi-channel>
+        <midi-program>1</midi-program>
+        <volume>78.7402</volume>
+        <pan>0</pan>
+        </midi-instrument>
+      </score-part>
+    </part-list>
+  <part id="P1">
+    <measure number="1" width="299.03">
+      <print>
+        <system-layout>
+          <system-margins>
+            <left-margin>83.62</left-margin>
+            <right-margin>0</right-margin>
+            </system-margins>
+          <top-system-distance>170</top-system-distance>
+          </system-layout>
+        </print>
+      <attributes>
+        <divisions>2</divisions>
+        <key>
+          <fifths>1</fifths>
+          </key>
+        <time>
+          <beats>4</beats>
+          <beat-type>4</beat-type>
+          </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+          </clef>
+        </attributes>
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+          </root>
+        <kind>major</kind>
+        </harmony>
+      <note default-x="97.49" default-y="-45">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Pójdź</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Wi</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Wi</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Wi</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Któż</text>
+          </lyric>
+        </note>
+      <note default-x="147.42" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>my</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>taj</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>taj</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>taj</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>to</text>
+          </lyric>
+        </note>
+      <note default-x="197.36" default-y="-45">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wszy</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Je</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Dzie</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Je</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>sły</text>
+          </lyric>
+        </note>
+      <note default-x="247.29" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>scy</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>zu</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ci</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>zu</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>szał</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="2" width="213.62">
+      <note default-x="12.5" default-y="-45">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="30.5" default-y="-45"/>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>do</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>necz</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>nam</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>ta</text>
+          </lyric>
+        </note>
+      <note default-x="75.8" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>sta</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ko</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ko</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>zja</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kie</text>
+          </lyric>
+        </note>
+      <note default-x="111.95" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>jen</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>cha</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>w żło</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>wio</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>dzi</text>
+          </lyric>
+        </note>
+      <note default-x="161.89" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ki</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>bie</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>wy</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="3" width="214.04">
+      <note default-x="12.5" default-y="-45">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>do</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>od</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wy</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Tyś</text>
+          </lyric>
+        </note>
+      <note default-x="62.44" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Je</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>pa</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>zna</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>taj</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>czło</text>
+          </lyric>
+        </note>
+      <note default-x="112.37" default-y="-45">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>zu</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>triar</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>je</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>dwa</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>wiek</text>
+          </lyric>
+        </note>
+      <note default-x="162.31" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>sa</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>chów</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>my</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kroć</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>i</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="4" width="218.59">
+      <note default-x="12.5" default-y="-45">
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="30.5" default-y="-45"/>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>i</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>cze</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Bo</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Bóg</text>
+          </lyric>
+        </note>
+      <note default-x="75.8" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Pa</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ka</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ga</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>praw</text>
+          </lyric>
+        </note>
+      <note default-x="116.92" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>nien</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>w To</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>dzo</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>dzi</text>
+          </lyric>
+        </note>
+      <note default-x="166.86" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-45.21" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ki</text>
+          </lyric>
+        <lyric number="2" default-y="-69.44" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Od</text>
+          </lyric>
+        <lyric number="3" default-y="-93.68" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>bie</text>
+          </lyric>
+        <lyric number="4" default-y="-117.91" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="5" default-y="-142.15" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>wy</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="5" width="259.85">
+      <print new-system="yes">
+        <system-layout>
+          <system-margins>
+            <left-margin>0</left-margin>
+            <right-margin>0</right-margin>
+            </system-margins>
+          <system-distance>313.51</system-distance>
+          </system-layout>
+        </print>
+      <harmony print-frame="no">
+        <root>
+          <root-step>A</root-step>
+          </root>
+        <kind text="m">minor</kind>
+        </harmony>
+      <note default-x="75.36" default-y="-15">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="93.37" default-y="-15"/>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Po</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>pro</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Coś</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Raz</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Ty</text>
+          </lyric>
+        </note>
+      <note default-x="129.91" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>wi</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>się</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>z Oj</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>łą</text>
+          </lyric>
+        </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>D</root-step>
+          </root>
+        <kind text="7">dominant</kind>
+        </harmony>
+      <note default-x="166.79" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>taj</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ków</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ca</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>czysz</text>
+          </lyric>
+        </note>
+      <note default-x="215.02" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>my</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>o</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>przed</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>w Bo</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="6" width="192.21">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+          </root>
+        <kind>major</kind>
+        </harmony>
+      <note default-x="12.5" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="30.5" default-y="-15"/>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Ma</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>gło</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>dził</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wie</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>skiej</text>
+          </lyric>
+        </note>
+      <note default-x="67.05" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>leń</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>szo</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>tej</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ków</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+          </lyric>
+        </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>E</root-step>
+          </root>
+        <kind text="m">minor</kind>
+        </harmony>
+      <note default-x="103.54" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>kie</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>no</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wie</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>so</text>
+          </lyric>
+        </note>
+      <note default-x="147.38" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>go</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>od</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>cy</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kiem</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>bie</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="7" width="186.42">
+      <harmony print-frame="no">
+        <root>
+          <root-step>D</root-step>
+          </root>
+        <kind text="7">dominant</kind>
+        </harmony>
+      <note default-x="12.5" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>i</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>byś</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>a</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>dwie</text>
+          </lyric>
+        </note>
+      <note default-x="55.53" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Ma</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>nas</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>te</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        </note>
+      <note default-x="98.56" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ry</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>dów</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wy</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>raz</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>tu</text>
+          </lyric>
+        </note>
+      <note default-x="141.59" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ję</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>rwał</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>z Mat</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ry</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="8" width="193.44">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+          </root>
+        <kind>major</kind>
+        </harmony>
+      <note default-x="12.5" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="30.5" default-y="-25"/>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Mat</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>pra</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>z czar</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ki</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>róż</text>
+          </lyric>
+        </note>
+      <note default-x="67.05" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kę</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>gnio</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ta</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>czło</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ne</text>
+          </lyric>
+        </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+          </root>
+        <kind text="7">dominant</kind>
+        </harmony>
+      <note default-x="104.76" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Je</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>mo</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>wie</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>so</text>
+          </lyric>
+        </note>
+      <note default-x="148.6" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>go</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Od</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>cy</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kiem</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>bie</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="9" width="196.98">
+      <harmony print-frame="no">
+        <root>
+          <root-step>A</root-step>
+          </root>
+        <kind text="m">minor</kind>
+        </harmony>
+      <note default-x="12.5" default-y="-15">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="30.5" default-y="-15"/>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Po</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>pro</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Coś</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Raz</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Ty</text>
+          </lyric>
+        </note>
+      <note default-x="67.05" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>down</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>wi</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>się</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>z Oj</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>łą</text>
+          </lyric>
+        </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>D</root-step>
+          </root>
+        <kind text="7">dominant</kind>
+        </harmony>
+      <note default-x="103.93" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>taj</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ków</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ca</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>czysz</text>
+          </lyric>
+        </note>
+      <note default-x="152.15" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-47.42" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>my</text>
+          </lyric>
+        <lyric number="2" default-y="-71.66" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>o</text>
+          </lyric>
+        <lyric number="3" default-y="-95.89" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="4" default-y="-120.13" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>przed</text>
+          </lyric>
+        <lyric number="5" default-y="-144.36" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>w Bo</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="10" width="380.13">
+      <print new-system="yes">
+        <system-layout>
+          <system-margins>
+            <left-margin>0</left-margin>
+            <right-margin>0</right-margin>
+            </system-margins>
+          <system-distance>313.51</system-distance>
+          </system-layout>
+        </print>
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+          </root>
+        <kind>major</kind>
+        </harmony>
+      <note default-x="75.36" default-y="-20">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="93.37" default-y="-15"/>
+        <stem>down</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Ma</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>gło</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>dził</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wie</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>skiej</text>
+          </lyric>
+        </note>
+      <note default-x="172.98" default-y="-25">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>leń</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>szo</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>tej</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ków</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+          </lyric>
+        </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>E</root-step>
+          </root>
+        <kind text="m">minor</kind>
+        </harmony>
+      <note default-x="224.32" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>kie</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>no</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wie</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>so</text>
+          </lyric>
+        </note>
+      <note default-x="301.32" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>go</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>od</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>cy</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kiem</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>bie</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="11" width="322.32">
+      <harmony print-frame="no">
+        <root>
+          <root-step>D</root-step>
+          </root>
+        <kind text="7">dominant</kind>
+        </harmony>
+      <note default-x="12.5" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>i</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>byś</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>a</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>dwie</text>
+          </lyric>
+        </note>
+      <note default-x="89.5" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Ma</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ro</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>nas</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>te</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
+        </note>
+      <note default-x="166.51" default-y="-40">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>ry</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>dów</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wy</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>raz</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>tu</text>
+          </lyric>
+        </note>
+      <note default-x="243.51" default-y="-35">
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ję</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>rwał</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>z Mat</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ry</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="12" width="326.46">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+          </root>
+        <kind>major</kind>
+        </harmony>
+      <note default-x="12.5" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>3</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot default-x="30.5" default-y="-25"/>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Mat</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>pra</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>z czar</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ki</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>róż</text>
+          </lyric>
+        </note>
+      <note default-x="110.12" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kę</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>gnio</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ta</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>czło</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ne</text>
+          </lyric>
+        </note>
+      <note default-x="161.45" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Je</text>
+          </lyric>
+        <lyric number="2" default-y="-68.82" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ny</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>mo</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>wie</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>so</text>
+          </lyric>
+        </note>
+      <note default-x="238.46" default-y="-30">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-y="-44.58" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>go</text>
+          </lyric>
+        <lyric number="3" default-y="-93.05" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>cy</text>
+          </lyric>
+        <lyric number="4" default-y="-117.29" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kiem</text>
+          </lyric>
+        <lyric number="5" default-y="-141.53" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>bie</text>
+          </lyric>
+        </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+        </barline>
+      </measure>
+    </part>
+  </score-partwise>

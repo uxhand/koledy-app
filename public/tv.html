@@ -405,7 +405,7 @@ function start(){
 
       if(!joined) return;
       sc.classList.toggle("hide-chords",!invite&&d.hideChords===true);
-      sc.classList.toggle("block-view",d.song==="f"||d.song==="n"||d.song==="e");
+      sc.classList.toggle("block-view",!!d.song);
       Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===d.activeLine)});
 
       var windowLine=(typeof d.windowLine==="number"&&Math.floor(d.windowLine)===d.windowLine)&&d.windowLine>=0?sc.querySelectorAll(".l")[d.windowLine]:null;
@@ -413,7 +413,7 @@ function start(){
         sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) * document.getElementById("tv").clientWidth/100 + "px)";
       }
 
-      if(typeof d.o==="string" && d.o.length<=32){
+      if(typeof d.o==="string" && d.o.length<=80){
         ov.textContent = d.o;
       }
 
@@ -439,3 +439,4 @@ start();
 </script>
 </body>
 </html>
+

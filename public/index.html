@@ -158,7 +158,8 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 <iframe id="previewScore" title="Podgląd nut" hidden></iframe><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button></div></div>
 <div id="pilot"></div>
 </main>
-<script src="/data/songs.js"></script>
+<script src="/data/songs.js?v=musicxml-1"></script>
+<script src="/data/timeline.js?v=musicxml-1"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -167,7 +168,7 @@ const FL={Db:"C#",Eb:"D#",Gb:"F#",Ab:"G#",Bb:"B","A#":"B",Cb:"H",Fb:"E","E#":"F"
 let flats=false;
 const canon=r=>FL[r]||r;
 const sh=(r,n)=>{const i=IDX.indexOf(canon(r));return i<0?r:(flats?SF:SS)[((i+n)%12+12)%12]};
-function tr(a,n){const m=a.match(/^([A-H](?:#|b)?)([^/]*)(?:\/([A-H](?:#|b)?))?$/);return m?sh(m[1],n)+m[2]+(m[3]?"/"+sh(m[3],n):""):a}
+function tr(a,n){if(!n)return a;const m=a.match(/^([A-H](?:#|b)?)([^/]*)(?:\/([A-H](?:#|b)?))?$/);return m?sh(m[1],n)+m[2]+(m[3]?"/"+sh(m[3],n):""):a}
 function split(s){const p=s.split(/\[([^\]]+)\]/),o=[];if(p[0])o.push(["",p[0]]);for(let i=1;i<p.length;i+=2)o.push([p[i],p[i+1]||""]);return o}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const tv=document.getElementById("tv"),sc=document.getElementById("sc"),ov=document.getElementById("ov"),pi=document.getElementById("pilot");
@@ -187,17 +188,17 @@ function heart(song,onChange){
 }
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
 let playing=false,counting=false,metro=true,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
-const storageKey="koledy-song-settings-v2";
+const storageKey="koledy-song-settings-musicxml-v1";
 let savedSongs={};
 try{savedSongs=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{}
 const originalLines=new Map(K.map(s=>[s.id,s.l.slice()]));
 for(const song of K){
  const saved=savedSongs[song.id];
- if(saved&&Array.isArray(saved.lines)&&saved.lines.length===song.l.length&&saved.lines.every(x=>typeof x==="string"&&x.length<2000))song.l=saved.lines.slice();
+ if(saved&&saved.sourceHash===song.sourceHash&&Array.isArray(saved.lines)&&saved.lines.length===song.l.length&&saved.lines.every(x=>typeof x==="string"&&x.length<2000))song.l=saved.lines.slice();
 }
 function saveSong(){
  const song=K.find(s=>s.id===cur);if(!song)return;
- savedSongs[song.id]={lines:song.l.slice(),bpm,beats,subdivision};
+ savedSongs[song.id]={sourceHash:song.sourceHash,lines:song.l.slice(),bpm,beats,subdivision};
  try{localStorage.setItem(storageKey,JSON.stringify(savedSongs))}catch{const b=document.getElementById("status");b.hidden=false;b.textContent="Nie udało się zapisać ustawień na tym urządzeniu."}
 }
 let lines=[],readY=0,y0=0,step=1,endY=0,dots=[],ui={};
@@ -210,8 +211,18 @@ function measure(){
   step=n>1?(lines[n-1].offsetTop-lines[0].offsetTop)/(n-1):lines[0].offsetHeight;
   endY=-(lines[n-1].offsetTop-readY);
 }
-function musicalLine(ahead=0){const bars=cur==="f"?4:(cur==="n"||cur==="e")?2:0;return bars?Math.min(lines.length-1,Math.floor((scoreBeats+ahead)/(bars*3))):-1}
-function lyricWindow(){const index=musicalLine();if(index<0)return -1;let start=0;const song=K.find(s=>s.id===cur);if(!song)return index;for(const [bi,b] of blocks(song.l).entries()){const reps=repeatCount(b,bi);for(let r=0;r<reps;r++){const len=b.lines.length;if(index<start+len){const offset=index-start;return start+Math.floor(offset/2)*2}start+=len}}return index}
+let timeline={lines:[],boundaries:[],duration:0};
+function lineStart(i){return timeline.lines[Math.max(0,i)]?.start||0}
+function musicalLine(ahead=0){return timelineIndex(timeline,scoreBeats+ahead)}
+function lyricWindow(){const index=musicalLine(),line=timeline.lines[index];if(!line)return -1;let start=index;while(start>0&&timeline.lines[start-1].block===line.block&&timeline.lines[start-1].pass===line.pass)start--;return start+Math.floor((index-start)/2)*2}
+function syncTimeline(song){timeline=buildScoreTimeline(song,(b,i)=>repeatCount({label:b.ref?"Refren":"Zwrotka"},i));}
+function beatLength(){const song=K.find(s=>s.id===cur);return song?song.meter[0]*4/song.meter[1]:beats}
+function showSyncedWindow(){
+  const index=lyricWindow();if(index<0||!lines[index])return;
+  const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)],top=tv.clientWidth*.025;
+  y=Math.min(top-first.offsetTop,tv.clientHeight-top-lastLine.offsetTop-lastLine.offsetHeight);
+  const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop);
+}
 function apply(){
   const active=playing?musicalLine():selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
   sc.style.transform="translateY("+y+"px)";
@@ -233,7 +244,7 @@ tv.addEventListener("pointermove",e=>{
 });
 function endDrag(e){
   if(e.pointerId!==dragPointer)return;
-  dragPointer=null;tv.classList.remove("dragging");last=performance.now();if(e.type==="pointerup"&&!dragMoved&&!playing&&!counting&&!held&&dragLine){selectedStart=lines.indexOf(dragLine);if(selectedStart>=0){scoreBeats=selectedStart*(cur==="f"?12:(cur==="n"||cur==="e")?6:bpl*beats/.75);y=(cur==="f"||cur==="n"||cur==="e"?tv.clientWidth*.025:readY)-lines[selectedStart].offsetTop;apply()}}dragLine=null;
+  dragPointer=null;tv.classList.remove("dragging");last=performance.now();if(e.type==="pointerup"&&!dragMoved&&!playing&&!counting&&!held&&dragLine){selectedStart=lines.indexOf(dragLine);if(selectedStart>=0){scoreBeats=lineStart(selectedStart);y=tv.clientWidth*.025-lines[selectedStart].offsetTop;apply()}}dragLine=null;
 }
 for(const type of ["pointerup","pointercancel","lostpointercapture"])tv.addEventListener(type,endDrag);
 tv.addEventListener("wheel",e=>{
@@ -241,8 +252,8 @@ tv.addEventListener("wheel",e=>{
   e.preventDefault();shiftPreview(-e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?tv.clientHeight:1));
 },{passive:false});
 function renderTV(reset){
-  sc.replaceChildren();lines=[];sc.classList.toggle("block-view",cur==="f"||cur==="n"||cur==="e");
-  const song=K.find(s=>s.id===cur);
+  sc.replaceChildren();lines=[];sc.classList.toggle("block-view",!!cur);
+  const song=K.find(s=>s.id===cur);syncTimeline(song);
   if(!connected||!song){sc.append(el("div","wait",connected?"Wybierz kolędę na telefonie":"Rozpocznij sesję z TV lub bez TV."));sc.style.transform="";return}
   const h=el("h2",null,song.t);h.append(el("small",null,tr(song.k,pol)));sc.append(h);
   (edit?song.l:disp(song.l)).forEach(line=>{
@@ -359,24 +370,32 @@ function tap(){
 /* przewijanie */
 let scoreBeats=0;
 let interludeEnabled=true,interludeRemaining=0,interludeDone=new Set();
-function interludeBoundaries(){const song=K.find(s=>s.id===cur);if(!song)return [];let n=0;const out=[];for(const [i,b] of blocks(song.l).entries()){if(i>0&&/^zwrotka/i.test(b.label))out.push(n);n+=b.lines.length*repeatCount(b,i)}return out}
 function tick(ts){
   if(!playing)return;
   const dt=Math.max(0,(ts-last)/1000);last=ts;
   const delta=dt*bpm/60*(beats===6?1.5:1);
-  if(interludeRemaining>0){interludeRemaining=Math.max(0,interludeRemaining-delta);ov.className="ov s";ov.textContent=interludeRemaining>0?"♫ Przygrywka "+Math.ceil(interludeRemaining/(beats===6?3:beats))+" / 4 takty":"";if(!interludeRemaining)ov.className="ov";raf=requestAnimationFrame(tick);return}
-  if(interludeEnabled){const synced=["f","n","e"].includes(cur),span=cur==="f"?12:synced?6:bpl*(beats===6?3:beats)/.75;const boundary=interludeBoundaries().find(n=>!interludeDone.has(n)&&scoreBeats<n*span&&scoreBeats+delta>=n*span);if(boundary!==undefined){interludeDone.add(boundary);scoreBeats=boundary*span-.001;interludeRemaining=4*(beats===6?3:beats);ov.className="ov s";ov.textContent="♫ Przygrywka 4 takty";raf=requestAnimationFrame(tick);return}}
-  scoreBeats+=delta;
+  if(interludeRemaining>0){
+    interludeRemaining=Math.max(0,interludeRemaining-delta);
+    ov.className=interludeRemaining?"ov s":"ov";ov.textContent=interludeRemaining?"♫ Przygrywka "+Math.ceil(interludeRemaining/beatLength())+" / 4 takty":"";
+    raf=requestAnimationFrame(tick);return;
+  }
+  if(interludeEnabled){
+    const boundary=timeline.boundaries.find(n=>!interludeDone.has(n)&&scoreBeats<n&&scoreBeats+delta>=n);
+    if(boundary!==undefined){
+      interludeDone.add(boundary);scoreBeats=boundary-.000001;interludeRemaining=4*beatLength();
+      ov.className="ov s";ov.textContent="♫ Przygrywka 4 takty";raf=requestAnimationFrame(tick);return;
+    }
+  }
+  scoreBeats=Math.min(timeline.duration,scoreBeats+delta);
   if(dragPointer!==null){raf=requestAnimationFrame(tick);return}
-  if(cur==="f"||cur==="n"||cur==="e"){const span=cur==="f"?12:6;const index=lyricWindow();if(lines[index]){const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)];const top=tv.clientWidth*.025;const bottom=lastLine.offsetTop+lastLine.offsetHeight;const desired=top-first.offsetTop;y=Math.min(desired,tv.clientHeight-top-bottom);const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop)}if(scoreBeats>=lines.length*span){playing=false;apply();return}apply();raf=requestAnimationFrame(tick);return}
-  y-=0.75*step/(bpl*(beats===6?2:beats)*60/bpm)*dt;
-  if(y<=endY){y=endY;apply();playing=false;return}
+  showSyncedWindow();
+  if(scoreBeats>=timeline.duration){playing=false;stopClicks();releaseScreenWake();apply();return}
   apply();raf=requestAnimationFrame(tick);
 }
 function startScroll(){
   if(!lines.length)return;
   if(y<=endY)y=y0;
-  scoreBeats=Math.max(0,selectedStart)*(cur==="f"?12:(cur==="n"||cur==="e")?6:bpl*beats/.75);if(selectedStart>=0&&lines[selectedStart])y=readY-lines[selectedStart].offsetTop;playing=true;if(cur==="f"||cur==="n"||cur==="e"){const i=lyricWindow();if(lines[i])y=tv.clientWidth*.055-lines[i].offsetTop}apply();last=performance.now();raf=requestAnimationFrame(tick);
+  scoreBeats=lineStart(selectedStart);playing=true;showSyncedWindow();apply();last=performance.now();raf=requestAnimationFrame(tick);
 }
 let keepScreen=false,wakeLock=null,wakePending=false;
 async function requestScreenWake(){
@@ -405,7 +424,7 @@ function stopAll(reset){
 }
 function start(){
   if(playing||counting||held)return;
-  const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=chosen*(cur==="f"?12:(cur==="n"||cur==="e")?6:bpl*beats/.75);y=readY-lines[chosen].offsetTop;apply()}
+  const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=lineStart(chosen);y=readY-lines[chosen].offsetTop;apply()}
   keepScreen=true;requestScreenWake();
   if(intro){held=true;ov.className="ov s";ov.textContent="Wstęp";startClicks(Infinity,-1,null);return}
   const go=()=>{counting=false;ov.textContent="";if(!metro)dots.forEach(d=>d.classList.remove("on"));startScroll()};
@@ -514,7 +533,7 @@ function blocks(l){
   return o;
 }
 let repeatHistory=new Map();
-function repeatCount(b,bi,enabled=dbl){return isRef("#"+b.label)?(repeatHistory.get(bi)??(enabled?2:1)):1}
+function repeatCount(b,bi,enabled=dbl){const song=K.find(s=>s.id===cur);if(!isRef("#"+b.label))return 1;if(song?.writtenRepeat)return song.form[bi]?.optional?(repeatHistory.get(bi)??(enabled?1:0)):1;return repeatHistory.get(bi)??(enabled?2:1)}
 function disp(l){
   const o=[];
   blocks(l).forEach((b,bi)=>{
@@ -538,7 +557,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>[...K].sort((a,b)=>a.t.localeCompare(b.t,"pl"));
-function goSong(s){stopAll(true);cur=s.id;dbl=s.id==="e";pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=s.meter[0];subdivision=(beats===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]).includes(v.subdivision)?v.subdivision:(beats===6?"eighth":"quarter");bpl=2;renderTV(true);renderPilot()}
+function goSong(s){stopAll(true);cur=s.id;dbl=s.defaultRepeat;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=s.meter[0];subdivision=(beats===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]).includes(v.subdivision)?v.subdivision:(beats===6?"eighth":"quarter");bpl=2;renderTV(true);renderPilot()}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -593,7 +612,7 @@ function renderLibrary(){
     if(!res.length){list.append(el("p",null,favOnly&&!favorites.size?"Nie masz jeszcze ulubionych. Wyłącz filtr i dotknij serduszka przy utworze.":"Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu."));return}
     res.forEach(s=>{
       const b=el("button","song");
-      b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+s.meter.join("/")+" · "+s.bpm+" BPM · harmonizacja do weryfikacji"));
+      b.append(el("span",null,s.t),el("small",null,"tonacja "+tr(s.k,0)+" · "+s.meter.join("/")+" · "+s.bpm+" BPM · MusicXML"));
       b.setAttribute("aria-pressed",String(s.id===cur));
       b.onclick=()=>goSong(s);
       const row=el("div","songrow");row.append(b,heart(s,()=>{if(favOnly)fill();else filter.textContent="♥ Ulubione ("+favorites.size+")"}));list.append(row);
@@ -705,15 +724,15 @@ function renderPilot(){
     for(let i=0;i<lines.length;i++){if(lines[i].offsetTop+y<=readY)anchor=i;else break}
     if(playing&&musicalLine()>=0)anchor=musicalLine();
     const currentBlock=Number(before[anchor]?.split(":")[0]);
-    if(playing||held){blocks(song.l).forEach((b,bi)=>{if(bi<currentBlock||(bi===currentBlock&&before[anchor]?.split(":")[1]==="1"))repeatHistory.set(bi,repeatCount(b,bi))})}
+    if(playing||held){blocks(song.l).forEach((b,bi)=>{if(bi<currentBlock||(bi===currentBlock&&(before[anchor]?.split(":")[1]==="1"||song.form[bi]?.optional)))repeatHistory.set(bi,repeatCount(b,bi))})}
     const offset=lines[anchor]?lines[anchor].offsetTop+y:0;
-    const key=before[anchor];
+    const key=before[anchor];const beatOffset=Math.max(0,scoreBeats-lineStart(anchor));
     dbl=!dbl;
     renderTV();
     const after=keys(dbl);
     let target=after.indexOf(key);
     if(target<0&&key)target=after.indexOf(key.replace(/:1:/,":0:"));
-    if(target>=0&&lines[target]){y=offset-lines[target].offsetTop;apply()}
+    if(target>=0&&lines[target]){scoreBeats=Math.min(timeline.lines[target].end-.000001,lineStart(target)+beatOffset);if(!playing)selectedStart=target;y=offset-lines[target].offsetTop;apply()}
     renderPilot();
   });
   bd.setAttribute("aria-pressed",String(dbl));bd.setAttribute("aria-label","Podwójny refren");bd.title="Podwójny refren";
@@ -730,7 +749,7 @@ function renderPilot(){
   pm.append(mi,pl);st.append(bv,pm);
   tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
-  const interludeBtn=btn("Przygrywka · 4 takty","interlude-btn",()=>{interludeEnabled=!interludeEnabled;interludeBtn.setAttribute("aria-pressed",String(interludeEnabled))});interludeBtn.setAttribute("aria-pressed",String(interludeEnabled));if(!["f","n","e"].includes(cur))c2.append(speedBox());c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),soundBox(),d);
+  const interludeBtn=btn("Przygrywka · 4 takty","interlude-btn",()=>{interludeEnabled=!interludeEnabled;interludeBtn.setAttribute("aria-pressed",String(interludeEnabled))});interludeBtn.setAttribute("aria-pressed",String(interludeEnabled));c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
   kv.append(el("span","lbl","Tonacja"),el("div","ttl",tr(song.k,pol)+(pol?" ("+(pol>0?"+":"")+pol+")":"")));
@@ -784,9 +803,10 @@ function pushTV(force){
   if(!ch)return;
   const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
-  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
+  const position=timelinePosition(K.find(s=>s.id===cur),timeline,scoreBeats);
+  const m=JSON.stringify([position.measure,position.verse,yy,ov.textContent,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={interlude:interludeRemaining>0?Math.ceil(interludeRemaining/(beats===6?3:beats)):0,hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,flats,repeatPlan:(cur==="n"||cur==="e")?blocks(K.find(s=>s.id===cur).l).flatMap((b,i)=>isRef("#"+b.label)?[repeatCount(b,i)]:[]):null,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={interlude:interludeRemaining>0?Math.ceil(interludeRemaining/beatLength()):0,hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
@@ -869,4 +889,5 @@ if(savedRoom){let local=false;try{local=sessionStorage.getItem("koledy-local-pre
 </script>
 </body>
 </html>
+
 
