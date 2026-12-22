@@ -749,13 +749,13 @@ let ch=null,lastH="",lastM="",activeTicket="";
 function showInvite(){
   if(!activeTicket)return;
   const url=location.origin+"/join#pokoj="+encodeURIComponent(activeTicket);
-  const panel=document.createElement("dialog");panel.style.cssText="max-width:90vw;background:#fff;color:#111;border-radius:12px;padding:20px;text-align:center";
+  const panel=document.createElement("dialog");panel.style.cssText="box-sizing:border-box;width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:#111;border-radius:12px;padding:clamp(12px,4vw,20px);text-align:center";
   const title=document.createElement("h2");title.textContent="Zaproś uczestników";panel.append(title);
   if(typeof qrcode==="function"){const q=qrcode(0,"M");q.addData(url);q.make();const img=document.createElement("img");img.src=q.createDataURL(5,20);img.style.cssText="max-width:100%;height:auto";panel.append(img)}
-  const input=document.createElement("input");input.value=url;input.readOnly=true;input.style.width="100%";input.onclick=()=>input.select();panel.append(input);
+  const input=document.createElement("input");input.value=url;input.readOnly=true;input.style.cssText="box-sizing:border-box;width:100%;min-width:0;font-size:16px;";input.onclick=()=>input.select();panel.append(input);
   const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px";panel.append(actions);
   const share=document.createElement("button");share.textContent="Udostępnij link";share.onclick=()=>{if(navigator.share)navigator.share({url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>input.select());else input.select()};share.style.margin="0";actions.append(share);
-  const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();close.style.margin="0";actions.append(close);panel.addEventListener("close",()=>panel.remove());document.body.append(panel);panel.showModal();
+  const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();close.style.margin="0";close.autofocus=true;actions.append(close);const opener=document.activeElement;panel.addEventListener("close",()=>{input.blur();panel.remove();if(opener instanceof HTMLElement)opener.focus({preventScroll:true});requestAnimationFrame(()=>{measure();apply()})});document.body.append(panel);panel.showModal();close.focus({preventScroll:true});
 }
 function setStatus(st){
   const b=document.getElementById("status");
