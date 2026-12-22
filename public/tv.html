@@ -145,7 +145,11 @@ body{
 .sc .tag ~ .tag{margin-top:calc(2.4cqw + 7.26cqw)}
 .mobile .tv{width:100vw;height:100dvh;aspect-ratio:auto}.mobile .sc{transition:transform .14s linear}
 #inviteLink{position:fixed;right:8px;top:8px;z-index:10;background:#25314b;color:white;border:1px solid #8794ad;border-radius:8px;padding:8px}
-.l.active-lyric{background:rgba(255,215,90,.16);border-radius:4px;box-shadow:inset 3px 0 #e6c97e}</style>
+.l.active-lyric{background:rgba(255,215,90,.16);border-radius:4px;box-shadow:inset 3px 0 #e6c97e}
+.sc.block-view .l{font-size:3.65cqw;line-height:1.12;margin-bottom:1.2cqw}
+.sc.block-view .f b{font-size:2.9cqw;min-height:3.2cqw}
+.sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
+</style>
 </head>
 
 <body>
@@ -281,10 +285,11 @@ async function start(){
       }
 
       if(!joined) return;
+      sc.classList.toggle("block-view",d.song==="f"||d.song==="n");
       sc.querySelectorAll(".l").forEach((line,i)=>line.classList.toggle("active-lyric",i===d.activeLine));
 
       const windowLine=Number.isInteger(d.windowLine)&&d.windowLine>=0?sc.querySelectorAll(".l")[d.windowLine]:null;
-      if(windowLine){const screen=document.getElementById("tv");sc.style.transform="translateY("+(screen.clientWidth*.055-windowLine.offsetTop)+"px)"}else if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
+      if(windowLine){const screen=document.getElementById("tv");const rows=sc.querySelectorAll(".l"),top=screen.clientWidth*.025,last=rows[Math.min(d.windowLine+3,rows.length-1)],active=rows[d.activeLine];let yy=Math.min(top-windowLine.offsetTop,screen.clientHeight-top-last.offsetTop-last.offsetHeight);if(active)yy=Math.max(yy,top-active.offsetTop);sc.style.transform="translateY("+yy+"px)"}else if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
         sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) + "cqw)";
       }
 
