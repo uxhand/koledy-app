@@ -146,7 +146,7 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
 .sc .tag{color:#ff6262}.tempo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tempo>.tap{font-size:clamp(13px,3.8vw,17px);padding:10px 12px;white-space:normal}.row.eq.subdivisions{gap:6px}.row.eq.subdivisions>button{height:72px;min-height:72px;box-sizing:border-box;padding:8px 5px;gap:5px;white-space:normal;line-height:1.15;justify-content:center;font-weight:400}.row.eq.subdivisions>button svg{display:block;width:100%;height:30px;flex:none;overflow:visible}.row.eq.subdivisions>button span{font-size:clamp(10px,2.8vw,12px);text-align:center;overflow-wrap:normal;max-width:100%}
  .preview-tools{display:flex;gap:6px;margin:4px 0 7px}.preview-tools button{flex:1;min-height:36px;padding:5px 7px;border-radius:10px;font-size:13px;white-space:nowrap}.preview-tools button:last-child{flex:1.6}#previewScore{width:100%;height:clamp(220px,42vh,420px);border:0;border-radius:12px;background:white}#previewScore[hidden]{display:none}.tvwrap.notes #tv{position:absolute;left:0;top:0;visibility:hidden;width:100%;pointer-events:none}.tvwrap.expanded{position:fixed;inset:0;z-index:100;padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}.tvwrap.expanded #tv{flex:1;aspect-ratio:auto;min-height:0}.tvwrap.expanded #previewScore{flex:1;height:auto;min-height:0}.tvwrap.expanded.notes #tv{height:auto;aspect-ratio:16/9;flex:none}.sc .l{font-size:calc(4.4cqw * var(--preview-scale,1))}.sc .f b{font-size:calc(3.4cqw * var(--preview-scale,1));min-height:calc(3.8cqw * var(--preview-scale,1))}.sc.block-view .l{font-size:calc(3.65cqw * var(--preview-scale,1))}.sc.block-view .f b{font-size:calc(2.9cqw * var(--preview-scale,1));min-height:calc(3.2cqw * var(--preview-scale,1))}
-.preview-tools[hidden]{display:none}</style>
+.preview-tools[hidden]{display:none}.preview-transport{display:none}.tvwrap.expanded .preview-transport{display:flex;gap:8px;padding-top:8px;flex:none}.preview-transport button{flex:1;min-height:48px;border-radius:12px}.preview-transport #previewStop{background:#a52c39;color:white;border-color:#a52c39}.preview-transport #previewStop.flash{background:#ed4255}.tvwrap.expanded{top:0;bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden}.tvwrap.expanded .preview-tools{flex:none}.tvwrap.expanded .preview-transport{order:1;padding:0 0 8px}.tvwrap.expanded .preview-tools{order:0}.tvwrap.expanded #tv,.tvwrap.expanded #previewScore{order:2;flex:1 1 0;min-height:0;height:0}.tvwrap.expanded.notes #tv{position:absolute;flex:none;height:auto;aspect-ratio:16/9}</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
@@ -155,7 +155,7 @@ button.favheart[aria-pressed="true"]{color:#d34b60}
 <div class="tvwrap">
 <div class="preview-tools" hidden><button id="previewMinus" aria-label="Zmniejsz tekst">A−</button><button id="previewPlus" aria-label="Powiększ tekst">A+</button><button id="previewMode" aria-pressed="false">Nuty</button><button id="previewFull">⛶ Pełny ekran</button></div>
 <div class="tv" id="tv"><div class="sc" id="sc"></div><div class="ov" id="ov"></div></div>
-<iframe id="previewScore" title="Podgląd nut" hidden></iframe></div>
+<iframe id="previewScore" title="Podgląd nut" hidden></iframe><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button></div></div>
 <div id="pilot"></div>
 </main>
 <script src="/data/songs.js"></script>
@@ -243,7 +243,7 @@ tv.addEventListener("wheel",e=>{
 function renderTV(reset){
   sc.replaceChildren();lines=[];sc.classList.toggle("block-view",cur==="f"||cur==="n"||cur==="e");
   const song=K.find(s=>s.id===cur);
-  if(!connected||!song){sc.append(el("div","wait",connected?"Wybierz kolędę na telefonie":"Najpierw połącz z telewizorem."));sc.style.transform="";return}
+  if(!connected||!song){sc.append(el("div","wait",connected?"Wybierz kolędę na telefonie":"Rozpocznij sesję z TV lub bez TV."));sc.style.transform="";return}
   const h=el("h2",null,song.t);h.append(el("small",null,tr(song.k,pol)));sc.append(h);
   (edit?song.l:disp(song.l)).forEach(line=>{
     if(line[0]==="#"){if(line.length>1)sc.append(el("div","tag",line.slice(1)));return}
@@ -674,7 +674,7 @@ function renderPilot(){
     const c=el("div","card"),inp=document.createElement("input"),actions=el("div","connect-actions");
     inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
+    const tvInfo=el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:");const tvAddress=el("p",null);const tvLink=el("a",null,"koledy-app.vercel.app/tv");tvLink.href="https://koledy-app.vercel.app/tv";tvLink.style.cssText="font-weight:700;color:var(--goldt);overflow-wrap:anywhere";tvAddress.append(tvLink);c.append(tvInfo,tvAddress,el("p",null,"Zeskanuj telefonem kod QR z telewizora lub wklej link poniżej. Możesz również rozpocząć sesję bez TV."),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
     actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
     c.append(actions);pi.append(c);return;
   }
@@ -770,6 +770,8 @@ document.getElementById("previewPlus").onclick=()=>changePreviewScale(1);
 previewMode.onclick=()=>{if(!activeTicket){alert("Najpierw rozpocznij sesję.");return}previewNotes=!previewNotes;previewWrap.classList.toggle("notes",previewNotes);previewMode.textContent=previewNotes?"Tekst":"Nuty";previewMode.setAttribute("aria-pressed",String(previewNotes));previewFrame.hidden=!previewNotes;if(previewNotes){previewFrame.src="/score#pokoj="+encodeURIComponent(activeTicket)}else{previewFrame.src="about:blank";requestAnimationFrame(resizePreview)}};
 function expandPreview(on){previewExpanded=on;previewWrap.classList.toggle("expanded",on);previewFull.textContent=on?"✕ Zamknij":"⛶ Pełny ekran";document.body.style.overflow=on?"hidden":"";requestAnimationFrame(resizePreview)}
 previewFull.onclick=()=>expandPreview(!previewExpanded);
+document.getElementById("previewStart").onclick=()=>{if(!connected||!songNow())return;if(held&&intro){toggleIntro();return}start()};
+document.getElementById("previewStop").onclick=()=>{stopAll(true);const b=document.getElementById("previewStop");b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),350)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&previewExpanded)expandPreview(false)});
 function pushTV(force){
   if(!ch)return;
