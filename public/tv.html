@@ -294,9 +294,10 @@ body{
 .sc.block-view .tag,.sc.block-view .tag ~ .tag{font-size:2.1cqw;margin:1.4cqw 0 .6cqw}
 .sc .tag{color:#ff6262}.sc.hide-chords .f b{visibility:hidden}
 body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;height:56.25vw;max-width:177.7778vh;max-height:100vh}.mobile .tv{height:100vh;max-width:none}.ov{top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}.ov.s{align-items:flex-start;justify-content:flex-end}
-.ov.s.interlude{top:2.5vw;right:2.5vw;bottom:auto;left:auto;display:block;max-width:90%;box-sizing:border-box;padding:1.3vw 2.3vw;border-radius:1.2vw;background:#0c1224;border:1px solid #53617b;box-shadow:0 2px 9px rgba(0,0,0,.6);text-align:center;line-height:1.2}
-@supports (container-type:inline-size){.ov.s.interlude{top:2.5cqw;right:2.5cqw;padding:1.3cqw 2.3cqw;border-radius:1.2cqw}}
+
 </style>
+<link rel="stylesheet" href="/data/interlude.css?v=1">
+<script src="/data/interlude.js?v=1"></script>
 </head>
 
 <body>
@@ -347,6 +348,11 @@ function applyTVTextScale(d,screen){
 function layoutScreen(d){
   var screen=document.getElementById("tv"),rows=sc.querySelectorAll(".l");
   applyTVTextScale(d,screen);
+  if(d.interlude>0&&typeof d.interludeNextLine==="number"){
+    var previewY=InterludeView.align(sc,rows,d.interludeNextLine,screen);
+    if(previewY!==null){sc.style.transform="translateY("+previewY+"px)";return;}
+  }
+  InterludeView.clearLayout(sc);
   var active=typeof d.activeLine==="number"&&Math.floor(d.activeLine)===d.activeLine?rows[d.activeLine]:null;
   var windowLine=typeof d.windowLine==="number"&&Math.floor(d.windowLine)===d.windowLine&&d.windowLine>=0?rows[d.windowLine]:null;
   var top=screen.clientWidth*.025;
@@ -368,6 +374,31 @@ function layoutScreen(d){
   }
 }
 
+// Animate independently of the 700 ms polling interval. The pilot sends the
+// most recently scheduled audible beat, its period and remaining musical time.
+var interludeClock=null,interludeTimer=null;
+function paintTVInterlude(){
+  if(!interludeClock)return;
+  var now=Date.now(),c=interludeClock;
+  InterludeView.paint(ov,c.remaining-Math.max(0,now-c.at)/c.barMs,c.pulseAt,c.period,now);
+}
+function updateTVInterlude(d){
+  var now=Date.now(),sent=typeof d.interludeAt==="number"&&isFinite(d.interludeAt)?d.interludeAt:now;
+  // Normally both devices have accurate clocks. If not, use receipt time.
+  var skew=now-sent,at=skew>=-1000&&skew<=5000?sent:now;
+  var bpm=typeof d.bpm==="number"&&d.bpm>=20&&d.bpm<=200?d.bpm:90;
+  var period=typeof d.interludePulsePeriod==="number"&&d.interludePulsePeriod>=300&&d.interludePulsePeriod<=3000?d.interludePulsePeriod:60000/bpm;
+  var barMs=typeof d.interludeBarMs==="number"&&d.interludeBarMs>0&&isFinite(d.interludeBarMs)?d.interludeBarMs:period*(d.beats===6?2:d.beats||4);
+  var pulse=typeof d.interludePulseAt==="number"&&isFinite(d.interludePulseAt)?d.interludePulseAt+(at-sent):now;
+  var remaining=typeof d.interludeRemainingBars==="number"&&isFinite(d.interludeRemainingBars)?d.interludeRemainingBars:d.interlude;
+  interludeClock={remaining:Math.max(0,Math.min(4,remaining)),at:at,barMs:barMs,pulseAt:pulse,period:period};
+  ov.className="ov s interlude";paintTVInterlude();
+  if(interludeTimer===null)interludeTimer=setInterval(paintTVInterlude,40);
+}
+function stopTVInterlude(){
+  if(interludeTimer!==null){clearInterval(interludeTimer);interludeTimer=null;}
+  interludeClock=null;
+}
 function showJoin(msg){
 
   var url = (location.protocol+"//"+location.host) + "/join#pokoj=" + encodeURIComponent(ticket);
@@ -455,12 +486,12 @@ function start(){
 
       lastLayoutData=d;layoutScreen(d);
 
-      if(typeof d.o==="string" && d.o.length<=80){
-        ov.textContent = d.o;
-      }
-
-      if(["ov","ov s","ov s interlude"].indexOf(d.oc)!==-1){
-        ov.className = d.oc==="ov s"&&d.interlude>0?"ov s interlude":d.oc;
+      if(d.interlude>0&&(d.oc==="ov s"||d.oc==="ov s interlude")){
+        updateTVInterlude(d);
+      }else{
+        stopTVInterlude();
+        if(typeof d.o==="string" && d.o.length<=80)ov.textContent=d.o;
+        if(["ov","ov s","ov s interlude"].indexOf(d.oc)!==-1)ov.className=d.oc;
       }
 
     }
