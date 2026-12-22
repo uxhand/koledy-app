@@ -667,6 +667,7 @@ function openTempo(trigger){
   ov.onkeydown=e=>{if(e.key==="Escape")close()};
   w.scrollTop=(bpm-20)*44;paint();w.focus();
 }
+let hideTVChords=false;
 function renderPilot(){
   pi.replaceChildren();ui={};dots=[];
   if(!connected){
@@ -735,7 +736,7 @@ function renderPilot(){
   bf.setAttribute("aria-label","Zapis akordów: "+(flats?"bemole":"krzyżyki")+". Dotknij, żeby zmienić.");
   r1.append(btn("− półton",null,()=>{pol=Math.max(-6,pol-1);renderTV();renderPilot()}),btn("+ półton",null,()=>{pol=Math.min(6,pol+1);renderTV();renderPilot()}),bf);
   const rE=el("div","row eq");
-  rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)));
+  const hideBtn=btn(hideTVChords?"Pokaż akordy na TV":"Ukryj akordy na TV",null,()=>{hideTVChords=!hideTVChords;renderPilot();pushTV(true)});hideBtn.setAttribute("aria-pressed",String(hideTVChords));rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)),hideBtn);
   c3.append(h3,r1,rE);pi.append(c3,c2);
 }
 window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
@@ -766,9 +767,9 @@ function pushTV(force){
   if(!ch)return;
   const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
-  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
+  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatPlan:(cur==="n"||cur==="e")?blocks(K.find(s=>s.id===cur).l).flatMap((b,i)=>isRef("#"+b.label)?[repeatCount(b,i)]:[]):null,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatPlan:(cur==="n"||cur==="e")?blocks(K.find(s=>s.id===cur).l).flatMap((b,i)=>isRef("#"+b.label)?[repeatCount(b,i)]:[]):null,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
