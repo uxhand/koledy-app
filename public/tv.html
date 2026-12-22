@@ -283,7 +283,8 @@ async function start(){
       if(!joined) return;
       sc.querySelectorAll(".l").forEach((line,i)=>line.classList.toggle("active-lyric",i===d.activeLine));
 
-      if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
+      const windowLine=Number.isInteger(d.windowLine)&&d.windowLine>=0?sc.querySelectorAll(".l")[d.windowLine]:null;
+      if(windowLine){const screen=document.getElementById("tv");sc.style.transform="translateY("+(screen.clientWidth*.055-windowLine.offsetTop)+"px)"}else if(typeof d.y==="number" && Number.isFinite(d.y) && Math.abs(d.y)<=100000){
         sc.style.transform = "translateY(" + (d.y+(mobile?(document.getElementById("tv").clientHeight/document.getElementById("tv").clientWidth*100-56.25)/2:0)) + "cqw)";
       }
 
