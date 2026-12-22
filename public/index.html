@@ -208,7 +208,7 @@ function measure(){
   step=n>1?(lines[n-1].offsetTop-lines[0].offsetTop)/(n-1):lines[0].offsetHeight;
   endY=-(lines[n-1].offsetTop-readY);
 }
-function musicalLine(ahead=0){const bars=cur==="f"?4:cur==="n"?2:0;return bars?Math.min(lines.length-1,Math.floor((scoreBeats+ahead)/(bars*3))):-1}
+function musicalLine(ahead=0){const bars=cur==="f"?2:cur==="n"?2:0;return bars?Math.min(lines.length-1,Math.floor((scoreBeats+ahead)/(bars*3))):-1}
 function lyricWindow(){const index=musicalLine();if(index<0)return -1;let start=0;const song=K.find(s=>s.id===cur);if(!song)return index;for(const [bi,b] of blocks(song.l).entries()){const reps=repeatCount(b,bi);for(let r=0;r<reps;r++){const len=b.lines.length;if(index<start+len){const offset=index-start;return start+Math.floor(offset/2)*2}start+=len}}return index}
 function apply(){
   const active=playing?musicalLine():selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
@@ -231,7 +231,7 @@ tv.addEventListener("pointermove",e=>{
 });
 function endDrag(e){
   if(e.pointerId!==dragPointer)return;
-  dragPointer=null;tv.classList.remove("dragging");last=performance.now();if(e.type==="pointerup"&&!dragMoved&&!playing&&!counting&&!held&&dragLine){selectedStart=lines.indexOf(dragLine);if(selectedStart>=0){scoreBeats=selectedStart*(cur==="f"?12:cur==="n"?6:bpl*beats/.75);y=(cur==="f"||cur==="n"?tv.clientWidth*.025:readY)-lines[selectedStart].offsetTop;apply()}}dragLine=null;
+  dragPointer=null;tv.classList.remove("dragging");last=performance.now();if(e.type==="pointerup"&&!dragMoved&&!playing&&!counting&&!held&&dragLine){selectedStart=lines.indexOf(dragLine);if(selectedStart>=0){scoreBeats=selectedStart*(cur==="f"?6:cur==="n"?6:bpl*beats/.75);y=(cur==="f"||cur==="n"?tv.clientWidth*.025:readY)-lines[selectedStart].offsetTop;apply()}}dragLine=null;
 }
 for(const type of ["pointerup","pointercancel","lostpointercapture"])tv.addEventListener(type,endDrag);
 tv.addEventListener("wheel",e=>{
@@ -372,7 +372,7 @@ function tick(ts){
 function startScroll(){
   if(!lines.length)return;
   if(y<=endY)y=y0;
-  scoreBeats=Math.max(0,selectedStart)*(cur==="f"?12:cur==="n"?6:bpl*beats/.75);if(selectedStart>=0&&lines[selectedStart])y=readY-lines[selectedStart].offsetTop;playing=true;if(cur==="f"||cur==="n"){const i=lyricWindow();if(lines[i])y=tv.clientWidth*.055-lines[i].offsetTop}apply();last=performance.now();raf=requestAnimationFrame(tick);
+  scoreBeats=Math.max(0,selectedStart)*(cur==="f"?6:cur==="n"?6:bpl*beats/.75);if(selectedStart>=0&&lines[selectedStart])y=readY-lines[selectedStart].offsetTop;playing=true;if(cur==="f"||cur==="n"){const i=lyricWindow();if(lines[i])y=tv.clientWidth*.055-lines[i].offsetTop}apply();last=performance.now();raf=requestAnimationFrame(tick);
 }
 let keepScreen=false,wakeLock=null,wakePending=false;
 async function requestScreenWake(){
@@ -401,7 +401,7 @@ function stopAll(reset){
 }
 function start(){
   if(playing||counting||held)return;
-  const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=chosen*(cur==="f"?12:cur==="n"?6:bpl*beats/.75);y=readY-lines[chosen].offsetTop;apply()}
+  const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=chosen*(cur==="f"?6:cur==="n"?6:bpl*beats/.75);y=readY-lines[chosen].offsetTop;apply()}
   keepScreen=true;requestScreenWake();
   if(intro){held=true;ov.className="ov s";ov.textContent="Wstęp";startClicks(Infinity,-1,null);return}
   const go=()=>{counting=false;ov.textContent="";if(!metro)dots.forEach(d=>d.classList.remove("on"));startScroll()};
