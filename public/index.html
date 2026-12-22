@@ -293,7 +293,7 @@ function reverbIn(){
   return verb;
 }
 function click(t,soft){
-  const m=ctx.createGain();m.gain.value=soft?.55:1;m.connect(ctx.destination);if(rev)m.connect(reverbIn());dest=m;
+  const m=ctx.createGain();m.gain.value=typeof soft==="number"?soft:soft?.55:1;m.connect(ctx.destination);if(rev)m.connect(reverbIn());dest=m;
   if(snd==="shaker")noise(t,.13,"bandpass",4500,.9,.22,.02);
   else if(snd==="hihat")noise(t,.05,"highpass",7500,.7,.2,0);
   else if(snd==="klasyczny"){tone(t,950,.05,.28,"sine",650);noise(t,.02,"bandpass",2000,1,.15,0)}
@@ -336,11 +336,11 @@ function startClicks(total,after,fn){
   const g=++gen;let bt=0,ph=0,next=ctx.currentTime+.1;
   timer=setInterval(()=>{
     while(bt<total&&next<ctx.currentTime+.2){
-      const sub=eighths?2:1,k=bt,t=next;
+      const sub=beats===6?1:eighths?2:1,k=bt,t=next;
       if(ph>=sub)ph=0;
-      if(metro||counting)click(t,ph>0);
+      if(metro||counting)click(t,beats===6?(k%6===0?1:k%6===3?.8:.45):ph>0);
       if(ph===0)setTimeout(()=>flash(k,g),Math.max(0,(t-ctx.currentTime)*1000));
-      next+=60/bpm/sub;
+      next+=60/bpm/sub/(beats===6?3:1);
       if(++ph>=sub){
         ph=0;bt++;
         if(bt===after)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000));
@@ -362,10 +362,10 @@ let scoreBeats=0;
 function tick(ts){
   if(!playing)return;
   const dt=Math.max(0,(ts-last)/1000);last=ts;
-  scoreBeats+=dt*bpm/60;
+  scoreBeats+=dt*bpm/60*(beats===6?1.5:1);
   if(dragPointer!==null){raf=requestAnimationFrame(tick);return}
-  if(cur==="f"||cur==="n"){const span=(cur==="f"?4:2)*3;const index=lyricWindow();if(lines[index]){const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)];const top=tv.clientWidth*.025;const bottom=lastLine.offsetTop+lastLine.offsetHeight;const desired=top-first.offsetTop;y=Math.min(desired,tv.clientHeight-top-bottom);const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop)}if(scoreBeats>=lines.length*span){playing=false;apply();return}apply();raf=requestAnimationFrame(tick);return}
-  y-=0.75*step/(bpl*beats*60/bpm)*dt;
+  if(cur==="f"||cur==="n"){const span=6;const index=lyricWindow();if(lines[index]){const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)];const top=tv.clientWidth*.025;const bottom=lastLine.offsetTop+lastLine.offsetHeight;const desired=top-first.offsetTop;y=Math.min(desired,tv.clientHeight-top-bottom);const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop)}if(scoreBeats>=lines.length*span){playing=false;apply();return}apply();raf=requestAnimationFrame(tick);return}
+  y-=0.75*step/(bpl*(beats===6?2:beats)*60/bpm)*dt;
   if(y<=endY){y=endY;apply();playing=false;return}
   apply();raf=requestAnimationFrame(tick);
 }
@@ -723,7 +723,7 @@ function renderPilot(){
   tb.append(st,btn("TAP Tempo","tap",tap),pulseBtn());
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const meter=el("div","row eq");
-  for(const n of [2,3,4,6]){const b=btn(n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
+  for(const n of [2,3,4,6]){const b=btn(n===6?"6/8":n+"/4",null,()=>{stopAll(false);beats=n;saveSong();renderPilot()});b.setAttribute("aria-pressed",String(beats===n));meter.append(b)}
   c2.append(speedBox(),r5,r4,tb,el("span","lbl","Metrum"),meter,soundBox(),d);
 
   const c3=el("div","card"),h3=el("div","hd"),kv=el("div");
