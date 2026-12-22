@@ -1,7 +1,7 @@
 /* Shared by the pilot and the older Samsung TV browser (ES5 syntax). */
 (function(root){
-  function barsLeft(remaining){
-    return Math.max(1,Math.min(4,Math.ceil(remaining-1e-8)));
+  function barsLeft(remaining,total){
+    return Math.max(1,Math.min(total||4,Math.ceil(remaining-1e-8)));
   }
   function align(sc,rows,index,screen){
     var row=rows[index];
@@ -34,28 +34,54 @@
     sc.__interludeVisible=[];
     sc.classList.remove("interlude-preview");
   }
-  function paint(overlay,remaining,pulseAt,period,now){
+  function paint(overlay,remaining,pulseAt,period,now,options){
+    options=options||{};
+    var isCount=options.kind==="countIn",total=isCount?2:4;
+    var meter=typeof options.meter==="string"&&/^\d{1,2}\/\d{1,2}$/.test(options.meter)?options.meter:"";
     var view=overlay.__interludeView;
-    if(!view||view.title.parentNode!==overlay){
+    if(!view||view.title.parentNode!==overlay||view.total!==total){
       overlay.textContent="";
       var title=document.createElement("div"),dots=document.createElement("div"),label=document.createElement("div");
-      title.className="interlude-title";title.textContent="♫ Przygrywka";
+      title.className="interlude-title";
       dots.className="interlude-dots";dots.setAttribute("aria-hidden","true");
       var items=[];
-      for(var i=0;i<4;i++){var dot=document.createElement("span");dots.appendChild(dot);items.push(dot);}
+      for(var i=0;i<total;i++){var dot=document.createElement("span");dots.appendChild(dot);items.push(dot);}
       label.className="interlude-count";
       overlay.appendChild(title);overlay.appendChild(dots);overlay.appendChild(label);
-      view=overlay.__interludeView={title:title,items:items,label:label};
+      view=overlay.__interludeView={title:title,items:items,label:label,total:total};
     }
-    var n=barsLeft(remaining),active=4-n;
+    var heading="♫ "+(isCount?"Nabicie":"Przygrywka")+(meter?" · "+meter:"");
+    if(view.title.textContent!==heading)view.title.textContent=heading;
+    var n=barsLeft(remaining,total),active=total-n;
     var phase=period>0?((now-pulseAt)%period+period)%period:0;
-    var pulse=phase<Math.min(180,period*.4);
-    for(var j=0;j<4;j++){
+    var pulse=phase<Math.min(180,period*.4)&&!(isCount&&remaining>=total&&now<pulseAt);
+    for(var j=0;j<total;j++){
       var cls=j<active?"done":j===active?(pulse?"current pulse":"current"):"";
       if(view.items[j].className!==cls)view.items[j].className=cls;
     }
     var caption="Pozostało: "+n+(n===1?" takt":" takty");
+    if(isCount&&options.beatCount>0){
+      var beats=options.beatCount,elapsed=Math.max(0,Math.min(total*beats-1e-6,(total-remaining)*beats));
+      var beat=Math.floor(elapsed+1e-8)%beats+1;
+      caption+=" · miara "+beat;
+    }
     if(view.label.textContent!==caption)view.label.textContent=caption;
   }
-  root.InterludeView={align:align,clearLayout:clearLayout,barsLeft:barsLeft,paint:paint};
+  // Both screens use the same local animation clock, independent of network polling.
+  function clock(d,now){
+    var isCount=d.countIn>0,total=isCount?2:4;
+    var sent=typeof d.interludeAt==="number"&&isFinite(d.interludeAt)?d.interludeAt:now;
+    var skew=now-sent,at=skew>=-1000&&skew<=5000?sent:now;
+    var bpm=typeof d.bpm==="number"&&d.bpm>=20&&d.bpm<=200?d.bpm:90;
+    var period=typeof d.interludePulsePeriod==="number"&&d.interludePulsePeriod>=300&&d.interludePulsePeriod<=3000?d.interludePulsePeriod:60000/bpm;
+    var beats=d.beats===6?2:typeof d.beats==="number"&&d.beats>=1&&d.beats<=12?d.beats:4;
+    var barMs=typeof d.interludeBarMs==="number"&&d.interludeBarMs>0&&isFinite(d.interludeBarMs)?d.interludeBarMs:period*beats;
+    var pulse=typeof d.interludePulseAt==="number"&&isFinite(d.interludePulseAt)?d.interludePulseAt+(at-sent):now;
+    var remaining=typeof d.interludeRemainingBars==="number"&&isFinite(d.interludeRemainingBars)?d.interludeRemainingBars:isCount?d.countIn:d.interlude;
+    return {remaining:Math.max(0,Math.min(total,remaining)),at:at,barMs:barMs,pulseAt:pulse,period:period,options:{kind:isCount?"countIn":"interlude",meter:d.meter,beatCount:beats}};
+  }
+  function paintClock(overlay,c,now){
+    paint(overlay,c.remaining-Math.max(0,now-c.at)/c.barMs,c.pulseAt,c.period,now,c.options);
+  }
+  root.InterludeView={align:align,clearLayout:clearLayout,barsLeft:barsLeft,paint:paint,clock:clock,paintClock:paintClock};
 })(window);
