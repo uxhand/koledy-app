@@ -767,9 +767,9 @@ function pushTV(force){
   if(!ch)return;
   const pack=n=>n.nodeType===3?n.textContent:[n.localName,n.className.replace(" active-lyric",""),Array.from(n.childNodes,pack)];
   const tree=Array.from(sc.childNodes,pack),h=JSON.stringify(tree),yy=Math.round(y/tv.clientWidth*1000)/10;
-  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
+  const m=JSON.stringify([yy,ov.textContent,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,Math.floor(scoreBeats),playing?musicalLine():selectedStart]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,repeatPlan:(cur==="n"||cur==="e")?blocks(K.find(s=>s.id===cur).l).flatMap((b,i)=>isRef("#"+b.label)?[repeatCount(b,i)]:[]):null,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={hideChords:hideTVChords,y:yy,o:ov.textContent,oc:ov.className,song:cur,transpose:pol,flats,repeatPlan:(cur==="n"||cur==="e")?blocks(K.find(s=>s.id===cur).l).flatMap((b,i)=>isRef("#"+b.label)?[repeatCount(b,i)]:[]):null,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
