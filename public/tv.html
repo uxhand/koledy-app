@@ -297,7 +297,7 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/interlude.js?v=1"></script>
+<script src="/data/interlude.js?v=2"></script>
 </head>
 
 <body>
@@ -348,7 +348,7 @@ function applyTVTextScale(d,screen){
 function layoutScreen(d){
   var screen=document.getElementById("tv"),rows=sc.querySelectorAll(".l");
   applyTVTextScale(d,screen);
-  if(d.interlude>0&&typeof d.interludeNextLine==="number"){
+  if((d.interlude>0||d.countIn>0)&&typeof d.interludeNextLine==="number"){
     var previewY=InterludeView.align(sc,rows,d.interludeNextLine,screen);
     if(previewY!==null){sc.style.transform="translateY("+previewY+"px)";return;}
   }
@@ -379,19 +379,10 @@ function layoutScreen(d){
 var interludeClock=null,interludeTimer=null;
 function paintTVInterlude(){
   if(!interludeClock)return;
-  var now=Date.now(),c=interludeClock;
-  InterludeView.paint(ov,c.remaining-Math.max(0,now-c.at)/c.barMs,c.pulseAt,c.period,now);
+  InterludeView.paintClock(ov,interludeClock,Date.now());
 }
 function updateTVInterlude(d){
-  var now=Date.now(),sent=typeof d.interludeAt==="number"&&isFinite(d.interludeAt)?d.interludeAt:now;
-  // Normally both devices have accurate clocks. If not, use receipt time.
-  var skew=now-sent,at=skew>=-1000&&skew<=5000?sent:now;
-  var bpm=typeof d.bpm==="number"&&d.bpm>=20&&d.bpm<=200?d.bpm:90;
-  var period=typeof d.interludePulsePeriod==="number"&&d.interludePulsePeriod>=300&&d.interludePulsePeriod<=3000?d.interludePulsePeriod:60000/bpm;
-  var barMs=typeof d.interludeBarMs==="number"&&d.interludeBarMs>0&&isFinite(d.interludeBarMs)?d.interludeBarMs:period*(d.beats===6?2:d.beats||4);
-  var pulse=typeof d.interludePulseAt==="number"&&isFinite(d.interludePulseAt)?d.interludePulseAt+(at-sent):now;
-  var remaining=typeof d.interludeRemainingBars==="number"&&isFinite(d.interludeRemainingBars)?d.interludeRemainingBars:d.interlude;
-  interludeClock={remaining:Math.max(0,Math.min(4,remaining)),at:at,barMs:barMs,pulseAt:pulse,period:period};
+  interludeClock=InterludeView.clock(d,Date.now());
   ov.className="ov s interlude";paintTVInterlude();
   if(interludeTimer===null)interludeTimer=setInterval(paintTVInterlude,40);
 }
@@ -486,7 +477,7 @@ function start(){
 
       lastLayoutData=d;layoutScreen(d);
 
-      if(d.interlude>0&&(d.oc==="ov s"||d.oc==="ov s interlude")){
+      if((d.interlude>0||d.countIn>0)&&(d.oc==="ov s"||d.oc==="ov s interlude")){
         updateTVInterlude(d);
       }else{
         stopTVInterlude();
