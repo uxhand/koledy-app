@@ -243,7 +243,7 @@ tv.addEventListener("wheel",e=>{
 function renderTV(reset){
   sc.replaceChildren();lines=[];sc.classList.toggle("block-view",cur==="f"||cur==="n"||cur==="e");
   const song=K.find(s=>s.id===cur);
-  if(!connected||!song){sc.append(el("div","wait",connected?"Wybierz kolędę na telefonie":"Najpierw połącz z telewizorem."));sc.style.transform="";return}
+  if(!connected||!song){sc.append(el("div","wait",connected?"Wybierz kolędę na telefonie":"Rozpocznij sesję z TV lub bez TV."));sc.style.transform="";return}
   const h=el("h2",null,song.t);h.append(el("small",null,tr(song.k,pol)));sc.append(h);
   (edit?song.l:disp(song.l)).forEach(line=>{
     if(line[0]==="#"){if(line.length>1)sc.append(el("div","tag",line.slice(1)));return}
@@ -674,7 +674,7 @@ function renderPilot(){
     const c=el("div","card"),inp=document.createElement("input"),actions=el("div","connect-actions");
     inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
     inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(el("p",null,"Zeskanuj aparatem telefonu kod QR wyświetlony na telewizorze. Możesz też wkleić link z kodu QR:"),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
+    const tvInfo=el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:");const tvAddress=el("p",null);const tvLink=el("a",null,"koledy-app.vercel.app/tv");tvLink.href="https://koledy-app.vercel.app/tv";tvLink.style.cssText="font-weight:700;color:var(--goldt);overflow-wrap:anywhere";tvAddress.append(tvLink);c.append(tvInfo,tvAddress,el("p",null,"Zeskanuj telefonem kod QR z telewizora lub wklej link poniżej. Możesz również rozpocząć sesję bez TV."),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
     actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
     c.append(actions);pi.append(c);return;
   }
