@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolędy – telewizor</title>
 
-<script>window.onerror=function(m){var e=document.getElementById("connection-status")||document.getElementById("sc");if(e)e.textContent="Błąd przeglądarki: "+m;};</script>
-<script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
+<script>window.onerror=function(m,u,l){var e=document.getElementById("connection-status")||document.getElementById("sc");if(e)e.textContent="Błąd przeglądarki: "+m+" ("+(u||"")+" : "+(l||0)+")";};</script>
+
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
 <style>
@@ -325,7 +325,7 @@ var joined = false;
 
 function showJoin(msg){
 
-  var url = location.origin + "/join#pokoj=" + encodeURIComponent(ticket);
+  var url = (location.protocol+"//"+location.host) + "/join#pokoj=" + encodeURIComponent(ticket);
 
   var qrSvg = "";
 
@@ -381,49 +381,24 @@ function start(){
     if(!code||!ticket||!session.tv)throw new Error("Nieprawidłowa odpowiedź API sesji");
     if(mobile){sc.textContent="Łączenie z sesją...";}else showJoin("Łączenie z Ably...");
     var link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=function(){var u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(function(){});else prompt("Link do sesji",u)};document.body.appendChild(link);
-    if(typeof AblyPubSub==="undefined"&&typeof Ably==="undefined")throw new Error("Biblioteka Ably nie jest obsługiwana przez tę przeglądarkę");
-    var options = {
-      authUrl: "/api/ably-token?clientId=koledy-tv&ticket="+encodeURIComponent(session.tv),
-      clientId: "koledy-tv"
-    };var ably=typeof AblyPubSub!=="undefined"?AblyPubSub.createClient(options):new Ably.Realtime(options);
-
-    ably.connection.on(function(state){
-
-      console.log("Stan połączenia:",state.current);
-
-      if(state.current === "connected" && !joined){
-        if(mobile)sc.textContent="Oczekiwanie na prowadzącego...";else showJoin("Zeskanuj kod telefonem");
-      }
-
-      if(
-        state.current === "failed" ||
-        state.current === "suspended" ||
-        state.current === "disconnected"
-      ){
-        showError(state.reason || new Error(state.current));
-      }
-
-    });
-
-    var ch = ably.channels.get("koledy:" + code);
-
-    var subscription=ch.subscribe("tv",function(m){
-
+    if(!mobile)showJoin("Zeskanuj kod telefonem");else sc.textContent="Oczekiwanie na prowadzącego...";
+    var lastId=null,lastTree="";
+    function receive(m){
       var d = m.data;
 
       if(!d) return;
 
-      if(Array.isArray(d.h)&&d.h.length<=500){
+      if(Array.isArray(d.h)&&d.h.length<=500&&JSON.stringify(d.h)!==lastTree){lastTree=JSON.stringify(d.h);
         var frag=document.createDocumentFragment();
         var budget=50000;
-        function safe(n,depth){depth=depth||0;
+        var safe=function(n,depth){depth=depth||0;
           if(depth>5||!n||--budget<0)return null;
           if(typeof n==="string")return document.createTextNode(n.slice(0,2000));
           if(!Array.isArray(n)||n.length!==3||!(["h2","small","div","span","b"].indexOf(n[0])!==-1)||!(["","wait","tag","l","f"].indexOf(n[1])!==-1)||!Array.isArray(n[2])||n[2].length>500)return null;
           var e=document.createElement(n[0]);e.className=n[1];
           for(var ci=0;ci<n[2].length;ci++){var x=safe(n[2][ci],depth+1);if(x)e.appendChild(x)}
           return e;
-        }
+        };
         for(var ni=0;ni<d.h.length;ni++){var x=safe(d.h[ni]);if(x)frag.appendChild(x)}
         joined=true;while(sc.firstChild)sc.removeChild(sc.firstChild);sc.appendChild(frag);
       }
@@ -446,12 +421,16 @@ function start(){
         ov.className = d.oc;
       }
 
-    });
-
-    if(subscription&&subscription.catch)subscription.catch(showError);var attached=ch.attach();if(attached&&attached.catch)attached.catch(showError);
-
-
-
+    }
+    function poll(){
+      var req=new XMLHttpRequest();
+      req.open("GET","/api/ably-token?action=state&ticket="+encodeURIComponent(session.tv),true);
+      req.timeout=10000;
+      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(state.data&&state.id!==lastId){receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
+      req.onerror=req.ontimeout=function(){setTimeout(poll,2500)};
+      req.send();
+    }
+    poll();
  }catch(error){showError(error)}};
  xhr.onerror=function(){showError(new Error("Błąd sieci API sesji"))};xhr.send();
 }
