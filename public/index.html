@@ -184,7 +184,7 @@ function heart(song,onChange){
  b.onclick=()=>{toggleFavorite(song.id);paint();if(onChange)onChange()};paint();return b;
 }
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
-let playing=false,counting=false,metro=false,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
+let playing=false,counting=false,metro=true,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
 const storageKey="koledy-song-settings-v2";
 let savedSongs={};
 try{savedSongs=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{}
