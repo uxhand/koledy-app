@@ -736,7 +736,7 @@ function renderPilot(){
   bf.setAttribute("aria-label","Zapis akordów: "+(flats?"bemole":"krzyżyki")+". Dotknij, żeby zmienić.");
   r1.append(btn("− półton",null,()=>{pol=Math.max(-6,pol-1);renderTV();renderPilot()}),btn("+ półton",null,()=>{pol=Math.min(6,pol+1);renderTV();renderPilot()}),bf);
   const rE=el("div","row eq");
-  const hideBtn=btn(hideTVChords?"Pokaż akordy na TV":"Ukryj akordy na TV",null,()=>{hideTVChords=!hideTVChords;renderPilot();pushTV(true)});hideBtn.setAttribute("aria-pressed",String(hideTVChords));rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)),hideBtn);
+  const hideBtn=btn(hideTVChords?"Pokaż akordy":"Ukryj akordy",null,()=>{hideTVChords=!hideTVChords;renderPilot();pushTV(true)});hideBtn.setAttribute("aria-pressed",String(hideTVChords));rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)),hideBtn);
   c3.append(h3,r1,rE);pi.append(c3,c2);
 }
 window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
