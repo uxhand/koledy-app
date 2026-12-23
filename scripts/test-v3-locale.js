@@ -18,4 +18,7 @@ assert.equal(en.text('Refren (powt.)'),'Chorus (repeat)');assert.equal(pl.text('
 assert.equal(en.text('Szukaj w bibliotece (10 kolęd)'),'Search catalog (10 songs)');
 assert.equal(en.text('♫ Nabicie 4/4 · 2 / 2 takty'),'♫ Count-in 4/4 · 2 / 2 bars');
 assert.equal(en.text('Polskie kolędy'),'Polish carols');
+assert.equal(en.text('Dodaj ekran'),'Add screen');
+assert.equal(pl.text('Add screen'),'Dodaj ekran');
+assert.equal(en.text('Dodaj ekran (tekst / nuty)'),'Add screen (lyrics / music)');
 console.log('V3 locale and IP endpoint checks passed');

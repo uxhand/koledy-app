@@ -47,7 +47,7 @@
     "Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:":"To use a big screen, open this address in your TV browser:",
     "Zeskanuj telefonem kod QR z telewizora lub wklej link poniżej. Możesz również rozpocząć sesję bez TV.":"Scan the TV QR code with your phone or paste the link below. You can also start a session without a TV.",
     "Połącz":"Connect","Rozpocznij sesję bez TV":"Start without TV","Rozpocznij sesję z TV lub bez TV.":"Start a session with or without a TV.",
-    "Wybierz kolędę na telefonie":"Choose a song on your phone","Dodaj ekran (tekst / nuty)":"Add screen (lyrics / music)","Udostępnij link":"Share link",
+    "Wybierz kolędę na telefonie":"Choose a song on your phone","Dodaj ekran":"Add screen","Dodaj ekran (tekst / nuty)":"Add screen (lyrics / music)","Udostępnij link":"Share link",
     "Najpierw rozpocznij sesję.":"Start a session first.","Zeskanuj aktualny kod QR z telewizora.":"Scan the current QR code shown on the TV.",
     "Łączenie z telewizorem...":"Connecting to TV...","Brak połączenia z telewizorem. Sprawdź, czy w Vercelu jest zmienna ABLY_API_KEY.":"TV connection lost. Check the Ably configuration.",
     "Nie udało się zapisać ustawień na tym urządzeniu.":"Could not save settings on this device.",
