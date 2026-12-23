@@ -21,4 +21,6 @@ assert.equal(en.text('Polskie kolędy'),'Polish carols');
 assert.equal(en.text('Dodaj ekran'),'Add screen');
 assert.equal(pl.text('Add screen'),'Dodaj ekran');
 assert.equal(en.text('Dodaj ekran (tekst / nuty)'),'Add screen (lyrics / music)');
+assert.equal(en.text('Światowe kolędy'),'Christmas Carols & Songs');
+assert.equal(pl.text('Christmas Carols & Songs'),'Światowe kolędy');
 console.log('V3 locale and IP endpoint checks passed');
