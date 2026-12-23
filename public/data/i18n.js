@@ -69,6 +69,8 @@
     "Uruchamianie aplikacji...":"Starting app...","Nie udało się wygenerować QR. Odśwież stronę.":"Could not create QR code. Refresh the page.",
     "Zeskanuj kod telefonem":"Scan the code with your phone","Brak sesji":"No session","Nieznany błąd połączenia":"Unknown connection error",
     "Nieprawidłowa odpowiedź API sesji":"Invalid session API response","Łączenie z sesją...":"Connecting to session...","Łączenie z Ably...":"Connecting...",
+    "Adres pokoju":"Room invitation address","Kopiuj adres":"Copy address","Adres skopiowany":"Address copied","Zaznaczono adres. Skopiuj go ręcznie.":"Address selected. Copy it manually.",
+    "Wklej ten adres w śpiewniku na telefonie zamiast skanować kod QR.":"Paste this address into the songbook on your phone instead of scanning the QR code.",
     "Zaproś":"Invite","Link do sesji":"Session link","Oczekiwanie na prowadzącego...":"Waiting for the controller...",
     "Sesja wygasła":"Session expired","Błąd sieci API sesji":"Session network error",
     "Instrument C":"C instrument","B♭ – trąbka / klarnet":"B♭ – trumpet / clarinet","E♭ – alt":"E♭ – alto","B♭ – tenor":"B♭ – tenor","E♭ – baryton":"E♭ – baritone","F – waltornia":"F – French horn","Gitara 8va":"Guitar 8va",
