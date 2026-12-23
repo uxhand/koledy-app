@@ -54,7 +54,7 @@
     "Muzykujmy razem!":"Let's make music together!",
     "Miejsce na reklamę wideo":"Video ad space",
     "Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu.":"I created this app for singing and making music together.",
-    "Śpiewnik jest darmowy. Jeśli umilił Ci święta, możesz postawić mi kawę ☕":"The songbook is free. If it made your Christmas a little brighter, you can buy me a coffee ☕",
+    "Śpiewnik jest darmowy. Jeśli umilił Ci święta, możesz postawić mi kawę ☕, pomagając pokryć koszty serwera i usług niezbędnych do jego działania.":"The songbook is free. If it made your Christmas a little brighter, you can buy me a coffee ☕ and help cover the cost of the server and services that keep it running.",
     "Postaw mi kawę":"Buy me a coffee","Postaw mi kawę na Ko-fi":"Buy me a coffee on Ko-fi","Ko-fi wkrótce":"Ko-fi coming soon",
     "Rozpocznij sesję":"Start a session","Zeskanuj kod QR wyświetlony na TV lub wklej link:":"Scan the QR code on your TV or paste the invitation link:","Link z kodu QR":"QR invitation link",
     "Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:":"To use a big screen, open this address in your TV browser:",
