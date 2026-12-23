@@ -262,7 +262,7 @@ html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=10"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=1"></script>
+<script src="/data/i18n.js?v=11"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -965,7 +965,7 @@ function renderWelcome(){
   const heading=el("div","start-heading");heading.append(el("h1",null,"Muzykujmy razem!"),languageButton());
   const ad=el("div","start-ad");ad.append(svg("film"),el("span",null,"Miejsce na reklamę wideo"));
   const welcome=el("section","start-welcome");
-  welcome.append(el("p",null,"Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu — w gronie rodziny i przyjaciół."),el("p","support-copy","Rozwijam ją po godzinach. Jeśli chcesz pomóc mi pokryć koszty serwerów i usług, postaw mi kawę. Dziękuję za wsparcie!"));
+  welcome.append(el("p",null,"Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu."),el("p","support-copy","Rozwijam ją po godzinach. Możesz mi pomóc pokryć koszty serwerów i usług, „stawiając kawę”. Dziękuję za wsparcie!"));
   const support=el("div","start-support");
   const coffee=el(SUPPORT_URL?"a":"button","coffee-btn");coffee.append(svg("coffee"),el("span",null,"Postaw mi kawę"));
   if(SUPPORT_URL){coffee.href=SUPPORT_URL;coffee.target="_blank";coffee.rel="noopener noreferrer";coffee.setAttribute("aria-label","Postaw mi kawę na Ko-fi")}
