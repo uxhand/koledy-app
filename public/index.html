@@ -677,7 +677,7 @@ function stepSong(d){
 function randomSong(){const a=K.filter(s=>s.id!==cur);if(a.length)goSong(a[Math.floor(Math.random()*a.length)])}
 const ICON={
  metronome:'<path d="M9 3h6l6 18H3L9 3zM7 17h10M12 17l5-12"/><path d="m14 8 4 2"/>',
- users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.2a4 4 0 0 1 0 7.6"/><circle cx="9" cy="7" r="4"/>',
+ tablet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/>',
   left:'<path d="M15 18l-6-6 6-6"/>',
   right:'<path d="M9 6l6 6-6 6"/>',
   shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
@@ -826,7 +826,7 @@ function renderPilot(){
     actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
     c.append(actions);pi.append(c);return;
   }
-  pi.append(ibtn("users","Zaproś uczestników",libOpen?"invite-picker":null,showInvite));
+  pi.append(ibtn("tablet","Dodaj ekran (tekst / nuty)",libOpen?"invite-picker":null,showInvite));
   if(edit&&songNow()){renderEdit(songNow());return}
   renderLibrary();
   if(libOpen)return;
@@ -896,7 +896,7 @@ function showInvite(){
   if(!activeTicket)return;
   const url=location.origin+"/join#pokoj="+encodeURIComponent(activeTicket);
   const panel=document.createElement("dialog");panel.style.cssText="box-sizing:border-box;width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:#111;border-radius:12px;padding:clamp(12px,4vw,20px);text-align:center";
-  const title=document.createElement("h2");title.textContent="Zaproś uczestników";panel.append(title);
+  const title=document.createElement("h2");title.textContent="Dodaj ekran (tekst / nuty)";panel.append(title);
   if(typeof qrcode==="function"){const q=qrcode(0,"M");q.addData(url);q.make();const img=document.createElement("img");img.src=q.createDataURL(5,20);img.style.cssText="max-width:100%;height:auto";panel.append(img)}
   const input=document.createElement("input");input.value=url;input.readOnly=true;input.style.cssText="box-sizing:border-box;width:100%;min-width:0;font-size:16px;";input.onclick=()=>input.select();panel.append(input);
   const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px";panel.append(actions);
