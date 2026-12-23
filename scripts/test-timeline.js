@@ -3,7 +3,8 @@ const root=path.join(__dirname,'..','public','data');
 const ctx=vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(root,'songs.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'timeline.js'),'utf8')+'\nthis.songs=K;',ctx);
 const {buildScoreTimeline,timelineIndex,timelinePosition,songs}=ctx;
-assert.equal(songs.length,28);
+assert.equal(songs.filter(s=>s.catalog==="pl").length,28);
+assert(songs.filter(s=>s.catalog==="international").length>0);
 let checks=0,maxPayload=0;
 for(const s of songs){
  assert(fs.existsSync(path.join(root,s.score)),s.id+': missing score');

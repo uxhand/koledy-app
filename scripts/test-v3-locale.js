@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const locale=require('../api/locale');
+for(const [country,language] of [['PL','pl'],['GB','en'],['DE','en'],['US','en'],['',null],['invalid',null]]){
+ const headers={};let result,code;const res={setHeader:(k,v)=>headers[k]=v,status:c=>{code=c;return res},json:r=>result=r};
+ locale({headers:{'x-vercel-ip-country':country}},res);
+ assert.equal(code,200);assert.equal(result.language,language);assert.match(headers['Cache-Control'],/no-store/);
+}
+function getI18n(browser,saved){
+ const doc={documentElement:{},readyState:'loading',addEventListener(){}};
+ const sandbox={navigator:{language:browser},document:doc,window:{addEventListener(){}},localStorage:{getItem:()=>saved}};
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../public/data/i18n.js'),'utf8'),sandbox);
+ return sandbox.window.I18n;
+}
+const pl=getI18n('en-US','pl'),en=getI18n('en-US',null);
+assert.equal(pl.lang(),'pl');assert.equal(en.lang(),'en');
+assert.equal(en.text('Zwrotka 2'),'Verse 2');assert.equal(pl.text('Verse 2'),'Zwrotka 2');
+assert.equal(en.text('Refren (powt.)'),'Chorus (repeat)');assert.equal(pl.text('Chorus (repeat)'),'Refren (powt.)');
+assert.equal(en.text('Szukaj w bibliotece (10 kolęd)'),'Search catalog (10 songs)');
+assert.equal(en.text('♫ Nabicie 4/4 · 2 / 2 takty'),'♫ Count-in 4/4 · 2 / 2 bars');
+assert.equal(en.text('Polskie kolędy'),'Polish carols');
+console.log('V3 locale and IP endpoint checks passed');

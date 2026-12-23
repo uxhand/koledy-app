@@ -50,7 +50,7 @@
       overlay.appendChild(title);overlay.appendChild(dots);overlay.appendChild(label);
       view=overlay.__interludeView={title:title,items:items,label:label,total:total};
     }
-    var heading="♫ "+(isCount?"Nabicie":"Przygrywka")+(meter?" · "+meter:"");
+    var heading="♫ "+(isCount?"Nabicie":"Przygrywka")+(meter?" · "+meter:"");if(root.I18n)heading=root.I18n.text(heading);
     if(view.title.textContent!==heading)view.title.textContent=heading;
     var n=barsLeft(remaining,total),active=total-n;
     var phase=period>0?((now-pulseAt)%period+period)%period:0;
@@ -59,11 +59,11 @@
       var cls=j<active?"done":j===active?(pulse?"current pulse":"current"):"";
       if(view.items[j].className!==cls)view.items[j].className=cls;
     }
-    var caption="Pozostało: "+n+(n===1?" takt":" takty");
+    var english=root.I18n&&root.I18n.lang()==="en";var caption=english?("Remaining: "+n+(n===1?" bar":" bars")):("Pozostało: "+n+(n===1?" takt":" takty"));
     if(isCount&&options.beatCount>0){
       var beats=options.beatCount,elapsed=Math.max(0,Math.min(total*beats-1e-6,(total-remaining)*beats));
       var beat=Math.floor(elapsed+1e-8)%beats+1;
-      caption+=" · miara "+beat;
+      caption+=(english?" · beat ":" · miara ")+beat;
     }
     if(view.label.textContent!==caption)view.label.textContent=caption;
   }
