@@ -205,6 +205,12 @@ html.library-open #pilot>.pilot-utility-bar{flex:none;margin-top:12px}
 html[lang=en] .preview-tools button{font-size:clamp(10px,2.7vw,13px);padding-inline:3px}
 html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line-height:1.1}
 @media(max-height:500px){.catalog-tabs>button[role=tab]{height:36px;min-height:36px}}
+/* Compact phone controls; keep Start, Stop and Intro at their full height. */
+.selected-song-card>.row.eq>button,.key-card>.row.eq>button,.playback-card>.playback-options>button{height:auto;min-height:48px;padding-block:4px;gap:2px;white-space:normal}
+.playback-card .row.eq.subdivisions>button{height:auto;min-height:60px;padding-block:5px;gap:3px}
+.playback-card .tempo>*{height:auto;min-height:100px}
+.playback-card .stepper{gap:4px}
+.playback-card .bpmv{padding-block:3px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -909,7 +915,7 @@ function renderPilot(){
   const song=songNow();
   if(!song)return;
 
-  const c2=el("div","card"),r5=el("div","grid3"),r4=el("div","grid3");
+  const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
   const m=ibtn("metronome","Click",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
   const wi=ibtn("pause","Wstęp",null,toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – metronom bez uruchamiania tekstu i nut");
@@ -949,7 +955,7 @@ function renderPilot(){
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const interludeBtn=btn("Przygrywka między zwrotkami · 4 takty","interlude-btn",()=>{interludeEnabled=!interludeEnabled;interludeBtn.setAttribute("aria-pressed",String(interludeEnabled))});interludeBtn.setAttribute("aria-pressed",String(interludeEnabled));c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),soundBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
 
-  const c3=el("div","card"),h3=el("div","hd key-meter"),kv=el("div","key-info"),mv=el("div","meter-info");
+  const c3=el("div","card key-card"),h3=el("div","hd key-meter"),kv=el("div","key-info"),mv=el("div","meter-info");
   kv.append(el("span","lbl","Tonacja"),el("div","ttl",displayChord(tr(song.k,pol),song)+(pol?" ("+(pol>0?"+":"")+pol+")":"")));
   mv.append(el("span","lbl","Metrum"),el("div","ttl",song.meter.join("/")));
   h3.append(kv,mv);
