@@ -136,6 +136,10 @@
           <syllabic>single</syllabic>
           <text>Ja</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Czy</text>
+          </lyric>
         </note>
       </measure>
     <measure number="1" width="233.44">
@@ -166,6 +170,10 @@
         <lyric number="3" default-y="-108.68" relative-y="-30">
           <syllabic>single</syllabic>
           <text>nie</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>za</text>
           </lyric>
         </note>
       <note default-x="48.7" default-y="-50">
@@ -202,6 +210,10 @@
           <syllabic>single</syllabic>
           <text>wiem</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>miesz</text>
+          </lyric>
         </note>
       <harmony print-frame="no">
         <root>
@@ -230,6 +242,10 @@
         <lyric number="3" default-y="-108.68" relative-y="-30">
           <syllabic>single</syllabic>
           <text>o</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>kasz</text>
           </lyric>
         </note>
       <note default-x="159.24" default-y="-45">
@@ -265,6 +281,10 @@
           <syllabic>single</syllabic>
           <text>mój</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>w tym</text>
+          </lyric>
         </note>
       </measure>
     <measure number="2" width="151.96">
@@ -297,6 +317,10 @@
           <syllabic>single</syllabic>
           <text>Pa</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>ser</text>
+          </lyric>
         </note>
       <harmony print-frame="no">
         <root>
@@ -325,6 +349,10 @@
         <lyric number="3" default-y="-108.68" relative-y="-30">
           <syllabic>single</syllabic>
           <text>nie</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>cu,</text>
           </lyric>
         </note>
       </measure>
@@ -357,6 +385,10 @@
           <syllabic>single</syllabic>
           <text>któ</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Zbaw</text>
+          </lyric>
         </note>
       <note default-x="52.12" default-y="-35">
         <pitch>
@@ -381,6 +413,10 @@
           <syllabic>single</syllabic>
           <text>ry</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>co</text>
+          </lyric>
         </note>
       <note default-x="111.4" default-y="-40">
         <pitch>
@@ -403,6 +439,10 @@
         <lyric number="3" default-y="-108.68" relative-y="-30">
           <syllabic>single</syllabic>
           <text>miał w żło</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>mój</text>
           </lyric>
         </note>
       <harmony print-frame="no">
@@ -428,6 +468,10 @@
           <syllabic>single</syllabic>
           <text>w żłó</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>i</text>
+          </lyric>
         </note>
       <note default-x="203.81" default-y="-50">
         <pitch>
@@ -450,6 +494,10 @@
         <lyric number="3" default-y="-108.68" relative-y="-30">
           <syllabic>single</syllabic>
           <text>bie</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Pa</text>
           </lyric>
         </note>
       </measure>
@@ -482,6 +530,10 @@
           <syllabic>single</syllabic>
           <text>tron.</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>nie,</text>
+          </lyric>
         </note>
       <note default-x="81.33" default-y="-20">
         <rest/>
@@ -509,6 +561,10 @@
         <lyric number="3" default-y="-108.68" relative-y="-30">
           <syllabic>single</syllabic>
           <text>Czy</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>Gdzie</text>
           </lyric>
         </note>
       </measure>
@@ -550,6 +606,10 @@
           <syllabic>single</syllabic>
           <text>du</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>nędz</text>
+          </lyric>
         </note>
       <note default-x="114.01" default-y="-50">
         <pitch>
@@ -585,6 +645,10 @@
           <syllabic>single</syllabic>
           <text>sza</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>niej</text>
+          </lyric>
         </note>
       <harmony print-frame="no">
         <root>
@@ -613,6 +677,10 @@
         <lyric number="3" default-y="-102.2" relative-y="-30">
           <syllabic>single</syllabic>
           <text>mo</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>sze</text>
           </lyric>
         </note>
       <note default-x="206.91" default-y="-45">
@@ -648,6 +716,10 @@
           <syllabic>single</syllabic>
           <text>ja</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>niż</text>
+          </lyric>
         </note>
       </measure>
     <measure number="6" width="119.59">
@@ -680,6 +752,10 @@
           <syllabic>single</syllabic>
           <text>bie</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>w staj</text>
+          </lyric>
         </note>
       <harmony print-frame="no">
         <root>
@@ -708,6 +784,10 @@
         <lyric number="3" default-x="2.44" default-y="-102.2" relative-y="-30">
           <syllabic>single</syllabic>
           <text>dna.</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>ni</text>
           </lyric>
         </note>
       </measure>
@@ -740,6 +820,10 @@
           <syllabic>single</syllabic>
           <text>Mil</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>znaj</text>
+          </lyric>
         </note>
       <note default-x="53.07" default-y="-35">
         <pitch>
@@ -764,6 +848,10 @@
           <syllabic>single</syllabic>
           <text>sza</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>dziesz</text>
+          </lyric>
         </note>
       <note default-x="89.69" default-y="-40">
         <pitch>
@@ -786,6 +874,10 @@
         <lyric number="3" default-y="-102.2" relative-y="-30">
           <syllabic>single</syllabic>
           <text>Ci</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>tam</text>
           </lyric>
         </note>
       <harmony print-frame="no">
@@ -815,6 +907,10 @@
           <syllabic>single</syllabic>
           <text>jest</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>po</text>
+          </lyric>
         </note>
       <note default-x="166.87" default-y="-50">
         <pitch>
@@ -837,6 +933,10 @@
         <lyric number="3" default-y="-102.2" relative-y="-30">
           <syllabic>single</syllabic>
           <text>niż</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>sła</text>
           </lyric>
         </note>
       </measure>
@@ -868,6 +968,10 @@
           <syllabic>single</syllabic>
           <text>on.</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>nie?</text>
+          </lyric>
         </note>
       <note default-x="74.79" default-y="-20">
         <rest/>
@@ -895,6 +999,10 @@
           </lyric>
         <lyric number="3" default-y="-102.2" relative-y="-30">
           <syllabic>single</syllabic>
+          <text>U</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
           <text>U</text>
           </lyric>
         </note>
@@ -927,6 +1035,10 @@
           <syllabic>single</syllabic>
           <text>li</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>li</text>
+          </lyric>
         </note>
       <note default-x="54.03" default-y="-50">
         <pitch>
@@ -950,6 +1062,10 @@
           <syllabic>single</syllabic>
           <text>tuj</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>tuj</text>
+          </lyric>
         </note>
       <note default-x="95.66" default-y="-45">
         <pitch>
@@ -970,6 +1086,10 @@
           <text>przed</text>
           </lyric>
         <lyric number="3" default-y="-102.2" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>się</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
           <syllabic>single</syllabic>
           <text>się</text>
           </lyric>
@@ -1008,6 +1128,10 @@
           <syllabic>single</syllabic>
           <text>na</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+          </lyric>
         </note>
       </measure>
     <measure number="10" width="119.59">
@@ -1041,6 +1165,10 @@
           <syllabic>single</syllabic>
           <text>de</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>de</text>
+          </lyric>
         </note>
       <note default-x="65.15" default-y="-35">
         <pitch>
@@ -1064,6 +1192,10 @@
         <lyric number="3" default-x="2.26" default-y="-102.2" relative-y="-30">
           <syllabic>single</syllabic>
           <text>mną.</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>mną,</text>
           </lyric>
         </note>
       </measure>
@@ -1106,6 +1238,10 @@
           <syllabic>single</syllabic>
           <text>Bła</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>nad</text>
+          </lyric>
         </note>
       <note default-x="127.06" default-y="-40">
         <pitch>
@@ -1129,6 +1265,10 @@
           <syllabic>single</syllabic>
           <text>gać</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>stwo</text>
+          </lyric>
         </note>
       <note default-x="159.38" default-y="-45">
         <pitch>
@@ -1151,6 +1291,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>Cię</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>middle</syllabic>
+          <text>rze</text>
           </lyric>
         </note>
       <harmony print-frame="no">
@@ -1180,6 +1324,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>ko</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>niem</text>
           </lyric>
         </note>
       <note default-x="215.61" default-y="-50">
@@ -1216,6 +1364,10 @@
           <syllabic>single</syllabic>
           <text>rnie</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Two</text>
+          </lyric>
         </note>
       </measure>
     <measure number="12" width="139.89">
@@ -1249,6 +1401,10 @@
           <syllabic>single</syllabic>
           <text>śmiem.</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>im,</text>
+          </lyric>
         </note>
       <note default-x="57.83" default-y="-20">
         <rest/>
@@ -1278,6 +1434,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>Tyś</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>Ja</text>
           </lyric>
         </note>
       <note default-x="110.09" default-y="-35">
@@ -1322,6 +1482,10 @@
           <syllabic>single</syllabic>
           <text>staj</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>koś</text>
+          </lyric>
         </note>
       <note default-x="53.74" default-y="-40">
         <pitch>
@@ -1343,6 +1507,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>nią</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>staj</text>
           </lyric>
         </note>
       <harmony print-frame="no">
@@ -1372,6 +1540,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>nie</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>nią</text>
           </lyric>
         </note>
       <note default-x="121.21" default-y="-45">
@@ -1407,6 +1579,10 @@
           <syllabic>single</syllabic>
           <text>po</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+          </lyric>
         </note>
       </measure>
     <measure number="14" width="104.96">
@@ -1439,6 +1615,10 @@
           <syllabic>single</syllabic>
           <text>gar</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>wzgar</text>
+          </lyric>
         </note>
       <harmony print-frame="no">
         <root>
@@ -1467,6 +1647,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>dził</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>dził,</text>
           </lyric>
         </note>
       </measure>
@@ -1499,6 +1683,10 @@
           <syllabic>single</syllabic>
           <text>nie</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+          </lyric>
         </note>
       <note default-x="54.18" default-y="-35">
         <pitch>
@@ -1520,6 +1708,10 @@
           <text>jest</text>
           </lyric>
         <lyric number="3" default-y="-101.8" relative-y="-30">
+          <syllabic>single</syllabic>
+          <text>gardź</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
           <syllabic>single</syllabic>
           <text>gardź</text>
           </lyric>
@@ -1545,6 +1737,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>i</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>ser</text>
           </lyric>
         </note>
       <harmony print-frame="no">
@@ -1574,6 +1770,10 @@
           <syllabic>single</syllabic>
           <text>ser</text>
           </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>cem</text>
+          </lyric>
         </note>
       <note default-x="183.11" default-y="-50">
         <pitch>
@@ -1596,6 +1796,10 @@
         <lyric number="3" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>cem</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>begin</syllabic>
+          <text>mo</text>
           </lyric>
         </note>
       </measure>
@@ -1626,6 +1830,10 @@
         <lyric number="3" default-x="2.27" default-y="-101.8" relative-y="-30">
           <syllabic>single</syllabic>
           <text>mym.</text>
+          </lyric>
+        <lyric number="4" default-y="-132.92" relative-y="-30">
+          <syllabic>end</syllabic>
+          <text>im.</text>
           </lyric>
         </note>
       <note default-x="66.14" default-y="-20">
