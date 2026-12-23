@@ -36,7 +36,7 @@
     "Dźwięk metronomu":"Metronome sound","Janczary":"Sleigh bells","Klasyczny metronom":"Classic metronome","Klasyczny":"Classic",
     "Pogłos: wł.":"Reverb: on","Pogłos: wył.":"Reverb: off","Opóźnienie dźwięku":"Audio delay","Prędkość przewijania":"Scroll speed","Wolno":"Slow","Średnio":"Medium","Szybko":"Fast",
     "Ustaw tempo":"Set tempo","Tempo w uderzeniach na minutę":"Tempo in beats per minute","Dotknij, żeby ustawić tempo ręcznie":"Tap to set tempo manually","Zwolnij tempo":"Decrease tempo","Przyspiesz tempo":"Increase tempo","Wystukaj tempo":"Tap tempo",
-    "Tonacja":"Key","♭ Bemole":"♭ Flats","♯ Krzyżyki":"♯ Sharps","− Półton":"− Semitone","+ Półton":"+ Semitone",
+    "Tonacja":"Key","Metrum":"Meter","♭ Bemole":"♭ Flats","♯ Krzyżyki":"♯ Sharps","− Półton":"− Semitone","+ Półton":"+ Semitone",
     "Zapis akordów: bemole. Dotknij, żeby zmienić.":"Chord spelling: flats. Tap to change.","Zapis akordów: krzyżyki. Dotknij, żeby zmienić.":"Chord spelling: sharps. Tap to change.",
     "Pokaż akordy":"Show chords","Ukryj akordy":"Hide chords","Edytuj akordy":"Edit chords","Gotowe":"Done",
     "Tryb edycji. Dotknij litery, przed którą ma stać akord.":"Edit mode. Tap the letter before which the chord belongs.",

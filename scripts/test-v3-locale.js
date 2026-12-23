@@ -23,4 +23,6 @@ assert.equal(pl.text('Add screen'),'Dodaj ekran');
 assert.equal(en.text('Dodaj ekran (tekst / nuty)'),'Add screen (lyrics / music)');
 assert.equal(en.text('Światowe kolędy'),'Christmas Carols & Songs');
 assert.equal(pl.text('Christmas Carols & Songs'),'Światowe kolędy');
+assert.equal(en.text('Metrum'),'Meter');
+assert.equal(pl.text('Meter'),'Metrum');
 console.log('V3 locale and IP endpoint checks passed');
