@@ -58,3 +58,17 @@ assert.deepEqual(Array.from(byId('d').measureStarts.slice(-3)),[45,48,51]);
 assert.equal(byId('o-gwiazdo-betlejemska').measureStarts[byId('o-gwiazdo-betlejemska').refStart],24);
 assert(songs.some(s=>s.form.some(b=>b.lines.some(([first,,start])=>start!==undefined&&start>s.measureStarts[first]))),'expected exact submeasure phrase boundary');
 console.log('manual lyric regression checks passed');
+// Away in a Manger: the supplied G-major lead sheet, including the anacrusis
+// and the Am–D7 cadence before the final G.
+const away=byId('intl-away-in-a-manger');
+assert.equal(away.k,'G');
+assert.deepEqual(Array.from(away.meter),[3,4]);
+assert.equal(away.verseNumbers.length,3);
+assert.equal(away.measureStarts[1],1);
+assert.equal(away.measureStarts.at(-1),48);
+assert.deepEqual(verseLines(away,1),['Away in a manger, no crib for a bed,','The little Lord Jesus laid down His sweet head.','The stars in the sky looked down where He lay,','The little Lord Jesus asleep on the hay.']);
+assert.equal(verseLines(away,2)[3],'And stay by my cradle till morning is nigh.');
+assert.equal(verseLines(away,3)[3],'And take us to heaven to live with Thee there.');
+assert.equal(away.l[4],'The[D7] little Lord[G] Jesus a[Am]sleep on[D7] the[G] hay.');
+assert.deepEqual(Array.from(away.form[0].lines,x=>Array.from(x.slice(2))),[[0,12],[12,24],[24,36],[36,48]]);
+console.log('Away in a Manger reference checks passed');

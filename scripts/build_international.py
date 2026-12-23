@@ -43,14 +43,14 @@ def lyric_tokens(s):
             result.append((t,'single' if first and last else 'begin' if first else 'end' if last else 'middle'))
         continuing=not ended
     return result
-def write_song(slug,title,composer,author,year,key,meter,bpm,notes,chords,phrases,verses,source,ref=None,chorus=None,language='en'):
+def write_song(slug,title,composer,author,year,key,meter,bpm,notes,chords,phrases,verses,source,ref=None,chorus=None,language='en',dashed_slurs=(),rights=None):
     bars=[b.split() for b in notes.strip().split('|')]
     chordbars=chords.strip().split('|')
     assert len(bars)==len(chordbars),(slug,len(bars),len(chordbars))
     root=E.Element('score-partwise',version='3.1')
     work=sub(root,'work');sub(work,'work-title',title)
     ident=sub(root,'identification');sub(ident,'creator',composer,type='composer');sub(ident,'creator',author,type='lyricist')
-    sub(ident,'rights',f'Public-domain underlying melody and historical lyrics ({year}); original lead-sheet arrangement for Koledy App.')
+    sub(ident,'rights',rights or f'Public-domain underlying melody and historical lyrics ({year}); original lead-sheet arrangement for Koledy App.')
     misc=sub(ident,'miscellaneous');sub(misc,'miscellaneous-field',source,name='source');sub(misc,'miscellaneous-field',language,name='language')
     partlist=sub(root,'part-list');sp=sub(partlist,'score-part',id='P1');sub(sp,'part-name','Voice')
     part=sub(root,'part',id='P1');pitch_nodes=[];pending_tie=None;measure_len=F(meter[0]*4,meter[1])
@@ -116,6 +116,20 @@ def write_song(slug,title,composer,author,year,key,meter,bpm,notes,chords,phrase
         assign(1,chorus,start=sum(verse_lens),lens=chorus_lens)
     else:
         for v,lines in enumerate(verses,1):assign(v,lines)
+    # A dashed slur can indicate an optional melisma for only some verses.
+    for number,(start,end) in enumerate(dashed_slurs,1):
+        assert 0<=start<end<len(pitch_nodes),slug
+        for ix,kind in ((start,'start'),(end,'stop')):
+            n=pitch_nodes[ix]
+            no=n.find('notations')
+            if no is None:
+                no=E.Element('notations')
+                first_lyric=n.find('lyric')
+                if first_lyric is None:n.append(no)
+                else:n.insert(list(n).index(first_lyric),no)
+            attrs={'number':str(number),'type':kind}
+            if kind=='start':attrs['line-type']='dashed'
+            sub(no,'slur',**attrs)
     sub(sub(part[-1],'barline',location='right'),'bar-style','light-heavy')
     E.indent(root,space='  ')
     path=OUT/('intl-'+slug+'.musicxml')
@@ -139,14 +153,15 @@ def main():
       ['See the blaz-ing Yule be-fore us,','Fa la la la la la la la la!','Strike the harp and join the chor-us,','Fa la la la la la la la la!','Fol-low me in mer-ry meas-ure,','Fa la la la la la la la la!','While I tell of Yule-tide treas-ure,','Fa la la la la la la la la!'],
       ['Fast a-way the old year pass-es,','Fa la la la la la la la la!','Hail the new, ye lads and lass-es,','Fa la la la la la la la la!','Sing we joy-ous all to-geth-er,','Fa la la la la la la la la!','Heed-less of the wind and weath-er,','Fa la la la la la la la la!']
       ],'Historic Nos Galan melody; Thomas Oliphant, Welsh Melodies (1862); own harmony.')
-    # Mueller (1890s American hymnal melody by James R. Murray).
-    write_song('away-in-a-manger','Away in a Manger','James R. Murray (MUELLER)','Anonymous; John T. McFarland (v. 3 traditionally attributed)','1885–1892','F',[3,4],96,
-      'c | c:1.5 B:.5 A | A G F | F E D | C:2 C | C:1.5 D:.5 C | C G E | D C F | A:2 c | c:1.5 B:.5 A | A G F | F E D | C:2 C | B:1.5 A:.5 G | A G F | G D E | F:2',
-      'F|F|F|C7|C7|F|C7|F|F|F|Bb|C7|C7|Bb|F|C7|F',[11,11,11,11],[
-      ['A-way in a man-ger, no crib for a bed,','The lit-tle Lord Je-sus laid down His sweet head.','The stars in the bright sky looked down where He lay,','The lit-tle Lord Je-sus a-sleep on the hay.'],
-      ['The cat-tle are low-ing, the ba-by a-wakes,','But lit-tle Lord Je-sus, no cry-ing He makes.','I love Thee, Lord Je-sus, look down from the sky,','And stay by my side un-til morn-ing is nigh.'],
-      ['Be near me, Lord Je-sus, I ask Thee to stay,','Close by me for-ev-er, and love me, I pray.','Bless all the dear chil-dren in Thy ten-der care,','And fit us for heav-en to live with Thee there.']
-      ],'MUELLER (James R. Murray), historic carol; first text 1885, traditional third stanza; own harmony.')
+    # MUELLER: G-major melody, harmony and lyric variants transcribed from
+    # the user's four-system reference score. No chord is printed on the pickup.
+    write_song('away-in-a-manger','Away in a Manger','James R. Murray (MUELLER)','Anonymous; John T. McFarland (v. 3 traditionally attributed)','1885–1892','G',[3,4],96,
+      'd | d:1.5 c:.5 B | B A G | G F E | D:2 D | D:1.5 E:.5 D | D A F | E D G | B:2 d | d:1.5 c:.5 B | B A G | G F E | D:2 D | c:1.5 B:.5 A | B A G | A E F | G:2',
+      '|G|G|C|G|D7|D7|G|G|G|G|C|G|D7|G|Am D7@2|G',[11,11,11,11],[
+      ['A-way in a man-ger, no crib for a bed,','The lit-tle Lord Je-sus laid down His sweet head.','The stars in the sky _ looked down where He lay,','The lit-tle Lord Je-sus a-sleep on the hay.'],
+      ['The cat-tle are low-ing, the Ba-by a-wakes,','But lit-tle Lord Je-sus, no cry-ing He makes.','I love Thee, Lord Je-sus, look down from the sky,','And stay by my cra-dle till morn-ing is nigh.'],
+      ['Be near me, Lord Je-sus, I ask Thee to stay,','Close by me for-ev-er, and love me, I pray.','Bless all the dear chil-dren in Thy ten-der care,','And take us to heav-en to live with Thee there.']
+      ],'MUELLER (James R. Murray); melody, chords, and three lyric variants transcribed from the user-supplied reference score.',dashed_slurs=((26,27),),rights='Public-domain underlying melody and historic text; reference arrangement supplied by user, transcribed for Koledy App.')
     # Tempus adest floridum, 1582; J. M. Neale's 1853 verses.
     write_song('good-king-wenceslas','Good King Wenceslas','Traditional (Tempus adest floridum)','John Mason Neale','1582/1853','G',[4,4],112,
       'G G G A | G G D:2 | E D E F | G:2 G:2 | G G G A | G G D:2 | E D E F | G:2 G:2 | d c B A | B A G:2 | E D E F | G:2 G:2 | D D E F | G G A:2 | d c B A | G:2 c:2 | G:4',
