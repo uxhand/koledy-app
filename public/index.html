@@ -168,6 +168,24 @@ html.library-open #pilot>.invite-picker{flex:none;margin-top:12px;min-height:44p
 .library-picker>.lib{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin:0 -12px;padding:4px 12px 12px}
 @media(max-width:380px){html.library-open .tvwrap{left:8px;right:8px}}
 @media(max-height:500px){html.library-open #pilot{gap:4px}.library-picker{gap:4px;padding-top:6px}.library-picker>.row>button{height:36px;min-height:36px}.library-picker>.favfilter,.library-picker>.hd button,html.library-open #pilot>.invite-picker{min-height:36px}.library-picker .search{padding-block:6px}}
+
+/* Stable toolbar columns in the normal and expanded preview. */
+.preview-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);width:100%;max-width:532px}
+.preview-tools.linked-text{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.preview-tools button{width:100%;min-width:0}
+.tv-size-tools{display:grid;grid-template-columns:minmax(0,1fr) 44px 56px 44px;width:100%;max-width:532px}
+.tv-size-tools button{width:100%;min-width:0}
+.preview-tools[hidden],.preview-tools button[hidden],.tv-size-tools[hidden]{display:none}
+.tvwrap.expanded>.preview-tools,.tvwrap.expanded>.tv-size-tools{width:calc(100% - 12px);max-width:532px;align-self:center}
+@media(max-width:380px){.tvwrap.expanded>.preview-tools,.tvwrap.expanded>.tv-size-tools{width:100%}}
+/* Same inset and column gap in both rows of the song card. */
+.selected-song-card{display:flex;flex-direction:column;gap:12px;padding:12px}
+.selected-song-card>*+*{margin-top:0}
+.selected-song-card .hd.selectedsong{display:block;width:100%}
+.selected-song-card .selectedsong .songactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;width:100%}
+.selected-song-card .songactions>button.favheart,.selected-song-card .songactions>button.sm{width:100%;min-width:0;min-height:44px;height:auto;white-space:normal}
+.selected-song-card .songactions>button.sm{padding-inline:8px;font-size:clamp(14px,4vw,16px)}
+.selected-song-card>.row.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -703,6 +721,7 @@ function navRow(){
 function renderLibrary(){
   const s0=songNow(),c=el("div","card");
   if(s0&&!libOpen){
+    c.classList.add("selected-song-card");
     const h=el("div","hd selectedsong"),L=el("div");
     L.append(el("span","lbl","Wybrana kolęda"),el("div","ttl",s0.t));
     const actions=el("div","songactions");
@@ -922,6 +941,7 @@ function syncPreviewTextScale(){sc.style.setProperty("--preview-scale",sessionWi
 function paintPreviewControls(){
   tvSizeTools.hidden=sessionWithoutTV||previewNotes;
   const linkedText=!sessionWithoutTV&&!previewNotes;
+  document.querySelector(".preview-tools").classList.toggle("linked-text",linkedText);
   document.getElementById("previewMinus").hidden=linkedText;
   document.getElementById("previewPlus").hidden=linkedText;
 }
