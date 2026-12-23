@@ -262,7 +262,7 @@ html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=14"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=16"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -976,12 +976,12 @@ function renderWelcome(){
   const title=el("h2","ttl2","Rozpocznij sesję");title.id="startConnectTitle";
   const tvLink=el("a","start-address",location.host+"/tv");tvLink.href=location.origin+"/tv";
   const form=el("form","start-join-row"),inp=document.createElement("input"),join=el("button","go","Połącz");
-  inp.className="search";inp.placeholder="Link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";inp.autocomplete="off";inp.inputMode="url";inp.setAttribute("aria-label","Kod z telewizora");
+  inp.className="search";inp.placeholder="Kod pokoju lub link QR";inp.maxLength=2048;inp.autocapitalize="none";inp.autocomplete="off";inp.inputMode="numeric";inp.setAttribute("aria-label","Kod z telewizora");
   const scan=el("button","scan-qr");scan.type="button";scan.setAttribute("aria-label","Zeskanuj kod QR");scan.title="Zeskanuj kod QR";scan.append(svg("camera"));
   scan.onclick=()=>openQrScanner(scan,parsePilotTicket,code=>{
     if(code){inp.value=code;connect(code)}else{const status=document.getElementById("status");status.hidden=false;status.textContent="Aparat jest niedostępny. Zamknij okno i wklej link z kodu QR.";inp.focus()}
   });
-  join.type="submit";form.onsubmit=e=>{e.preventDefault();connect(inp.value)};form.append(inp,scan,join);
+  join.type="submit";form.onsubmit=e=>{e.preventDefault();connectFromInput(inp.value)};form.append(inp,scan,join);
   const local=btn("Rozpocznij sesję bez TV","go start-no-tv",async()=>{
     local.disabled=true;
     try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}
@@ -989,7 +989,7 @@ function renderWelcome(){
     finally{local.disabled=false}
   });
   local.type="button";
-  c.append(title,el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:"),tvLink,el("p",null,"Zeskanuj kod QR wyświetlony na TV lub wklej link:"),form,local);
+  c.append(title,el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:"),tvLink,el("p",null,"Zeskanuj QR lub wpisz kod pokoju z TV:"),form,local);
   pi.append(ad,heading,welcome,c);
 }
 function renderPilot(){
@@ -1152,6 +1152,25 @@ function parsePilotTicket(raw){
   if(code.length>2048)return null;
   try{const u=new URL(code);if(u.origin!==location.origin)return null;code=new URLSearchParams(u.hash.slice(1)).get("pokoj")||"";}catch{}
   return /^[a-f0-9]{32}\.pilot\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(code)?code:null;
+}
+let pairConnecting=false;
+async function connectFromInput(raw){
+  const code=String(raw||"").trim().replace(/\s/g,"");
+  if(!/^\d{6}$/.test(code))return connect(raw);
+  if(pairConnecting||ch)return;
+  pairConnecting=true;
+  const status=document.getElementById("status");
+  status.hidden=false;status.textContent="Łączenie z telewizorem...";
+  try{
+    const response=await fetch("/api/ably-token?action=pair-lookup&code="+encodeURIComponent(code),{cache:"no-store"});
+    if(response.status===429){status.textContent="Za dużo prób. Odczekaj minutę lub zeskanuj QR.";return}
+    if(!response.ok)throw Error("Pair not found");
+    const data=await response.json();
+    if(!parsePilotTicket(data.pilot))throw Error("Invalid invitation");
+    await connect(data.pilot);
+  }catch(e){
+    status.hidden=false;status.textContent="Nie znaleziono kodu. Sprawdź kod i połączenie z tą samą siecią Wi-Fi lub użyj QR.";
+  }finally{pairConnecting=false}
 }
 async function connect(code,withoutTV=false){
 

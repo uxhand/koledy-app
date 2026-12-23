@@ -298,19 +298,16 @@ body{
 body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;height:56.25vw;max-width:177.7778vh;max-height:100vh}.mobile .tv{height:100vh;max-width:none}.ov{top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}.ov.s{align-items:flex-start;justify-content:flex-end}
 
 
-/* The exact invitation remains visible even if QR recognition fails. */
 .join-pair{white-space:normal;text-align:center}
 .join-pair .qr{display:inline-block;vertical-align:middle;margin:0}
-.room-address{box-sizing:border-box;display:inline-block;vertical-align:middle;width:44vw;width:44cqw;margin-left:2vw;margin-left:2cqw;text-align:left;background:#141b31;border:1px solid #53617b;border-radius:8px;padding:1.2vw;padding:1.2cqw}
-.room-address label{display:block;color:#e6c97e;font-size:1.65vw;font-size:1.65cqw;font-weight:600;margin-bottom:.6vw;margin-bottom:.6cqw}
-.room-address textarea{display:block;box-sizing:border-box;width:100%;height:5.7em;resize:none;overflow:auto;overflow-wrap:break-word;word-break:break-all;border:1px solid #53617b;border-radius:5px;background:#0c1224;color:#f1f2f6;padding:.6em;font:1.35vw/1.45 monospace;font:1.35cqw/1.45 monospace}
-.room-address button{font:600 1.4vw system-ui,sans-serif;font:600 1.4cqw system-ui,sans-serif;background:#202d48;color:white;border:1px solid #53617b;border-radius:5px;padding:.5em .9em;cursor:pointer;margin-top:.7em}
-.room-address p{font-size:1.25vw;font-size:1.25cqw;line-height:1.4;margin:.7em 0 0}
-.room-address .copy-status:empty{display:none}
+.room-code{box-sizing:border-box;display:inline-block;vertical-align:middle;width:44vw;width:44cqw;margin-left:2vw;margin-left:2cqw;text-align:center;background:#141b31;border:1px solid #53617b;border-radius:8px;padding:2vw;padding:2cqw}
+.room-code .room-label{font-size:1.75vw;font-size:1.75cqw;color:#e6c97e;font-weight:600;letter-spacing:.06em}
+.room-code .room-digits{font:700 4.9vw/1.3 monospace;font:700 4.9cqw/1.3 monospace;color:#f1f2f6;letter-spacing:.045em;font-variant-numeric:tabular-nums;margin:.3em 0;white-space:nowrap}
+.room-code p{font-size:1.5vw;font-size:1.5cqw;line-height:1.4;margin:.7em 0 0}
 
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=15"></script><script src="/data/interlude.js?v=4"></script>
+<script src="/data/i18n.js?v=16"></script><script src="/data/interlude.js?v=4"></script>
 </head>
 
 <body>
@@ -327,7 +324,7 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 
 <script>
 
-var code="",ticket="";
+var code="",ticket="",pairCode="",pairTimer=null,pairUntil=0,pairError=false;
 var match=location.hash.match(/(?:^#|&)pokoj=([^&]+)/);var invite=match?decodeURIComponent(match[1]):null;
 var mobile=!!invite;
 function fitTV(){var el=document.getElementById("tv");var w=mobile?window.innerWidth:Math.min(window.innerWidth,window.innerHeight*16/9);el.style.width=w+"px";el.style.height=(mobile?window.innerHeight:w*9/16)+"px";if(lastLayoutData)layoutScreen(lastLayoutData);}fitTV();window.addEventListener("resize",fitTV);
@@ -427,34 +424,44 @@ function showJoin(msg){
     '<h1>Kolędy</h1>' +
     '<div class="join-pair">' +
     (qrSvg ? '<div class="qr">'+qrSvg+'</div>' : '') +
-    (ticket ? '<div class="room-address"><label for="room-address">Adres pokoju</label><textarea id="room-address" rows="4" readonly spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button type="button" id="copy-room">Kopiuj adres</button><p>Wklej ten adres w śpiewniku na telefonie zamiast skanować kod QR.</p><p id="copy-status" class="copy-status" role="status"></p></div>' : '') +
+    (ticket ? '<div class="room-code"><div class="room-label">Kod pokoju</div><div class="room-digits" id="pair-digits" aria-live="polite"></div><p id="pair-hint">Wpisz kod w śpiewniku na telefonie połączonym z tą samą siecią Wi-Fi.</p></div>' : '') +
     '</div>' +
     '<p id="connection-status"></p><button type="button" data-language-toggle style="font:inherit;font-size:16px;background:#202d48;color:white;border:1px solid #53617b;border-radius:5px;padding:8px 12px">'+(I18n.lang()==='pl'?'PL / EN':'EN / PL')+'</button>' +
     (ticket && !qrSvg ? '<p>Nie udało się wygenerować QR. Odśwież stronę.</p>' : '') +
     '</div>';
 
-  // Use the very same URL as the QR, including the signed session fragment.
-  // Never send the invitation to any external clipboard or link-shortening service.
-  var address=document.getElementById("room-address"),copy=document.getElementById("copy-room"),feedback=document.getElementById("copy-status");
-  if(address&&copy){
-    address.value=url;
-    address.onclick=function(){address.select()};
-    function copied(){feedback.textContent="Adres skopiowany"}
-    function fallback(){
-      address.focus();address.select();
-      try{if(document.execCommand("copy")){copied();return}}catch(e){}
-      feedback.textContent="Zaznaczono adres. Skopiuj go ręcznie.";
-    }
-    copy.onclick=function(){
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        try{navigator.clipboard.writeText(url).then(copied,fallback)}catch(e){fallback()}
-      }else fallback();
-    };
-  }
   document.getElementById("connection-status").textContent =
     msg || "Zeskanuj kod telefonem";
+  paintPair();
 }
 
+function paintPair(){
+  var digits=document.getElementById("pair-digits"),hint=document.getElementById("pair-hint");
+  if(!digits)return;
+  var valid=pairCode&&Date.now()<pairUntil;
+  digits.textContent=valid?pairCode.slice(0,3)+" "+pairCode.slice(3):"– – – – – –";
+  if(hint)hint.textContent=pairError&&!valid?"Kod chwilowo niedostępny. Użyj QR.":"Wpisz kod w śpiewniku na telefonie połączonym z tą samą siecią Wi-Fi.";
+}
+function refreshPair(tvTicket){
+  if(joined||mobile)return;
+  var req=new XMLHttpRequest();
+  req.open("GET","/api/ably-token?action=pair-refresh&ticket="+encodeURIComponent(tvTicket),true);
+  req.timeout=10000;
+  function retry(ok){
+    if(joined)return;
+    pairError=!ok;paintPair();
+    clearTimeout(pairTimer);
+    pairTimer=setTimeout(function(){refreshPair(tvTicket)},ok?55000:15000);
+  }
+  req.onload=function(){try{
+    if(req.status!==200)throw Error("Pair unavailable");
+    var data=JSON.parse(req.responseText);
+    if(!/^\d{6}$/.test(data.code)||typeof data.until!=="number")throw Error("Invalid pair");
+    pairCode=data.code;pairUntil=Date.now()+Math.max(0,Math.min(90000,Number(data.ttl)||90000));retry(true);
+  }catch(e){retry(false)}};
+  req.onerror=req.ontimeout=function(){retry(false)};
+  req.send();
+}
 function showError(error){
 
   console.error("Błąd Ably:",error);
@@ -483,7 +490,7 @@ function start(){
     if(!code||!ticket||!session.tv)throw new Error("Nieprawidłowa odpowiedź API sesji");
     if(mobile){sc.textContent="Łączenie z sesją...";}else showJoin("Łączenie z Ably...");
     var link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=function(){var u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(function(){});else prompt(I18n.text("Link do sesji"),u)};document.body.appendChild(link);
-    if(!mobile)showJoin("Zeskanuj kod telefonem");else sc.textContent="Oczekiwanie na prowadzącego...";
+    if(!mobile){showJoin("Zeskanuj kod telefonem");refreshPair(session.tv)}else sc.textContent="Oczekiwanie na prowadzącego...";
     var lastId=null,lastTree="";
     function receive(m){
       var d = m.data;
@@ -502,7 +509,7 @@ function start(){
           return e;
         };
         for(var ni=0;ni<d.h.length;ni++){var x=safe(d.h[ni]);if(x)frag.appendChild(x)}
-        joined=true;sc.classList.remove("joining");while(sc.firstChild)sc.removeChild(sc.firstChild);sc.appendChild(frag);I18n.localize(sc);scaleStamp="";
+        joined=true;clearTimeout(pairTimer);sc.classList.remove("joining");while(sc.firstChild)sc.removeChild(sc.firstChild);sc.appendChild(frag);I18n.localize(sc);scaleStamp="";
       }
 
       if(!joined) return;
