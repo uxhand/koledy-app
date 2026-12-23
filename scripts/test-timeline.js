@@ -72,3 +72,41 @@ assert.equal(verseLines(away,3)[3],'And take us to heaven to live with Thee ther
 assert.equal(away.l[4],'The[D7] little Lord[G] Jesus a[Am]sleep on[D7] the[G] hay.');
 assert.deepEqual(Array.from(away.form[0].lines,x=>Array.from(x.slice(2))),[[0,12],[12,24],[24,36],[36,48]]);
 console.log('Away in a Manger reference checks passed');
+// Second international batch: precise verse/ref boundaries and catalogue
+// metadata, including compound-meter beats and independently chosen keys.
+const addedCarols=[
+ ['intl-angels-we-have-heard','G',[4,4],100,4,8,4,2,'en'],
+ ['intl-god-rest-ye-merry','Am',[4,4],108,5,13,6,3,'en'],
+ ['intl-first-noel','D',[3,4],96,6,17,4,2,'en'],
+ ['intl-what-child-is-this','Em',[6,8],88,3,9,4,4,'en'],
+ ['intl-once-in-royal-davids-city','C',[4,4],96,6,null,6,0,'en'],
+ ['intl-o-little-town-of-bethlehem','G',[4,4],88,4,null,8,0,'en'],
+ ['intl-ding-dong-merrily','G',[4,4],112,3,8,4,1,'en'],
+ ['intl-i-saw-three-ships','G',[6,8],104,8,null,4,0,'en'],
+ ['intl-il-est-ne','G',[4,4],128,3,8,4,4,'fr'],
+ ['intl-es-ist-ein-ros','F',[2,4],84,3,null,7,0,'de'],
+];
+assert(songs.filter(s=>s.catalog==='international').length>=20);
+for(const [id,key,meter,bpm,verses,ref,verseLines,refLines,language] of addedCarols){
+ const s=byId(id);assert(s,id);
+ assert.equal(s.catalog,'international',id);assert.equal(s.language,language,id);
+ assert.equal(s.k,key,id);assert.deepEqual(Array.from(s.meter),meter,id);assert.equal(s.bpm,bpm,id);
+ assert.equal(s.verseNumbers.length,verses,id);assert.equal(s.refStart,ref,id);
+ for(const v of s.verseNumbers){
+  const blocks=s.form.filter(b=>b.verse===v);
+  assert.equal(blocks.filter(b=>!b.ref).length,1,id+' verse '+v);
+  assert.equal(blocks.find(b=>!b.ref).lines.length,verseLines,id+' verse '+v);
+  if(ref!==null){
+   const rb=blocks.find(b=>b.ref);assert(rb,id+' chorus '+v);
+   assert.equal(rb.lines.length,refLines,id);
+   assert.equal(rb.lines[0][2],s.measureStarts[ref],id+' chorus start');
+   assert.equal(rb.lines.at(-1)[3],s.measureStarts.at(-1),id+' chorus end');
+  }else assert(!blocks.some(b=>b.ref),id);
+ }
+}
+assert.deepEqual(verseLines(byId('intl-angels-we-have-heard'),1),['Angels we have heard on high,','Sweetly singing o’er the plains,','And the mountains in reply','Echoing their joyous strains.','Gloria, in excelsis Deo!','Gloria, in excelsis Deo!']);
+assert.equal(verseLines(byId('intl-first-noel'),1).at(-1),'Born is the King of Israel.');
+assert.equal(verseLines(byId('intl-what-child-is-this'),1).at(-1),'The Babe, the Son of Mary.');
+assert.equal(verseLines(byId('intl-il-est-ne'),1).at(-1),'Chantons tous son avènement!');
+assert.equal(verseLines(byId('intl-es-ist-ein-ros'),1).at(-1),'wohl zu der halben Nacht.');
+console.log('10 new international carol metadata, lyric and refrain checks passed');

@@ -1,0 +1,1485 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<score-partwise version="3.1">
+  <work>
+    <work-title>I Saw Three Ships</work-title>
+  </work>
+  <identification>
+    <creator type="composer">Traditional English</creator>
+    <creator type="lyricist">Traditional English</creator>
+    <rights>Public-domain underlying melody and historical lyrics (1833); original lead-sheet arrangement for Koledy App.</rights>
+    <miscellaneous>
+      <miscellaneous-field name="source">Traditional English, Sandys (1833); English Carol Book (1913), melody compared to Douglas D. Anderson public-domain ABC transcription I_Saw_Three_Ships_4, transposed from A-flat; own harmony.</miscellaneous-field>
+      <miscellaneous-field name="language">en</miscellaneous-field>
+    </miscellaneous>
+  </identification>
+  <part-list>
+    <score-part id="P1">
+      <part-name>Voice</part-name>
+    </score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1" implicit="yes">
+      <attributes>
+        <divisions>8</divisions>
+        <key>
+          <fifths>1</fifths>
+          <mode>major</mode>
+        </key>
+        <time>
+          <beats>6</beats>
+          <beat-type>8</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <direction placement="above">
+        <direction-type>
+          <metronome>
+            <beat-unit>quarter</beat-unit>
+            <per-minute>156</per-minute>
+          </metronome>
+        </direction-type>
+        <sound tempo="156" />
+      </direction>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>I</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>And</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Our</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>Pray,</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>And</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>And</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>Then</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="2">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>saw</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>what</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>Sav</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>whith</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>they</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>let</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>three</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>was</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>iour</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>er</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>sailed</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>us</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>ships</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>sailed</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>bells</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>souls</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>come</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>those</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>and</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>those</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>to</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>re</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="3">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>sail</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>ships</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>His</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>ships</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Beth</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>earth</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>earth</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>joice</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>ing</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>La</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>shall</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>shall</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>a</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>in,</text>
+          <end-line />
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>three,</text>
+          <end-line />
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>dy,</text>
+          <end-line />
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>three,</text>
+          <end-line />
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>hem,</text>
+          <end-line />
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>ring,</text>
+          <end-line />
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>sing,</text>
+          <end-line />
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>main,</text>
+          <end-line />
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="4">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>Day,</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="5">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>Day;</text>
+          <end-line />
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>Day?</text>
+          <end-line />
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Day;</text>
+          <end-line />
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>Day?</text>
+          <end-line />
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Day;</text>
+          <end-line />
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Day;</text>
+          <end-line />
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>Day;</text>
+          <end-line />
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>Day;</text>
+          <end-line />
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>I</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>And</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Our</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>Pray,</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>And</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>And</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>Then</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="6">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>saw</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>what</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>Sav</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>whith</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>they</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>let</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>three</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>was</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>iour</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>er</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>sailed</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>us</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>ships</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>sailed</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>bells</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>souls</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>come</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>those</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>and</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>those</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>to</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>on</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>re</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="7">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>sail</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>ships</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>His</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>ships</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Beth</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>earth</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>earth</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>joice</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>ing</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>La</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>all</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>shall</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>shall</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>a</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>in,</text>
+          <end-line />
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>three,</text>
+          <end-line />
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>dy,</text>
+          <end-line />
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>three,</text>
+          <end-line />
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>hem,</text>
+          <end-line />
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>ring,</text>
+          <end-line />
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>sing,</text>
+          <end-line />
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>main,</text>
+          <end-line />
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>On</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="8">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>Christ</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>mas</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>Day</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>in</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>single</syllabic>
+          <text>the</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="9" implicit="yes">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <dot />
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+        <lyric number="8">
+          <syllabic>begin</syllabic>
+          <text>morn</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>ing.</text>
+          <end-line />
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>ing?</text>
+          <end-line />
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>ing.</text>
+          <end-line />
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>ing?</text>
+          <end-line />
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>ing.</text>
+          <end-line />
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>ing.</text>
+          <end-line />
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>ing.</text>
+          <end-line />
+        </lyric>
+        <lyric number="8">
+          <syllabic>end</syllabic>
+          <text>ing.</text>
+          <end-line />
+        </lyric>
+      </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+      </barline>
+    </measure>
+  </part>
+</score-partwise>

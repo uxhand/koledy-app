@@ -14,7 +14,7 @@ from xml.etree import ElementTree as E
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'public/data'
 DIV=8
-KEYS={'C':(0,''),'G':(1,'F'),'D':(2,'FC'),'F':(-1,'B'),'Am':(0,'')}
+KEYS={'C':(0,''),'G':(1,'F'),'D':(2,'FC'),'F':(-1,'B'),'Am':(0,''),'Em':(1,'F')}
 DUR={F(1,4):('16th',0),F(1,2):('eighth',0),F(3,4):('eighth',1),F(1):('quarter',0),F(3,2):('quarter',1),F(2):('half',0),F(3):('half',1),F(4):('whole',0),F(6):('whole',1)}
 def sub(p,t,v=None,**attrs):
     q=E.SubElement(p,t,attrs)
@@ -219,4 +219,111 @@ def main():
       ['Sing, choirs _ of an-gels, sing in ex-ul-ta-tion,','Sing, all ye cit-i-zens of heav-en a-bove; _','Glo-ry to God, all glo-ry in the high-est; _'],
       ['Yea, Lord, _ we greet Thee, born this hap-py morn-ing,','Je-sus, to Thee be all glo-ry giv-en; _ _','Word of the Fa-ther, now in flesh ap-pear-ing; _']
       ],'ADESTE FIDELES, Wade (1751), Oakeley (1841); own harmony.',ref=13,chorus=['O come, let us a-dore Him,','O come, let us a-dore Him,','O come, let us a-dore Him, Christ the Lord! _ _'])
+    more_carols()
+
+# Additional historical carols. Melodic transcriptions have their source in
+# each MusicXML file; harmonies and syllabic alignment are prepared here.
+def more_carols():
+    write_song('angels-we-have-heard','Angels We Have Heard on High','Traditional French (GLORIA)','Traditional French; English: James Chadwick','1855/1862','G',[4,4],100,
+      'B B B d | d:1.5 c:.5 B:2 | B A B d | B:1.5 A:.5 G:2 | B B B d | d:1.5 c:.5 B:2 | B A B d | B:1.5 A:.5 G:2 | d:2 e:.5 d:.5 c:.5 B:.5 | c:2 d:.5 c:.5 B:.5 A:.5 | B:2 c:.5 B:.5 A:.5 G:.5 | A:1.5 F:.5 D:2 | G A B c | B:2 A:2 | d:2 e:.5 d:.5 c:.5 B:.5 | c:2 d:.5 c:.5 B:.5 A:.5 | B:2 c:.5 B:.5 A:.5 G:.5 | A:1.5 F:.5 D:2 | G A B c | B:2 A:2 | G:4',
+      'G|C G@2|G D@1 G@2|G D7@3/2 G@2|Em|C G@2|G D@1 G@2|G D7@3/2 G@2|G Em@2|Am D7@2|G C@2|D7|G D@1 G@2 C@3|G D7@2|G Em@2|Am D7@2|G C@2|D7|G D@1 G@2 C@3|G D7@2|G',
+      [7,7,7,7,24,25],[
+      ['An-gels we have heard on high,','Sweet-ly sing-ing o’er the plains,','And the moun-tains in re-ply','Ech-o-ing their joy-ous strains.'],
+      ['Shep-herds, why this ju-bi-lee?','Why your joy-ous strains pro-long?','What the glad-some tid-ings be','Which in-spire your heav’n-ly song?'],
+      ['Come to Beth-le-hem and see','Him whose birth the an-gels sing;','Come, a-dore on bend-ed knee,','Christ the Lord, the new-born King.'],
+      ['See Him in a man-ger laid,','Whom the choirs of an-gels praise;','Ma-ry, Jo-seph, lend your aid,','While our hearts in love we raise.']
+      ],'Traditional French GLORIA; James Chadwick (1862); melody checked against Douglas D. Anderson public-domain ABC transcription, Angels_We_Have_Heard_On_High, John Chambers ABC collection (abcnotation.com).',ref=8,chorus=['Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri-a, in ex-cel-sis De-o!','Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri-a, in ex-cel-sis De- _ o!'])
+    write_song('god-rest-ye-merry','God Rest Ye Merry, Gentlemen','Traditional English','Traditional English','1833','Am',[4,4],108,
+      'A, | A, E E D | C B, A, G, | A, B, C D | E:3 A, | A, E E D | C B, A, G, | A, B, C D | E:2 z E | F D E F | G A E D | C A, B, C | D:2 | C D | E:2 F E | E D C B, | A,:2 C:.5 B,:.5 A, | D:2 C D | E F G A | E D C B, | A,:3',
+      'Am|Am Dm@3|Am E7@1 Am@2 G@3|Am G@1 C@2 Dm@3|E7 Am@3|Am Dm@3|Am E7@1 Am@2 G@3|Am G@1 C@2 Dm@3|E7|Dm|G Am@2|Am E7@2 Am@3|Dm|Dm|Am Dm@2 Am@3|Am G@1 C@2 E7@3|Am|Dm|Am F@1 G@2 Am@3|Am Dm@1 Am@2 E7@3|Am',
+      [8,6,8,6,8,6,10,4,11],[
+      ['God rest ye mer-ry, gen-tle-men,','Let noth-ing you dis-may,','For Je-sus Christ our Sav- _ iour','Was born up-on this day,','To save us all from Sa-tan’s pow’r,','When we were gone a-stray.'],
+      ['From God our heav’n-ly Fa- _ ther','A bless-ed an-gel came;','And un-to cer-tain shep- _ herds','Brought tid-ings of the same,','How that in Beth-le-hem was born','The Son of God by name.'],
+      ['The shep-herds at those tid- _ ings','Re-joic-ed much in mind,','And left their flocks a-feed- _ ing','In tem-pest, storm and wind,','And went to Beth-le-hem straight-way','This bless-ed Babe to find.'],
+      ['But when to Beth-le-hem they came,','Where-at this In-fant lay,','They found Him in a man- _ ger','Where ox-en feed on hay;','His moth-er Ma-ry kneel- _ ing','Un-to the Lord did pray.'],
+      ['Now to the Lord sing prais- _ es','All you with-in this place,','And with true love and broth-er-hood','Each oth-er now em-brace;','This ho-ly tide of Christ- _ mas','All oth-er doth de-face.']
+      ],'Traditional English carol, William Sandys, Christmas Carols Ancient and Modern (1833); familiar melody cross-checked against Sing, Dance and Play ABC transcription; own harmony.',ref=13,chorus=['O tid-ings of com-fort and _ _ joy,','com-fort and joy,','O tid-ings of com-fort and _ _ _ joy.'])
+    write_song('first-noel','The First Noel','Traditional English','Traditional English','1833','D',[3,4],96,
+      'F:.5 E:.5 | D:1.5 E:.5 F:.5 G:.5 | A:2 B:.5 c:.5 | d c B | A:2 B:.5 c:.5 | d c B | A B c | d A G | F:2 F:.5 E:.5 | D:1.5 E:.5 F:.5 G:.5 | A:2 B:.5 c:.5 | d c B | A:2 B:.5 c:.5 | d c B | A B c | d A G | F:2 | F:.5 E:.5 | D:1.5 E:.5 F:.5 G:.5 | A:2 d:.5 c:.5 | B:2 B | A:3 | d c B | A B c | d A G | F:2',
+      'D|D|D|Bm G@2|D|G|D A7@2|D A7@2|D|D|D|Bm G@2|D|G|D A7@2|D A7@2|D|D|D|D|G|D|Bm G@2|D A7@2|D A7@2|D',
+      [13,12,13,12,12,10],[
+      ['The _ first _ No-el the an-gel did _ _ say,','Was to cer-tain poor shep-herds in fields as they lay;','In _ fields _ where _ they lay _ keep-ing their sheep,','On a cold win-ter’s night _ that was _ so deep.'],
+      ['They _ looked _ up _ and saw _ _ a _ star,','Shin-ing in the East _ be-yond them _ _ far,','And _ to _ the _ earth it _ gave _ great light,','And so it con-tin-ued both day and _ _ night.'],
+      ['And _ by _ the _ light of _ that _ same star,','Three wise men came from coun-try far _ _ _ _,','To _ seek _ for _ a King _ was their in-tent,','And to fol-low the star wher-ev-er it _ went.'],
+      ['This _ star _ drew _ nigh to _ the north- _ west,','O’er _ Beth-le-hem it took _ its _ _ rest.','And _ there _ it _ did both _ stop _ and stay,','Right o-ver the place where _ Je-sus _ _ lay.'],
+      ['Then _ en- _ tered _ in those _ wise _ men three,','Full rev-’rent-ly up-on their _ bend-ed _ knee,','And _ of- _ fered _ there in _ His _ pres-ence,','Their gold and myrrh and frank-in- _ cense. _ _ _'],
+      ['Then _ let _ us _ all with _ one _ ac-cord,','Sing prais-es to our heav’n-ly _ Lord. _ _ _,','That _ hath _ made _ heav’n and _ earth _ of naught,','And with His blood man-kind _ hath _ _ _ bought.']
+      ],'Traditional English carol, Sandys (1833); traditional melody cross-checked against First Noel [D,w], Thornton Rose ABC transcription, John Chambers collection; own harmony.',ref=17,chorus=['No-el, _ _ No- _ el, No- _ el, No-el,','Born is the King _ of Is-ra- _ el.'])
+    # Greensleeves, common traditional minor variant. The verse and refrain
+    # are written out with the verse's anacrusis as a separate partial bar.
+    write_song('what-child-is-this','What Child Is This?','Traditional English (Greensleeves)','William Chatterton Dix','16th century/1865','Em',[6,8],132,
+      'E:.5 | G A:.5 B:.75 c:.25 B:.5 | A F:.5 D:.75 E:.25 F:.5 | G E:.5 E:.75 D:.25 E:.5 | F:1.5 B,:1 E:.5 | G A:.5 B:.75 c:.25 B:.5 | A F:.5 D:.75 E:.25 F:.5 | G:.75 F:.25 E:.5 D#:.5 D#:1 | E:1.5 E:1.5 | d:1.5 d:.75 c:.25 B:.5 | A F:.5 D:.75 E:.25 F:.5 | G E:.5 E:.75 D:.25 E:.5 | F:1 D#:.5 B,:1.5 | d:1.5 d:.75 c:.25 B:.5 | A F:.5 D:.75 E:.25 F:.5 | G:.75 F:.25 E:.5 D#:.5 D#:1 | E:1.5 E:1',
+      'Em|Em|D|Em|B7 Em@5/2|Em|D|Em B7@3/2|Em|G|D|Em|B7|G|D|Em B7@3/2|Em',
+      [11,7,11,7,9,8,9,7],[
+      ['What Child is this, _ who laid to rest, _ _','On Ma-ry’s lap is sleep-ing?','Whom an-gels greet _ with an-thems sweet, _ _','While shep-herds watch are keep-ing?'],
+      ['Why lies He in _ such mean es-tate, _ _','Where ox and ass are feed-ing?','Good Chris-tian, fear, _ for sin-ners here, _ _','The si-lent Word is plead-ing.'],
+      ['So bring Him in- _ cense, gold, and myrrh, _ _','Come peas-ant, King, to own Him;','The King of kings _ sal-va-tion brings, _ _','Let lov-ing hearts en-throne Him.']
+      ],'Greensleeves, traditional English melody; William Chatterton Dix (1865). Traditional melody checked against John Chambers ABC collection What Child Is This? (Greensleeves); own harmony.',ref=9,chorus=['This, this _ is Christ the King, _ _','Whom shep-herds guard and an-gels sing;','Haste, haste _ to bring Him laud, _ _','The Babe, the Son of Ma-ry.'])
+    write_song('once-in-royal-davids-city','Once in Royal David’s City','Henry John Gauntlett (IRBY)','Cecil Frances Alexander','1848/1849','C',[4,4],96,
+      'G B c:1.5 c:.5 | c:.5 B:.5 c:.5 d:.5 d c | c e g:1.5 e:.5 | e:.5 d:.5 c:.5 B:.5 c:2 | G B c:1.5 c:.5 | c:.5 B:.5 c:.5 d:.5 d c | c e g:1.5 e:.5 | e:.5 d:.5 c:.5 B:.5 c:2 | a a g:1.5 c:.5 | f f e e | a a g:1.5 e:.5 | e:.5 d:.5 c:.5 B:.5 c:2',
+      'C|C G7@3/2 C@3|C|C G7@3/2 C@2|C|C G7@3/2 C@3|C|C G7@3/2 C@2|F|F C@2|F C@2|C G7@3/2 C@2',
+      [10,9,10,9,8,9],[
+      ['Once in roy-al Da- _ vid’s _ ci-ty,','Stood a low-ly cat- _ tle _ shed,','Where a moth-er laid _ her _ Ba-by','In a man-ger for _ His _ bed:','Ma-ry was that moth-er mild, _','Je-sus Christ, her lit- _ tle _ child.'],
+      ['He came down to earth _ from _ heav-en,','Who is God and Lord _ of _ all,','And His shel-ter was _ a _ sta-ble,','And His cra-dle was _ a _ stall;','With the poor, and mean, and low-ly,','Lived on earth our Sav-iour _ ho-ly.'],
+      ['And through all His won- _ drous _ child-hood,','He would hon-our and _ o- _ bey,','Love and watch the low- _ ly _ maid-en,','In whose gen-tle arms _ He _ lay:','Chris-tian chil-dren all must be _','Mild, o-be-di-ent, good _ as He.'],
+      ['For He is our child- _ hood’s _ pat-tern;','Day by day, like us, _ He _ grew;','He was lit-tle, weak, _ and _ help-less,','Tears and smiles, like us _ He _ knew;','And He cares when we are sad, _','And He shares when we _ are _ glad.'],
+      ['And our eyes at last _ shall _ see Him,','Through His own re-deem- _ ing _ love;','For that Child so dear _ and _ gen-tle','Is our Lord in heav’n _ a- _ bove,','And He leads His chil-dren on _','To the place where He _ is _ gone.'],
+      ['Not in that poor low- _ ly _ sta-ble,','With the ox-en stand- _ ing _ by,','We shall see Him; but _ in _ heav-en,','Set at God’s right hand _ on _ high;','When like stars His chil-dren crowned _','All in white shall wait _ a- _ round.']
+      ],'Cecil Frances Alexander (1848); Henry John Gauntlett, IRBY (1849). Melody checked against Once In Royal David’s City (Dmaj), John Chambers ABC collection; transposed and harmonized independently.')
+    # Traditional FOREST GREEN melody (not a copy of the twentieth-century
+    # Vaughan Williams harmonization); English text by Phillips Brooks.
+    write_song('o-little-town-of-bethlehem','O Little Town of Bethlehem','Traditional English (FOREST GREEN)','Phillips Brooks','1868; traditional tune','G',[4,4],88,
+      'D | G G G A | B:.5 A:.5 B:.5 c:.5 d B | c B:.5 G:.5 A A | G:3 D | G G G A | B:.5 A:.5 B:.5 c:.5 d B | c B:.5 G:.5 A A | G:3 G:.5 B:.5 | d:1.5 e:.5 d:.5 c:.5 B:.5 A:.5 | G:.5 A:.5 B:.5 c:.5 d D | G B A G | D:2 z D | G G G A | B:.5 A:.5 B:.5 c:.5 d B | c B:.5 G:.5 A A | G:3',
+      'G|G|G|C D7@2|G|G|G|C D7@2|G|G|C G@2|G D7@2|D7|G|G|C D7@2|G',
+      [10,7,10,7,13,6,10,7],[
+      ['O lit-tle town of Beth- _ le- _ hem,','How still _ we see thee lie!', 'A-bove thy deep and dream- _ less _ sleep,','The si- _ lent stars go by.','Yet _ in thy dark _ streets _ shin- _ _ _ eth','The ev-er-last-ing Light;','The hopes and fears of all _ the _ years','Are met _ in thee to-night.'],
+      ['For Christ is born of Ma- _ ry, _ _','And gath- _ ered all a-bove,','While mor-tals sleep, the an- _ gels _ keep','Their watch of won-der-ing love.','O _ morn-ing stars _ to- _ geth- _ _ _ er,','Pro-claim the ho-ly birth,','And prais-es sing to God _ the _ King,','And peace _ to men on earth.'],
+      ['How si-lent-ly, how si- _ lent- _ ly,','The won- _ drous gift is giv’n!','So God im-parts to hu- _ man _ hearts','The bless- _ ings of His heav’n.','No _ ear may hear _ His _ com- _ _ _ ing,','But in this world of sin,','Where meek souls will re-ceive _ Him _ still,','The dear _ Christ en-ters in.'],
+      ['O ho-ly Child of Beth- _ le- _ hem,','De-scend _ to us, we pray;','Cast out our sin and en- _ ter _ in,','Be born _ in us to-day.','We _ hear the Christ- _ mas _ an- _ _ _ gels','The great glad tid-ings tell;','O come to us, a-bide _ with _ us,','Our Lord _ Em-man-u-el!']
+      ],'Phillips Brooks (1868). Traditional English FOREST GREEN melody compared with ABC tune index; no borrowing of the Vaughan Williams harmonization.')
+    write_song('ding-dong-merrily','Ding Dong! Merrily on High','Thoinot Arbeau (Branle de l’Official)','George Ratcliffe Woodward','1589/1924','G',[4,4],112,
+      'G G A:.5 G:.5 F:.5 E:.5 | D:3 D | E G G F | G:2 G:2 | G G A:.5 G:.5 F:.5 E:.5 | D:3 D | E G G F | G:2 G:2 | d:1.5 c:.5 B:.5 c:.5 d:.5 B:.5 | c:1.5 B:.5 A:.5 B:.5 c:.5 A:.5 | B:1.5 A:.5 G:.5 A:.5 B:.5 G:.5 | A:1.5 G:.5 F:.5 G:.5 A:.5 F:.5 | G:1.5 F:.5 E:.5 F:.5 G:.5 E:.5 | F:1.5 E:.5 D D | E G G F | G:4',
+      'G D7@2|D7|C G@1 D7@3|G|G D7@2|D7|C G@1 D7@3|G|G|Am D7@2|G|D7|Em C@2|D7|C G@1 D7@3|G',
+      [7,7,7,7,39],[
+      ['Ding dong! mer-ri-ly on high,','In heav’n the bells are ring-ing;','Ding dong! ver-i-ly the sky','Is riv’n with an-gel sing-ing.'],
+      ['E’en so here be-low, be-low,','Let stee-ple bells be swung-en,','And i-o, i-o, i-o,','By priest and peo-ple sung-en.'],
+      ['Pray you, du-ti-ful-ly prime','Your ma-tin chime, ye ring-ers;','May you beau-ti-ful-ly rhyme','Your eve-time song, ye sing-ers.']
+      ],'Arbeau, Orchésographie (1589), Branle de l’Official; Woodward, The Cambridge Carol Book (1924). Traditional tune checked against ABC notation; own harmony.',ref=8,chorus=['Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri-a, Ho-san-na in ex-cel-sis!'])
+    write_song('i-saw-three-ships','I Saw Three Ships','Traditional English','Traditional English','1833','G',[6,8],156,
+      'D:.5 | G G:.5 A B:.5 | d B:.5 A c:.5 | B G:.5 G B:.5 | A F:.5 D D:.5 | G G:.5 A B:.5 | d B:.5 A c:.5 | B G:.5 G:.5 A:.5 B:.5 | A:1.5 G',
+      'D7|G|G D7@3/2|G|D7|G|G D7@3/2|G|D7 G@3/2',
+      [8,8,8,8],[
+      ['I saw three ships come sail-ing in,','On Christ-mas Day, on Christ-mas Day;','I saw three ships come sail-ing in,','On Christ-mas Day in the morn-ing.'],
+      ['And what was in those ships all three,','On Christ-mas Day, on Christ-mas Day?','And what was in those ships all three,','On Christ-mas Day in the morn-ing?'],
+      ['Our Sav-iour Christ and His La-dy,','On Christ-mas Day, on Christ-mas Day;','Our Sav-iour Christ and His La-dy,','On Christ-mas Day in the morn-ing.'],
+      ['Pray, whith-er sailed those ships all three,','On Christ-mas Day, on Christ-mas Day?','Pray, whith-er sailed those ships all three,','On Christ-mas Day in the morn-ing?'],
+      ['O they sailed in-to Beth-le-hem,','On Christ-mas Day, on Christ-mas Day;','O they sailed in-to Beth-le-hem,','On Christ-mas Day in the morn-ing.'],
+      ['And all the bells on earth shall ring,','On Christ-mas Day, on Christ-mas Day;','And all the bells on earth shall ring,','On Christ-mas Day in the morn-ing.'],
+      ['And all the souls on earth shall sing,','On Christ-mas Day, on Christ-mas Day;','And all the souls on earth shall sing,','On Christ-mas Day in the morn-ing.'],
+      ['Then let us all re-joice a-main,','On Christ-mas Day, on Christ-mas Day;','Then let us all re-joice a-main,','On Christ-mas Day in the morn-ing.']
+      ],'Traditional English, Sandys (1833); English Carol Book (1913), melody compared to Douglas D. Anderson public-domain ABC transcription I_Saw_Three_Ships_4, transposed from A-flat; own harmony.')
+    # French carol, verses first then the refrain, so that the app can repeat
+    # it without duplicating text. The familiar chorus can also be played alone.
+    write_song('il-est-ne','Il est né, le divin enfant','Traditional French','Traditional French','19th century','G',[4,4],128,
+      'B c d c:.5 B:.5 | c e d:2 | B c d e:.5 d:.5 | c B B A | B c d c:.5 B:.5 | c e d:2 | B c d e:.5 d:.5 | c B A:2 | D G G B:.5 G:.5 | D G G:2 | G G:.5 A:.5 B c:.5 B:.5 | A G A:.5 F:.5 D | D G G B:.5 G:.5 | D G G:2 | G G:.5 A:.5 B c:.5 B:.5 | A d G:2',
+      'G|C G@2|G|C G@1 D7@2|G|C G@2|G|C G@1 D7@2|G|G|G|D7|G|G|G|D7 G@2',
+      [8,9,8,8,8,11,8,9],[
+      ['De-puis plus de qua-tre mille ans','Nous le pro-met-taient les pro-phè-tes,','De-puis plus de qua-tre mille ans','Nous at-ten-dions cet heu-reux temps.'],
+      ['Ah! qu’il est beau, qu’il est char-mant,','Ah! que ses grâ-ces sont par-fai-tes!','Ah! qu’il est beau, qu’il est char-mant,','Qu’il est doux, ce di-vin En-fant!'],
+      ['Ô Jé-sus, Roi tout puis-sant, _','Si pe-tit En-fant que vous ê-tes,','Ô Jé-sus, Roi tout puis-sant, _','Ré-gnez sur nous en-tiè-re-ment.']
+      ],'Traditional French carol, 19th century; Hymnary Cyber Hymnal 13973 (public-domain text), https://hymnary.org/hymn/CYBER/13973; traditional melody cross-checked against ABC tune index; own harmony.',ref=8,chorus=['Il est né, le di-vin En-fant,','Jou-ez haut-bois, _ ré-son-nez mu-set-tes!','Il est né, le di-vin En-fant,','Chan-tons tous son a-vè-ne- _ ment!'],language='fr')
+    write_song('es-ist-ein-ros','Es ist ein Ros entsprungen','Traditional German (ES IST EIN ROS)','Traditional German; Michael Praetorius','1599/1609','F',[2,4],84,
+      'c:2 | c c | d c | c:2 | A:2 | B:2 | A G | G F~ | F E | F:2 | c:2 | c c | d c | c:2 | A:2 | B:2 | A G | G F~ | F E | F:2 | z A | G E | F D | C:.5 D:.5 E | z c | c c | d c | c:2 | A:2 | B:2 | A G | G F | F E | F:2',
+      'F|F|Bb F@1|C|Dm|Bb|F C@1|C F@1|Bb C@1|F|F|F|Bb F@1|C|Dm|Bb|F C@1|C F@1|Bb C@1|F|F@1|C|Dm|C|F@1|F|Bb F@1|C|Dm|Bb|F C@1|C F@1|Bb C@1|F',
+      [7,8,7,8,8,7,8],[
+      ['Es ist ein Ros ent-sprun-gen,','aus ei-ner Wur-zel _ _ zart,','wie uns die Al-ten sun-gen,','von Jes-se kam die _ _ Art,','und hat ein Blüm-lein _ _ bracht','mit-ten im kal-ten Win-ter,','wohl zu der hal-ben _ _ Nacht.'],
+      ['Das Rös-lein, das ich mei-ne,','da-von Je-sa-jas _ _ sagt,','hat uns ge-bracht al-lei-ne','Ma-rie, die rei-ne _ _ Magd,','aus Got-tes ew-gem _ _ Rat','hat sie ein Kind ge-bo-ren','wohl zu der hal-ben _ _ Nacht.'],
+      ['Das Rö-se-lein so klei-ne,','das duf-tet uns so _ _ süß,','mit sei-nem hel-len Schei-ne','ver-treibt’s die Fin-ster- _ nis. _','Wahr Mensch und wah-rer _ _ Gott,','hilft uns aus al-lem Lei-de,','ret-tet von Sünd und _ _ Tod.']
+      ],'Geistliche Kirchengesänge, Cologne (1599); Historical three-stanza selection, Friedrich Layriz (1844), https://www.liederlexikon.de/lieder/es_ist_ein_ros_entsprungen/editiond/. Traditional melody compared to John Chambers ABC tune EsIstEinRosEntsprungen; own harmony.',language='de')
+
 if __name__=='__main__':main()
