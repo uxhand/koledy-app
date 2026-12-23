@@ -1027,6 +1027,10 @@
       </note>
     </measure>
     <measure number="9">
+      <barline location="left">
+        <bar-style>heavy-light</bar-style>
+        <repeat direction="forward"/>
+      </barline>
       <harmony>
         <root>
           <root-step>D</root-step>
@@ -1764,6 +1768,10 @@
           <text>mi</text>
         </lyric>
       </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+        <repeat direction="backward" times="2"/>
+      </barline>
     </measure>
   </part>
 </score-partwise>
