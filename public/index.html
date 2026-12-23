@@ -121,6 +121,10 @@ button{touch-action:manipulation;min-width:0}
 .tap,.sw-txt{font-size:clamp(12px,3.4vw,16px)}
 .stopbtn{background:#84333d;color:white;border-color:#c45c66}
 .stopbtn:active,.stopbtn.flash{background:#e14c56;color:white;box-shadow:0 0 0 3px #e14c5655}
+button.introbtn{background:#355f8b;border-color:#729fcd;color:#fff}
+button.introbtn[aria-pressed="true"]{background:#a9d1f6;border-color:#b9dfff;color:#14273c}
+.preview-transport>.introbtn{gap:5px}
+.preview-transport>.introbtn svg{width:18px;height:18px}
 @media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
 @media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
 
@@ -223,7 +227,7 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 <div class="preview-tools" hidden><button id="previewMinus" aria-label="Zmniejsz podgląd na telefonie">A−</button><button id="previewPlus" aria-label="Powiększ podgląd na telefonie">A+</button><button id="previewMode" aria-pressed="false" aria-label="Pokaż nuty na telefonie">Nuty</button><button id="previewFull">⛶ Pełny ekran</button></div>
 <div class="tv-size-tools" hidden aria-label="Wielkość tekstu na TV i telefonie"><span>Tekst TV i telefonu</span><button id="tvTextMinus" aria-label="Zmniejsz tekst na TV i telefonie">A−</button><button id="tvTextReset" aria-label="Przywróć domyślną wielkość tekstu" title="Przywróć 100%">100%</button><button id="tvTextPlus" aria-label="Powiększ tekst na TV i telefonie">A+</button></div>
 <div class="tv" id="tv"><div class="sc" id="sc"></div><div class="ov" id="ov"></div></div>
-<iframe id="previewScore" title="Podgląd nut" hidden></iframe><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button><button id="previewIntro" aria-pressed="false" title="Wstęp muzyczny: metronom bez uruchamiania tekstu i nut">Wstęp</button></div></div>
+<iframe id="previewScore" title="Podgląd nut" hidden></iframe><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button><button id="previewIntro" class="introbtn" aria-pressed="false" title="Wstęp muzyczny: metronom bez uruchamiania tekstu i nut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16"/></svg><span>Wstęp</span></button></div></div>
 <div id="pilot"></div>
 </main>
 <script src="/data/songs.js?v=v3-4"></script>
@@ -918,7 +922,7 @@ function renderPilot(){
   const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
   const m=ibtn("metronome","Click",null,toggleMetro);m.setAttribute("aria-pressed",String(metro));ui.metro=m;
-  const wi=ibtn("pause","Wstęp",null,toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – metronom bez uruchamiania tekstu i nut");
+  const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – metronom bez uruchamiania tekstu i nut");
   
   const bd=btn("REF x2",null,()=>{
     // Preserve the line currently at the reading position, including its pixel offset.
