@@ -226,10 +226,38 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 .key-card .key-meter>div{display:flex;align-items:baseline;gap:6px}
 .key-card .key-meter .lbl{white-space:nowrap}
 .key-card .key-meter .ttl{font-size:15px;margin-top:0;white-space:nowrap}
+/* Welcome screen only: reserve a video slot and keep session actions at the bottom. */
+html.start-screen main{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;padding-top:16px;padding-bottom:18px}
+html.start-screen .tvwrap{display:none}
+html.start-screen #pilot{flex:1;display:flex;flex-direction:column;gap:18px}
+html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:0 0 12px}
+.start-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.start-heading h1{font:700 clamp(23px,6.1vw,30px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none;color:var(--goldt);margin:0}
+.start-heading .language-toggle{margin:0;min-height:40px}
+.start-ad{width:100%;aspect-ratio:16/9;border:1px dashed var(--btnl);border-radius:8px;background:var(--inner);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:12px}
+.start-ad svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.start-welcome{display:flex;flex-direction:column;gap:11px;padding:0 2px}
+.start-welcome p{margin:0;font-size:15px;line-height:1.5;color:var(--fg)}
+.start-welcome p.support-copy{color:var(--muted)}
+.start-support{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}
+.coffee-btn{font:inherit;font-weight:600;font-size:15px;line-height:1.2;color:var(--fg);background:var(--btn);border:1px solid var(--btnl);border-radius:8px;padding:8px 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.coffee-btn svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.coffee-btn:disabled{opacity:.78;cursor:default}
+.coffee-note{font-size:12px;color:var(--muted)}
+.start-connect{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:14px}
+.start-connect>*{margin:0}
+.start-connect p{font-size:14px;line-height:1.35}
+.start-address{display:block;color:var(--goldt);font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.start-join-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.start-join-row .search{width:100%;min-width:0;margin:0;font-size:16px;min-height:44px;padding:9px 10px}
+.start-join-row button{min-height:44px;padding:8px 12px;font-size:15px}
+.start-connect .start-no-tv{width:100%;min-height:48px;padding:10px 12px;font-size:16px}
+@media(min-height:900px){html.start-screen #pilot{gap:24px}}
+@media(max-width:350px){.start-heading{gap:8px}.start-connect{padding:10px}.start-join-row{gap:6px}.start-join-row button{padding-inline:10px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=8"></script><script src="/data/interlude.js?v=4"></script>
+<script src="/data/i18n.js?v=9"></script><script src="/data/interlude.js?v=4"></script>
 </head>
 <body>
 <main>
@@ -783,6 +811,8 @@ function stepSong(d){
 }
 function randomSong(){const a=catalogSongs().filter(s=>s.id!==cur);if(a.length)goSong(a[Math.floor(Math.random()*a.length)])}
 const ICON={
+  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/><path d="m10 9 5 3-5 3z"/>',
+  coffee:'<path d="M3 5h14v8a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 7h1.5a3 3 0 0 1 0 6H17M2 21h19"/><path fill="#ff5e5b" stroke="none" d="M10 15.3 6.7 12a2.1 2.1 0 0 1 3-3l.3.3.3-.3a2.1 2.1 0 0 1 3 3z"/>',
  metronome:'<path d="M9 3h6l6 18H3L9 3zM7 17h10M12 17l5-12"/><path d="m14 8 4 2"/>',
  tablet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/>',
   left:'<path d="M15 18l-6-6 6-6"/>',
@@ -924,18 +954,41 @@ function openTempo(trigger){
   w.scrollTop=(bpm-20)*44;paint();w.focus();
 }
 let hideTVChords=false;
+// Set to the author's verified Ko-fi profile URL when the account is ready.
+const SUPPORT_URL="";
+function renderWelcome(){
+  const heading=el("div","start-heading");heading.append(el("h1",null,"Muzykujmy razem!"),languageButton());
+  const ad=el("div","start-ad");ad.append(svg("film"),el("span",null,"Miejsce na reklamę wideo"));
+  const welcome=el("section","start-welcome");
+  welcome.append(el("p",null,"Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu — w gronie rodziny i przyjaciół."),el("p","support-copy","Rozwijam ją po godzinach. Jeśli chcesz pomóc mi pokryć koszty serwerów i usług, postaw mi kawę. Dziękuję za wsparcie!"));
+  const support=el("div","start-support");
+  const coffee=el(SUPPORT_URL?"a":"button","coffee-btn");coffee.append(svg("coffee"),el("span",null,"Postaw mi kawę"));
+  if(SUPPORT_URL){coffee.href=SUPPORT_URL;coffee.target="_blank";coffee.rel="noopener noreferrer";coffee.setAttribute("aria-label","Postaw mi kawę na Ko-fi")}
+  else{coffee.type="button";coffee.disabled=true;coffee.setAttribute("aria-describedby","coffeePending");const note=el("span","coffee-note","Ko-fi wkrótce");note.id="coffeePending";support.append(coffee,note)}
+  if(SUPPORT_URL)support.append(coffee);
+  welcome.append(support);
+  const c=el("section","card start-connect");c.setAttribute("aria-labelledby","startConnectTitle");
+  const title=el("h2","ttl2","Rozpocznij sesję");title.id="startConnectTitle";
+  const tvLink=el("a","start-address",location.host+"/tv");tvLink.href=location.origin+"/tv";
+  const form=el("form","start-join-row"),inp=document.createElement("input"),join=el("button","go","Połącz");
+  inp.className="search";inp.placeholder="Link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";inp.autocomplete="off";inp.inputMode="url";inp.setAttribute("aria-label","Kod z telewizora");
+  join.type="submit";form.onsubmit=e=>{e.preventDefault();connect(inp.value)};form.append(inp,join);
+  const local=btn("Rozpocznij sesję bez TV","go start-no-tv",async()=>{
+    local.disabled=true;
+    try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}
+    catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}
+    finally{local.disabled=false}
+  });
+  local.type="button";
+  c.append(title,el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:"),tvLink,el("p",null,"Zeskanuj kod QR wyświetlony na TV lub wklej link:"),form,local);
+  pi.append(heading,ad,welcome,c);
+}
 function renderPilot(){
+  document.documentElement.classList.toggle("start-screen",!connected);
   syncLibraryView();pi.replaceChildren();ui={};dots=[];
   const floatingInvite=connected&&!!songNow()&&!libOpen&&!edit;
   document.getElementById("previewInvite").hidden=!floatingInvite;
-  if(!connected){
-    const c=el("div","card"),inp=document.createElement("input"),actions=el("div","connect-actions");
-    inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
-    inp.setAttribute("aria-label","Kod z telewizora");
-    c.append(languageButton());const tvInfo=el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:");const tvAddress=el("p",null);const tvLink=el("a",null,location.host+"/tv");tvLink.href=location.origin+"/tv";tvLink.style.cssText="font-weight:700;color:var(--goldt);overflow-wrap:anywhere";tvAddress.append(tvLink);c.append(tvInfo,tvAddress,el("p",null,"Zeskanuj telefonem kod QR z telewizora lub wklej link poniżej. Możesz również rozpocząć sesję bez TV."),inp);actions.append(btn("Połącz","go",()=>connect(inp.value)));
-    actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
-    c.append(actions);pi.append(c);return;
-  }
+  if(!connected){renderWelcome();return;}
   if(!floatingInvite){
     const choosingSong=libOpen&&!edit,utilityBar=el("div","pilot-utility-bar"+(choosingSong?"":" single")),invite=ibtn("tablet",choosingSong?"Dodaj ekran":"Dodaj ekran (tekst / nuty)","invite-screen",showInvite);
     invite.setAttribute("aria-label","Dodaj ekran (tekst / nuty)");invite.title="Dodaj ekran (tekst / nuty)";
@@ -1126,6 +1179,7 @@ async function connect(code,withoutTV=false){
     await ch.attach();
 
     connected = true;
+    document.documentElement.classList.remove("start-screen");
     activeTicket=code;
     sessionWithoutTV=withoutTV;document.querySelector(".preview-tools").hidden=false;paintPreviewControls();paintTVTextScale();syncPreviewTextScale();
     try{sessionStorage.setItem("koledy-local-preview",withoutTV?code:"")}catch{}
@@ -1144,7 +1198,7 @@ async function connect(code,withoutTV=false){
 
     ch = null;
     connected = false;
-    syncLibraryView();
+    renderPilot();
     document.querySelector(".preview-tools").hidden=true;tvSizeTools.hidden=true;document.getElementById("previewInvite").hidden=true;
     try{sessionStorage.removeItem("koledy-local-preview");sessionStorage.removeItem("koledy-ticket")}catch{}
 
