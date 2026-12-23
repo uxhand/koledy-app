@@ -215,6 +215,13 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 .playback-card .tempo>*{height:auto;min-height:100px}
 .playback-card .stepper{gap:4px}
 .playback-card .bpmv{padding-block:3px}
+/* Add another screen directly from the compact song preview. */
+.tvwrap>.preview-invite{position:absolute;right:10px;bottom:22px;z-index:6;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#1e2541;border:1px solid #e6c97e;color:#e6c97e;box-shadow:0 2px 8px #0005}
+.tvwrap>.preview-invite svg{width:24px;height:24px}
+.tvwrap>.preview-invite[hidden],.tvwrap.expanded>.preview-invite{display:none}
+.tvwrap:not(.expanded) #previewScore:not([hidden]){display:block}
+@media(orientation:landscape) and (max-height:500px){.tvwrap:not(.expanded){position:relative;top:auto}.tvwrap:not(.notes)>.preview-invite{right:max(10px,calc((100% - 320px)/2 + 10px))}}
+.key-card .key-meter .ttl{font-size:15px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -227,7 +234,7 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 <div class="preview-tools" hidden><button id="previewMinus" aria-label="Zmniejsz podgląd na telefonie">A−</button><button id="previewPlus" aria-label="Powiększ podgląd na telefonie">A+</button><button id="previewMode" aria-pressed="false" aria-label="Pokaż nuty na telefonie">Nuty</button><button id="previewFull">⛶ Pełny ekran</button></div>
 <div class="tv-size-tools" hidden aria-label="Wielkość tekstu na TV i telefonie"><span>Tekst TV i telefonu</span><button id="tvTextMinus" aria-label="Zmniejsz tekst na TV i telefonie">A−</button><button id="tvTextReset" aria-label="Przywróć domyślną wielkość tekstu" title="Przywróć 100%">100%</button><button id="tvTextPlus" aria-label="Powiększ tekst na TV i telefonie">A+</button></div>
 <div class="tv" id="tv"><div class="sc" id="sc"></div><div class="ov" id="ov"></div></div>
-<iframe id="previewScore" title="Podgląd nut" hidden></iframe><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button><button id="previewIntro" class="introbtn" aria-pressed="false" title="Wstęp muzyczny: metronom bez uruchamiania tekstu i nut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16"/></svg><span>Wstęp</span></button></div></div>
+<iframe id="previewScore" title="Podgląd nut" hidden></iframe><button id="previewInvite" class="preview-invite" type="button" aria-label="Dodaj ekran (tekst / nuty)" title="Dodaj ekran (tekst / nuty)" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button><button id="previewIntro" class="introbtn" aria-pressed="false" title="Wstęp muzyczny: metronom bez uruchamiania tekstu i nut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16"/></svg><span>Wstęp</span></button></div></div>
 <div id="pilot"></div>
 </main>
 <script src="/data/songs.js?v=v3-4"></script>
@@ -901,6 +908,8 @@ function openTempo(trigger){
 let hideTVChords=false;
 function renderPilot(){
   syncLibraryView();pi.replaceChildren();ui={};dots=[];
+  const floatingInvite=connected&&!!songNow()&&!libOpen&&!edit;
+  document.getElementById("previewInvite").hidden=!floatingInvite;
   if(!connected){
     const c=el("div","card"),inp=document.createElement("input"),actions=el("div","connect-actions");
     inp.className="search";inp.placeholder="Wklej link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";
@@ -909,10 +918,12 @@ function renderPilot(){
     actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
     c.append(actions);pi.append(c);return;
   }
-  const choosingSong=libOpen&&!edit,utilityBar=el("div","pilot-utility-bar"+(choosingSong?"":" single")),invite=ibtn("tablet",choosingSong?"Dodaj ekran":"Dodaj ekran (tekst / nuty)","invite-screen",showInvite);
-  invite.setAttribute("aria-label","Dodaj ekran (tekst / nuty)");invite.title="Dodaj ekran (tekst / nuty)";
-  if(choosingSong)utilityBar.append(languageButton());
-  utilityBar.append(invite);pi.append(utilityBar);
+  if(!floatingInvite){
+    const choosingSong=libOpen&&!edit,utilityBar=el("div","pilot-utility-bar"+(choosingSong?"":" single")),invite=ibtn("tablet",choosingSong?"Dodaj ekran":"Dodaj ekran (tekst / nuty)","invite-screen",showInvite);
+    invite.setAttribute("aria-label","Dodaj ekran (tekst / nuty)");invite.title="Dodaj ekran (tekst / nuty)";
+    if(choosingSong)utilityBar.append(languageButton());
+    utilityBar.append(invite);pi.append(utilityBar);
+  }
   if(edit&&songNow()){renderEdit(songNow());return}
   renderLibrary();
   if(libOpen)return;
@@ -991,6 +1002,7 @@ function showInvite(){
   const share=document.createElement("button");share.textContent="Udostępnij link";share.onclick=()=>{if(navigator.share)navigator.share({url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>input.select());else input.select()};share.style.margin="0";actions.append(share);
   const close=document.createElement("button");close.textContent="Zamknij";close.onclick=()=>panel.close();close.style.margin="0";close.autofocus=true;actions.append(close);const opener=document.activeElement;panel.addEventListener("close",()=>{input.blur();panel.remove();if(opener instanceof HTMLElement)opener.focus({preventScroll:true});requestAnimationFrame(()=>{measure();apply()})});document.body.append(panel);panel.showModal();close.focus({preventScroll:true});
 }
+document.getElementById("previewInvite").onclick=showInvite;
 function setStatus(st){
   const b=document.getElementById("status");
   const bad=["failed","suspended","disconnected"].includes(st);
@@ -1114,7 +1126,7 @@ async function connect(code,withoutTV=false){
     ch = null;
     connected = false;
     syncLibraryView();
-    document.querySelector(".preview-tools").hidden=true;tvSizeTools.hidden=true;
+    document.querySelector(".preview-tools").hidden=true;tvSizeTools.hidden=true;document.getElementById("previewInvite").hidden=true;
     try{sessionStorage.removeItem("koledy-local-preview");sessionStorage.removeItem("koledy-ticket")}catch{}
 
     status.hidden = false;
