@@ -51,6 +51,8 @@
     "Brak dostępu do aparatu. Zezwól na dostęp w ustawieniach lub wklej link z kodu QR.":"Camera access denied. Allow access in settings or paste the QR invitation link.",
     "Nie udało się odczytać obrazu. Zamknij okno i wklej link z kodu QR.":"Could not read the image. Close this window and paste the QR invitation link.",
     "Nie udało się uruchomić skanera. Zamknij okno i wklej link z kodu QR.":"Could not start the scanner. Close this window and paste the QR invitation link.",
+    "Zrób zdjęcie kodu QR":"Take a photo of the QR code","Odczytywanie zdjęcia…":"Reading photo…",
+    "Nie rozpoznano kodu QR. Zrób zdjęcie ponownie lub wklej link z aparatu.":"No QR code recognized. Retake the photo or paste the link from your camera.",
     "Muzykujmy razem!":"Let's make music together!",
     "Miejsce na reklamę wideo":"Video ad space",
     "Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu.":"I created this app for singing and making music together.",

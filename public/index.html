@@ -255,14 +255,14 @@ html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-
 .qr-scanner video{display:block;width:100%;aspect-ratio:4/3;max-height:48vh;object-fit:contain;background:#000;border-radius:8px}
 .qr-scanner video[hidden]{display:none}
 .qr-scanner p{margin:14px 0;color:var(--muted);font-size:15px}
-.qr-scanner button{width:100%;min-height:44px}
+.qr-scanner button{width:100%;min-height:44px}.qr-scanner .qr-photo{margin-bottom:8px}
 .start-connect .start-no-tv{width:100%;min-height:48px;padding:10px 12px;font-size:16px}
 @media(min-height:900px){html.start-screen #pilot{gap:24px}}
 @media(max-width:350px){.start-heading{gap:8px}.start-connect{padding:10px}.start-join-row{gap:6px}.start-join-row button{padding-inline:10px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=13"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=1"></script>
+<script src="/data/i18n.js?v=14"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -1068,8 +1068,9 @@ renderTV();renderPilot();
 I18n.onchange(()=>{if(!catalogChosen&&!cur)activeCatalog=I18n.lang()==="pl"?"pl":"international";renderPilot();I18n.localize(document.body)});
 
 /* ---------- połączenie z telewizorem (Ably) ---------- */
-const room=new URLSearchParams(location.hash.slice(1)).get("pokoj");
-if(room){try{sessionStorage.setItem("koledy-ticket",room)}catch{} history.replaceState(null,"",location.pathname);}
+// Do not consume a QR invitation before the connection succeeds. If Safari
+// reloads the document during startup the original invitation is still usable.
+const room=parsePilotTicket(location.href);
 let ch=null,lastH="",lastM="",activeTicket="";
 function showInvite(){
   if(!activeTicket)return;
@@ -1196,6 +1197,7 @@ async function connect(code,withoutTV=false){
     sessionWithoutTV=withoutTV;document.querySelector(".preview-tools").hidden=false;paintPreviewControls();syncPreviewTextScale();
     try{sessionStorage.setItem("koledy-local-preview",withoutTV?code:"")}catch{}
     try{sessionStorage.setItem("koledy-ticket",code)}catch{}
+    if(room===code&&location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch{}}
 
     renderTV();
     renderPilot();

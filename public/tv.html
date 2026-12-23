@@ -106,34 +106,36 @@ body{
 
 .join{
   text-align:center;
-  padding-top:1vw;
+  padding-top:0;
 }
 
 .join h1{
-  font:700 7vw Georgia,"Times New Roman",serif;
+  font:700 4.5vw Georgia,"Times New Roman",serif;
   color:#e6c97e;
-  margin:0 0 2vw;
+  margin:0 0 .7vw;
 }
 
 .qr{
-  width:32vw;
+  width:38vw;
   margin:0 auto;
   background:#fff;
-  padding:1.6vw;
-  border-radius:2vw;
+  padding:.6vw;
+  border-radius:.6vw;
   box-sizing:border-box;
 }
 
+.sc.joining{padding-top:.6vw;padding-bottom:.6vw}
 .qr svg{
+  shape-rendering:crispEdges;
   display:block;
   width:100%;
   height:auto;
 }
 
 .join p{
-  font-size:3vw;
+  font-size:2vw;
   color:#9aa3ba;
-  margin:2vw 0 1vw;
+  margin:.6vw 0 .3vw;
 }
 
 .join b{
@@ -248,21 +250,21 @@ body{
 
 .join{
   text-align:center;
-  padding-top:1cqw;
+  padding-top:0;
 }
 
 .join h1{
-  font:700 7cqw Georgia,"Times New Roman",serif;
+  font:700 4.5cqw Georgia,"Times New Roman",serif;
   color:#e6c97e;
-  margin:0 0 2cqw;
+  margin:0 0 .7cqw;
 }
 
 .qr{
-  width:32cqw;
+  width:38cqw;
   margin:0 auto;
   background:#fff;
-  padding:1.6cqw;
-  border-radius:2cqw;
+  padding:.6cqw;
+  border-radius:.6cqw;
   box-sizing:border-box;
 }
 
@@ -273,9 +275,9 @@ body{
 }
 
 .join p{
-  font-size:3cqw;
+  font-size:2cqw;
   color:#9aa3ba;
-  margin:2cqw 0 1cqw;
+  margin:.6cqw 0 .3cqw;
 }
 
 .join b{
@@ -401,12 +403,13 @@ function showJoin(msg){
     var q = qrcode(0,"M");
     q.addData(url);
     q.make();
-    qrSvg = q.createSvgTag(6,24);
+    qrSvg = q.createSvgTag(8,32);
   } catch(error) {
     console.error("Błąd QR:",error);
   }
 
   sc.style.transform = "";
+  sc.classList.add("joining");
 
   sc.innerHTML =
     '<div class="join">' +
@@ -467,7 +470,7 @@ function start(){
           return e;
         };
         for(var ni=0;ni<d.h.length;ni++){var x=safe(d.h[ni]);if(x)frag.appendChild(x)}
-        joined=true;while(sc.firstChild)sc.removeChild(sc.firstChild);sc.appendChild(frag);I18n.localize(sc);scaleStamp="";
+        joined=true;sc.classList.remove("joining");while(sc.firstChild)sc.removeChild(sc.firstChild);sc.appendChild(frag);I18n.localize(sc);scaleStamp="";
       }
 
       if(!joined) return;
