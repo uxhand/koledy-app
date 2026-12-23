@@ -43,7 +43,7 @@ def lyric_tokens(s):
             result.append((t,'single' if first and last else 'begin' if first else 'end' if last else 'middle'))
         continuing=not ended
     return result
-def write_song(slug,title,composer,author,year,key,meter,bpm,notes,chords,phrases,verses,source,ref=None,chorus=None,language='en',dashed_slurs=(),rights=None):
+def write_song(slug,title,composer,author,year,key,meter,bpm,notes,chords,phrases,verses,source,ref=None,chorus=None,language='en',dashed_slurs=(),rights=None,elision_spaces=False):
     bars=[b.split() for b in notes.strip().split('|')]
     chordbars=chords.strip().split('|')
     assert len(bars)==len(chordbars),(slug,len(bars),len(chordbars))
@@ -104,7 +104,7 @@ def write_song(slug,title,composer,author,year,key,meter,bpm,notes,chords,phrase
             last=max(i for i,t in enumerate(ts) if t)
             for j,t in enumerate(ts):
                 if t is None:continue
-                l=sub(pitch_nodes[ix+j],'lyric',number=str(v));sub(l,'syllabic',t[1]);sub(l,'text',t[0])
+                l=sub(pitch_nodes[ix+j],'lyric',number=str(v));sub(l,'syllabic',t[1]);sub(l,'text',t[0].replace('_',' ') if elision_spaces else t[0])
                 if j==last:sub(l,'end-line')
             ix+=count
     if chorus:
@@ -220,6 +220,7 @@ def main():
       ['Yea, Lord, _ we greet Thee, born this hap-py morn-ing,','Je-sus, to Thee be all glo-ry giv-en; _ _','Word of the Fa-ther, now in flesh ap-pear-ing; _']
       ],'ADESTE FIDELES, Wade (1751), Oakeley (1841); own harmony.',ref=13,chorus=['O come, let us a-dore Him,','O come, let us a-dore Him,','O come, let us a-dore Him, Christ the Lord! _ _'])
     more_carols()
+    final_carols()
 
 # Additional historical carols. Melodic transcriptions have their source in
 # each MusicXML file; harmonies and syllabic alignment are prepared here.
@@ -325,5 +326,132 @@ def more_carols():
       ['Das Rös-lein, das ich mei-ne,','da-von Je-sa-jas _ _ sagt,','hat uns ge-bracht al-lei-ne','Ma-rie, die rei-ne _ _ Magd,','aus Got-tes ew-gem _ _ Rat','hat sie ein Kind ge-bo-ren','wohl zu der hal-ben _ _ Nacht.'],
       ['Das Rö-se-lein so klei-ne,','das duf-tet uns so _ _ süß,','mit sei-nem hel-len Schei-ne','ver-treibt’s die Fin-ster- _ nis. _','Wahr Mensch und wah-rer _ _ Gott,','hilft uns aus al-lem Lei-de,','ret-tet von Sünd und _ _ Tod.']
       ],'Geistliche Kirchengesänge, Cologne (1599); Historical three-stanza selection, Friedrich Layriz (1844), https://www.liederlexikon.de/lieder/es_ist_ein_ros_entsprungen/editiond/. Traditional melody compared to John Chambers ABC tune EsIstEinRosEntsprungen; own harmony.',language='de')
+
+def final_carols():
+    # Historical Dwight text, Adam's CANTIQUE DE NOËL. 6/8 quarter BPM 78.
+    write_song('o-holy-night','O Holy Night','Adolphe Adam','Placide Cappeau; English: John Sullivan Dwight','1847/1855','D',[6,8],78,
+      'F:1.5 F F:.5 | A:1.5~ A A:.5 | B B:.5 G B:.5 | d:3 | A A:.5 F E:.5 | D:1.5 F G:.5 | A:1.5 G E:.5 | D:3~ | D:2 z | F:1.5 F F:.5 | A:1.5~ A A:.5 | B B:.5 G B:.5 | d:3 | A A:.5 G# F:.5 | c:1.5 A B:.5 | c:1.5 d c:.5 | F:3~ | F:1.5 z A:.5 | A:1.5 B:1.5 | E:1.5 A:1.5 | B A:.5 d F:.5 | B:1.5 A A:.5 | A:1.5 B:1.5 | E:1.5 A:1.5 | B A:.5 d F:.5 | A:1.5~ A z:.5 | d:3~ | d z:.5 c B:.5 | c:3~ | c z:.5 c:1.5 | e:3~ | e:.5 z:.5 B:.5 B B:.5 | d:3 | d:1.5 z d:.5 | f:3 | e:1.5~ e A:.5 | d:3~ | d z:.5 c B:.5 | A:3~ | A:.5 z:.5 A:.5 B A:.5 | A:3~ | A z:.5 d:1.5 | e:3~ | e z:.5 A:1.5 | f:3~ | f:1.5 e:1.5 | d:1.5~ d z:.5 | c:1.5 d e:.5 | d:3~ | d:2 z',
+      'D|D|G|D|D|D|A7|D|D|D|D|G|D|D E7@3/2|F#m|C#7|F#m|F#m|A7|A7|G|D|A7|A7|G|D|Bm|Bm|F#m|F#m|Em|Em|Bm|Bm|D|A7|D|G|D|A7|D|D|A7|A7|D|D|D|A7|D|D',
+      [12,11,12,11,11,11,14,16,14],[[
+      'O ho-ly night! _ The stars are bright-ly shin-ing,',
+      'It is the night of our dear Sav-iour’s birth. _',
+      'Long lay the world _ in sin and er-ror pin-ing,',
+      'Till He ap-peared and the soul felt its worth. _',
+      'A thrill of hope, the wear-y world re-joi-ces,',
+      'For yon-der breaks a new and glo-rious morn. _',
+      'Fall _ on your knees! _ O hear _ the an-gel voi-ces!',
+      'O night di- _ _ vine, _ O night when _ Christ was born! _ _',
+      'O night, _ O ho- _ ly night, _ O night di-vine! _'
+      ],[
+      'Led by the light _ of faith se-rene-ly beam-ing,',
+      'With glow-ing hearts by His cra-dle we stand. _',
+      'So led by light _ of a star sweet-ly gleam-ing,',
+      'Here came the wise men from O-ri-ent land. _',
+      'The King of kings lay thus in low-ly man-ger,',
+      'In all our tri-als born to be our friend. _',
+      'He _ knows our need; _ to_our weak- _ ness is no stran-ger.',
+      'Be-hold your _ King, be- _ fore Him low- _ ly bend! _ _ _',
+      'Be-hold _ your King, _ be-fore _ Him low-ly bend! _'
+      ],[
+      'Tru-ly He taught _ us to love one an-oth-er;',
+      'His law is love and His gos-pel is peace. _',
+      'Chains shall He break, _ for the slave is our broth-er,',
+      'And in His name all op-pres-sion shall cease. _',
+      'Sweet hymns of joy in grate-ful cho-rus raise we;',
+      'Let all with-in us praise His ho-ly name. _',
+      'Christ _ is the Lord! _ O praise _ His name for-ev-er!',
+      'His pow’r and _ glo-ry _ ev-er-more _ pro-claim! _ _ _',
+      'His pow’r _ and glo- _ ry ev- _ er-more pro-claim! _'
+      ]],'Adam (1847), Dwight (1855); historical tune, ABC transcription O Holy Night in D; independent lead sheet.')
+
+    write_song('the-holly-and-the-ivy','The Holly and the Ivy','Traditional English','Traditional English','1911 collection','G',[3,4],110,
+      'G | G:.5 G:.5 G e | d B:1.5 G:.5 | G:.5 G:.5 G e | d d d:.5 c:.5 | B:.5 A:.5 G B:.5 B:.5 | E:.5 E:.5 D G:.5 A:.5 | B:.5 c:.5 B A | G:2 z:.5 | G:.5 | G:.5 G:.5 G e | d B G:.5 G:.5 | G:.5 G:.5 G e | d:2 d:.5 c:.5 | B:.5 A:.5 G B | E:.5 E:.5 D G:.5 A:.5 | B:.5 c:.5 B A | G:2',
+      'G|G|G|G|G|G|C G@1 D7@2|G D7@2|G|G|G|G|G|G|G|C G@1 D7@2|G D7@2|G',
+      [7,7,9,8,7,7,9,7],[
+      ['The hol-ly and the i-vy,','When they are both full grown, _','Of all the trees that are in the wood,','The hol-ly bears _ the _ crown.'],
+      ['The hol-ly bears a blos-som,','As white as li-ly flow’r, _','And Ma-ry bore sweet Je-sus Christ, _','To be our sweet Sav- _ _ iour.'],
+      ['The hol-ly bears a ber-ry,','As red as an-y blood, _','And Ma-ry bore sweet Je-sus Christ, _','To do poor sin-ners _ _ good.'],
+      ['The hol-ly bears a prick-le,','As sharp as an-y thorn, _','And Ma-ry bore sweet Je-sus Christ, _','On Christ-mas Day in the _ morn.'],
+      ['The hol-ly bears a bark, _','As bit-ter as an-y gall,','And Ma-ry bore sweet Je-sus Christ, _','For to re-deem us _ _ all.']
+      ],'Traditional English, Cecil Sharp collection (1911), melody from the historical Gloucestershire tradition; own harmony.',ref=9,
+      chorus=['The ris-ing of the _ sun,','And the run-ning of the deer,','The play-ing of the mer-ry or-gan,','Sweet sing-ing in the _ choir.'])
+
+    write_song('coventry-carol','Coventry Carol','Traditional English','Traditional English','1591','Am',[3,4],80,
+      'A A G# | A:2 c | B:2 A | G#:3 | A B c | d B | A:2 e | d:2 c | B:2 c | B:1.5 B:.5 A | G#:3 | A G# A | d B | c#:2 z | A A G# | A:2 c | B:1.5 B:.5 A:.5 A:.5 | G#:3 | A B c | d B | A:2 e | d:1.5 d:.5 c:.5 c:.5 | B:3 | A G# A | d B | c#:3',
+      'Am E7@2|Am|E7|E7|Am|Dm E7@1|Am|Dm|G|E7|E7|Am E7@1 Am@2|Dm E7@1|A|Am E7@2|Am|E7|E7|Am|Dm E7@1|Am|Dm|E7|Am E7@1 Am@2|Dm E7@1|A',
+      [8,6,9,6,10,12,6],[
+      ['O sis-ters two, how may we do','For to pre-serve this day','This poor young-ling for whom we do sing','Bye, bye, lul-ly, lul-lay?'],
+      ['Her-od the king, in his rag-ing,','Char-gèd he hath this day','His men of might, in his own sight, _','All young chil-dren to slay.'],
+      ['That woe is me, poor child, for thee,','And ev-er mourn and say:','For thy part-ing nei-ther say nor sing,','Bye, bye, lul-ly, lul-lay.']
+      ],'Coventry Pageant of the Shearmen and Tailors (1591 manuscript); historical tune, short 2/4 bars retained in 3/4 lead sheet; own harmony.',ref=14,
+      chorus=['Lul-ly, lul-la, thou lit-tle ti-ny child,','Bye, bye, lul-ly, lul-lay, thou lit-tle ti-ny child,','Bye, bye, lul-ly, lul-lay.'])
+
+    write_song('in-the-bleak-midwinter','In the Bleak Midwinter','Gustav Holst (CRANHAM)','Christina Rossetti','1872/1906','F',[4,4],76,
+      'A:1.5 B:.5 c A | G:2 F z | G:1.5 A:.5 G D | G:3 z | A:1.5 B:.5 c A | G G F z | G A G:1.5 F:.5 | F:3 z | B:1.5 A:.5 B c | d d A z | c A G F | E:3 z | A:1.5 B:.5 c A | G:2 F z | G A G:1.5 F:.5 | F:4',
+      'F|C F@2|C Gm@3|C|F|C F@2|C F@7/2|F|Bb|Dm|F C@2|C|F|C F@2|C F@7/2|F',
+      [6,5,7,5,7,5,6,5],[
+      ['In the bleak mid-win-ter','Fros-ty wind made moan,','Earth stood hard as i- _ ron,','Wa-ter like a stone;','Snow had fal-len, snow on snow,','Snow _ on _ snow,','In the bleak mid-win-ter','Long _ a- _ go.'],
+      ['An-gels and arch-an-gels','May have ga-thered there,','Cher-u-bim and ser-a-phim','Thronged _ the _ air;','But on-ly His moth-er _','In her maid-en bliss','Wor-shipped the Be-lov-ed','With _ a _ kiss.'],
+      ['What _ can I give Him,','Poor _ as I am?','If I were a shep- _ herd,','I would bring a lamb;','If I were a wise man, _','I would do my part;','Yet what can I give Him?','Give _ my _ heart.']
+      ],'Rossetti (1872); Holst, CRANHAM, English Hymnal (1906). Selected historical verses; own harmony.')
+
+    write_song('go-tell-it-on-the-mountain','Go Tell It on the Mountain','Traditional African-American spiritual','Traditional; John Wesley Work collection','1907','D',[4,4],108,
+      'D | F A A B | A F:2 D | E E D E | F:3 D | F A A B | A F:2 D | E E D B, | A,:2 G:2 | F:2 F:.75 E:.25 D:.75 B,:.25 | A,:2 D:2 | E:.5 E D:.5 E D | F A B A | F:2 F:.75 E:.25 D:.75 B,:.25 | A,:2 D:1.5 E:.5 | F F E:.75 D:.25 E | D:3',
+      'D|D|D|A7|D|D|D|A7|A7|D|D|A7|D G@2|D|D|D A7@2|D',
+      [7,6,7,7,7,9,7,7],[
+      ['While shep-herds kept their watch-ing,','O’er si-lent flocks by night,','Be-hold through-out the heav-ens,','There shone a ho-ly light. _'],
+      ['The shep-herds feared and trem-bled,','When lo! a-bove the earth','Rang out the an-gel cho-rus','That hailed our Sav-iour’s birth. _'],
+      ['Down in a low-ly man-ger','The hum-ble Christ was born,','And God sent us sal-va-tion','That bless-ed Christ-mas morn. _']
+      ],'Traditional African-American spiritual, Work, Folk Songs of the American Negro (1907); traditional melody; own harmony.',ref=9,
+      chorus=['Go tell it on the moun-tain,','O-ver the hills and ev- _ ery-where,','Go tell it on the moun-tain,','That Je-sus Christ _ is born.'])
+
+    write_song('o-du-froehliche','O du fröhliche','Traditional (O SANCTISSIMA)','Johannes Daniel Falk; Heinrich Holzschuher','1816/1826','C',[4,4],104,
+      'G:2 A:2 | G:1.5 F:.5 E F | G:2 A:2 | G:1.5 F:.5 E F | G:2 G:2 | A:2 B c | B:2 A:2 | G:4 | D:1.5 E:.5 D E | F:1.5 G:.5 F:2 | E:1.5 F:.5 E F | G:1.5 A:.5 G:2 | c B A G | c A G F | E:2 D:2 | C:4',
+      'C F@2|C F@3|C F@2|C F@3|C|F G7@2 C@3|G7|C|G7|F|C|C|C|F|C G7@2|C',
+      [6,6,8,7,7,11],[
+      ['O du fröh- _ li-che,','O du se- _ li-ge,','Gna-den-brin-gen-de Weih-nachts-zeit!','Welt _ ging ver-lo- _ ren,','Christ _ ist ge-bo- _ ren:','Freu- _ e, freu- _ e dich, o Chris-ten-heit!'],
+      ['O du fröh- _ li-che,','O du se- _ li-ge,','Gna-den-brin-gen-de Weih-nachts-zeit!','Christ _ ist er-schie- _ nen,','Uns _ zu ver-süh- _ nen:','Freu- _ e, freu- _ e dich, o Chris-ten-heit!'],
+      ['O du fröh- _ li-che,','O du se- _ li-ge,','Gna-den-brin-gen-de Weih-nachts-zeit!','Himm-li-sche Hee- _ _ re,','Jauch-zen dir Eh- _ _ re:','Freu- _ e, freu- _ e dich, o Chris-ten-heit!']
+      ],'Traditional O Sanctissima tune, Falk (1816) and Holzschuher (1826); historical German carol; own harmony.',language='de')
+
+    write_song('tu-scendi-dalle-stelle','Tu scendi dalle stelle','Alfonso Maria de’ Liguori','Alfonso Maria de’ Liguori','1754','C',[6,8],120,
+      'G:.5 | G A:.5 G F:.5 | F:.5 E:2 D:.5 | E:.5 F:.5 G:.5 G:.5 F:.5 E:.5 | D:1.5~ D E:.5 | D E:.5 F E:.5 | D:1.5 A:1.5 | G:.5 A:.5 G:.5 F:.5 E:.5 D:.5 | E:1.5~ E E:.5 | D E:.5 F E:.5 | D:1.5 A:1.5 | G:.5 A:.5 G:.5 F:.5 E:.5 D:.5 | C:1.5 E:.5 F:.5 G:.5 | F F:.5 D:.5 E:.5 F:.5 | E E:.5 E:.5 F:.5 G:.5 | F F:.5 D:.5 E:.5 F:.5 | E:1.5~ E D:.5 | E:.5 F:.5 G:.5 G:.5 F:.5 E:.5 | D:1.5~ D E:.5 | D E:.5 F E:.5 | D:1.5 A:1.5 | G:.5 A:.5 G:.5 F:.5 E:.5 D:.5 | E:1.5~ E E:.5 | D E:.5 F E:.5 | D:1.5 A:1.5 | G:.5 A:.5 G:.5 F:.5 E:.5 D:.5 | C:3',
+      'C|C G7@3/2|C|C|G7|G7|Dm|G7|C|G7|Dm|G7|C|F|C|F|C|C|G7|G7|Dm|G7|C|G7|Dm|G7|C',
+      [16,15,14,10,10,9,15,14],[
+      ['Tu scen-di dal-le stel-le, o Re _ del cie- _ _ lo, _','E vie-ni_in u-na grot-ta_al fred- _ do_al ge- _ _ lo; _','E vie-ni_in u-na grot-ta_al fred- _ do_al ge- _ _ lo;','O _ Bam-bi-no mi-o Di-vi-no,','I-o ti ve-do qui a tre-mar, _','O Di-o be-a- _ _ to! _','Ah, quan-to ti co-stò l’a-ver- _ mi_a-ma- _ _ to! _','Ah, quan-to ti co-stò l’a-ver- _ mi_a-ma- _ _ to!'],
+      ['A te, che sei del mon-do_il Cre-a- _ to- _ _ _ re, _','Man-ca-no pan-ni_e fuo-co, o _ mio Si- _ gno-re! _','Man-ca-no pan-ni_e fuo-co, o _ mio Si- _ gno-re!','Ca- _ ro_e-let-to Par-go- _ let-to,','Quan-to que-sta po-ver- _ _ tà _','Più m’in-na- _ _ _ mo-ra, _','Giac-ché ti fe-ce_a-mor po-ve- _ ro_an-co- _ _ ra! _','Giac-ché ti fe-ce_a-mor po-ve- _ ro_an-co- _ _ ra!']
+      ],'Alfonso Maria de’ Liguori (1754); traditional Italian melody transposed to C, own harmony.',language='it',elision_spaces=True)
+
+    write_song('fum-fum-fum','Fum, Fum, Fum','Traditional Catalan','Traditional Catalan','19th century','Am',[2,4],132,
+      'A:.75 G#:.25 A:.5 c:.5 | B:.5 A:.5 G:.5 E:.5 | A G# | A z | A:.75 G#:.25 A:.5 c:.5 | B:.5 A:.5 G:.5 E:.5 | A G# | A z:.5 B:.25 B:.25 | c:.5 c:.5 B:.5 B:.5 | c:.5 G:.5 G:.5 G:.5 | c:.5 c:.5 B:.5 B:.5 | c z:.5 B:.25 B:.25 | d:.5 c:.5 B:.5 A:.5 | G:.5 E:.5 | A:.75 G#:.25 A:.5 c:.5 | B:.5 A:.5 G:.5 E:.5 | A G# | A z',
+      'Am|G C@1|Am E7@1|Am|Am|G C@1|Am E7@1|Am|C G@1|C|C G@1|C|Dm G@1|C|Am|G C@1|Am E7@1|Am',
+      [8,3,8,3,7,8,8,8,3],[
+      ['El vint‑-i‑-cinc de de-sem-bre,','Fum, fum, fum,','El vint‑-i‑-cinc de de-sem-bre,','Fum, fum, fum,','Ha nas-cut un mi-nyo-net','Ros i blan-quet, ros i blan-quet;','Fill de la Ver-ge Ma-ri-a,','És nat en u-na_es-ta-bli-a.','Fum, fum, fum.'],
+      ['A-llà dalt de la mun-ta-nya,','Fum, fum, fum,','A-llà dalt de la mun-ta-nya,','Fum, fum, fum,','Si n’hi ha dos pas-to-rets','A-bri-ga-dets, a-bri-ga-dets;','Amb la pell i la sa-mar-ra,','Men-gen ous i bo-ti-far-ra.','Fum, fum, fum.'],
+      ['Déu nos do_u-nes San-tes Fes-tes,','Fum, fum, fum,','Déu nos do_u-nes San-tes Fes-tes,','Fum, fum, fum,','Fa-ci fred, fa-ci ca-lor,','Se-rà_el mi-llor, se-rà_el mi-llor,','De Je-sús fent gran me-mò-ria,','Per-què_ens vul-gui dalt la Glò-ria,','Fum, fum, fum.'],
+      ],'Traditional Catalan nadala; traditional melody and Catalan text; own harmony, mixed short measure retained.',language='ca',elision_spaces=True)
+
+    # The Ukrainian folk tune only, not the English Carol of the Bells text
+    # or a transcription of the Leontovych choral arrangement.
+    shchedryk=[
+      'Ще-дрик, ще-дрик, ще-дрі-воч-ка,','При-ле-ті-ла лас-ті-воч-ка,','Ста-ла со-бі ще-бе-та-ти,','Гос-по-да-ря ви-кли-ка-ти:',
+      'Вий-ди, вий-ди, гос-по-да-рю,','По-ди-ви-ся на ко-ша-ру,','Там о-веч-ки по-ко-ти-лись,','А яг-нич-ки на-ро-ди-лись.',
+      'В_те-бе то-вар весь хо-ро-ший,','Бу-деш ма-ти мір-ку гро-шей.','Хоч не гро-ші, то по-ло-ва,','В_те-бе жін-ка чор-но-бро-ва.',
+      'Ще-дрик, ще-дрик, ще-дрі-воч-ка,','При-ле-ті-ла лас-ті-воч-ка.'
+      ]
+    write_song('shchedryk','Shchedryk (Щедрик)','Traditional Ukrainian folk melody','Traditional Ukrainian','Traditional; collected before 1916','Em',[3,4],120,
+      ' | '.join(['G:.5 F:.5 G E']*(2*len(shchedryk))),
+      '|'.join(['Em','Em','C','Em','G','Em','C','Em']*3+['Em','Em','C','Em']),
+      [8]*len(shchedryk),[shchedryk],'Traditional Ukrainian New Year shchedrivka, folk ostinato and historical Ukrainian text. Independent monophonic lead sheet, not the English song or four-part arrangement.',language='uk',elision_spaces=True)
+
+    write_song('in-dulci-jubilo','In dulci jubilo','Traditional German/Latin','Traditional German/Latin','14th century','G',[6,8],132,
+      'G:.5 | G G:.5 B c:.5 | d e:.5 d d:.5 | G G:.5 B c:.5 | d e:.5 d d:.5 | d e:.5 d c:.5 | B A:.5 G G:.5 | A A:.5 B A:.5 | G A:.5 B B:.5 | d e:.5 d c:.5 | B A:.5 G G:.5 | A A:.5 B A:.5 | G A:.5 B B:.5 | E E:.5 F:.5 E:.5 F:.5 | G:1.5 d:1.5 | B B:.5 A:.5 G:.5 A:.5 | G:1.5~ G',
+      'G|G|G|G|G|G|G|D7|G|G|G|D7|G|Em D7@3/2|G|G D7@2|G',
+      [8,8,8,8,8,8,8,7],[
+      ['In dul-ci ju-bi- _ _ lo,','Nun sin-get und seid _ _ froh!','Un-sers Her-zens Won- _ _ ne','Leit in prae-se- _ _ pi-o,','Und leuch-tet als die Son- _ ne','Ma-tris in gre- _ _ mi-o,','Al-pha es et _ _ _ O!','Al-pha es et _ O! _'],
+      ['O Je-su par-vu- _ _ le,','Nach dir ist mir so _ _ weh!','Tröst mir mein Ge-mü- _ _ te,','O pu-er op- _ _ ti-me,','Durch al-le dei-ne Gü- _ te,','O prin-ceps glo- _ _ ri-ae,','Tra-he me post _ _ _ te!','Tra-he me post _ te! _'],
+      ['O pa-tris ca-ri- _ _ tas,','O na-ti le-ni- _ _ tas!','Wir wä-ren all ver-lo- _ ren','Per nos-tra cri- _ _ mi-na,','So hat er uns er-wor- _ ben','Coe-lo-rum gau- _ _ di-a,','Ei-a wä-ren wir _ _ da!','Ei-a wä-ren wir da! _'],
+      ['U-bi sunt gau-di- _ _ a,','Nir-gends mehr denn _ _ _ da!','Da die En-gel sin- _ _ gen,','O no-va can- _ _ ti-ca,','Und die Schel-len klin- _ _ gen','In Re-gis cu- _ _ ri-a,','Ei-a wä-ren wir _ _ da!','Ei-a wä-ren wir da! _']
+      ],'Medieval German-Latin macaronic carol, historical traditional melodic form; own harmony.',language='de')
 
 if __name__=='__main__':main()

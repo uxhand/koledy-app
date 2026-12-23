@@ -86,7 +86,7 @@ const addedCarols=[
  ['intl-il-est-ne','G',[4,4],128,3,8,4,4,'fr'],
  ['intl-es-ist-ein-ros','F',[2,4],84,3,null,7,0,'de'],
 ];
-assert(songs.filter(s=>s.catalog==='international').length>=20);
+assert(songs.filter(s=>s.catalog==='international').length===30);
 for(const [id,key,meter,bpm,verses,ref,verseLines,refLines,language] of addedCarols){
  const s=byId(id);assert(s,id);
  assert.equal(s.catalog,'international',id);assert.equal(s.language,language,id);
@@ -110,3 +110,39 @@ assert.equal(verseLines(byId('intl-what-child-is-this'),1).at(-1),'The Babe, the
 assert.equal(verseLines(byId('intl-il-est-ne'),1).at(-1),'Chantons tous son avènement!');
 assert.equal(verseLines(byId('intl-es-ist-ein-ros'),1).at(-1),'wohl zu der halben Nacht.');
 console.log('10 new international carol metadata, lyric and refrain checks passed');
+// Final international batch: 30-song catalogue, selected traditional lyrics,
+// accurate phrase boundaries and a shared chorus where applicable.
+const finalCarols=[
+ ['intl-o-holy-night','D',[6,8],52,3,null,9,0,'en'],
+ ['intl-the-holly-and-the-ivy','G',[3,4],110,5,9,4,4,'en'],
+ ['intl-coventry-carol','Am',[3,4],80,3,14,4,3,'en'],
+ ['intl-in-the-bleak-midwinter','F',[4,4],76,3,null,8,0,'en'],
+ ['intl-go-tell-it-on-the-mountain','D',[4,4],108,3,9,4,4,'en'],
+ ['intl-o-du-froehliche','C',[4,4],104,3,null,6,0,'de'],
+ ['intl-tu-scendi-dalle-stelle','C',[6,8],80,2,null,8,0,'it'],
+ ['intl-fum-fum-fum','Am',[2,4],132,3,null,9,0,'ca'],
+ ['intl-shchedryk','Em',[3,4],120,1,null,14,0,'uk'],
+ ['intl-in-dulci-jubilo','G',[6,8],88,4,null,8,0,'de'],
+];
+for(const [id,key,meter,bpm,verses,ref,lines,refLines,language] of finalCarols){
+ const s=byId(id);assert(s,id);
+ assert.equal(s.catalog,'international',id);assert.equal(s.language,language,id);
+ assert.equal(s.k,key,id);assert.deepEqual(Array.from(s.meter),meter,id);assert.equal(s.bpm,bpm,id);
+ assert.equal(s.verseNumbers.length,verses,id);assert.equal(s.refStart,ref,id);
+ for(const v of s.verseNumbers){
+  const blocks=s.form.filter(b=>b.verse===v);
+  assert.equal(blocks.filter(b=>!b.ref).length,1,id+' verse '+v);
+  assert.equal(blocks.find(b=>!b.ref).lines.length,lines,id+' lines');
+  if(ref!==null){
+   const rb=blocks.find(b=>b.ref);assert(rb,id+' chorus '+v);assert.equal(rb.lines.length,refLines,id);
+   assert.equal(rb.lines[0][2],s.measureStarts[ref],id+' chorus start');
+   assert.equal(rb.lines.at(-1)[3],s.measureStarts.at(-1),id+' chorus end');
+  }else assert(!blocks.some(b=>b.ref),id);
+ }
+}
+assert.equal(verseLines(byId('intl-o-holy-night'),1).at(-1),'O night, O holy night, O night divine!');
+assert.equal(verseLines(byId('intl-tu-scendi-dalle-stelle'),1)[1],'E vieni in una grotta al freddo al gelo;');
+assert.equal(verseLines(byId('intl-shchedryk'),1)[0],'Щедрик, щедрик, щедрівочка,');
+assert.equal(verseLines(byId('intl-fum-fum-fum'),1)[0],'El vint‑i‑cinc de desembre,');
+assert.equal(verseLines(byId('intl-in-dulci-jubilo'),4).at(-1),'Eia wären wir da!');
+console.log('Final 10 carols checked: 30 international, 28 Polish, MusicXML metadata, multi-language text and chorus boundaries OK');
