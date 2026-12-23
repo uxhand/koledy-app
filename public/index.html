@@ -990,7 +990,7 @@ function renderWelcome(){
   });
   local.type="button";
   c.append(title,el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:"),tvLink,el("p",null,"Zeskanuj kod QR wyświetlony na TV lub wklej link:"),form,local);
-  pi.append(heading,ad,welcome,c);
+  pi.append(ad,heading,welcome,c);
 }
 function renderPilot(){
   document.documentElement.classList.toggle("start-screen",!connected);
