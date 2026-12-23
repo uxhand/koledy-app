@@ -208,7 +208,7 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=6"></script><script src="/data/interlude.js?v=3"></script>
+<script src="/data/i18n.js?v=7"></script><script src="/data/interlude.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -779,7 +779,7 @@ function renderLibrary(){
     const h=el("div","hd selectedsong"),L=el("div");
     L.append(el("span","lbl","Wybrana kolęda"),el("div","ttl",s0.t));
     const actions=el("div","songactions");
-    actions.append(heart(s0),btn("Zmień kolędę","sm",()=>{libOpen=true;renderPilot()}));
+    actions.append(heart(s0),btn("Zmień piosenkę","sm",()=>{libOpen=true;renderPilot()}));
     h.append(actions);
     c.append(h,L,navRow());pi.append(c);return;
   }

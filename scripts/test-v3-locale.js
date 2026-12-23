@@ -25,4 +25,6 @@ assert.equal(en.text('Światowe kolędy'),'Christmas Carols & Songs');
 assert.equal(pl.text('Christmas Carols & Songs'),'Światowe kolędy');
 assert.equal(en.text('Metrum'),'Meter');
 assert.equal(pl.text('Meter'),'Metrum');
+assert.equal(en.text('Zmień piosenkę'),'Change song');
+assert.equal(pl.text('Change song'),'Zmień piosenkę');
 console.log('V3 locale and IP endpoint checks passed');
