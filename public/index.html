@@ -248,16 +248,25 @@ html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-
 .start-connect>*{margin:0}
 .start-connect p{font-size:14px;line-height:1.35}
 .start-address{display:block;color:var(--goldt);font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
-.start-join-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.start-join-row{display:grid;grid-template-columns:minmax(0,1fr) 44px auto;gap:8px;align-items:stretch}
 .start-join-row .search{width:100%;min-width:0;margin:0;font-size:16px;min-height:44px;padding:9px 10px}
 .start-join-row button{min-height:44px;padding:8px 12px;font-size:15px}
+.start-join-row .scan-qr{padding:0;width:44px;color:var(--goldt)}
+.start-join-row .scan-qr svg{width:24px;height:24px}
+.qr-scanner{box-sizing:border-box;width:min(420px,calc(100% - 28px));max-height:calc(100% - 32px);overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--cardl);border-radius:12px;padding:18px}
+.qr-scanner::backdrop{background:rgba(0,0,0,.8)}
+.qr-scanner h2{margin:0 0 14px;font:700 23px/1.2 Georgia,serif;color:var(--goldt)}
+.qr-scanner video{display:block;width:100%;aspect-ratio:4/3;max-height:48vh;object-fit:contain;background:#000;border-radius:8px}
+.qr-scanner video[hidden]{display:none}
+.qr-scanner p{margin:14px 0;color:var(--muted);font-size:15px}
+.qr-scanner button{width:100%;min-height:44px}
 .start-connect .start-no-tv{width:100%;min-height:48px;padding:10px 12px;font-size:16px}
 @media(min-height:900px){html.start-screen #pilot{gap:24px}}
 @media(max-width:350px){.start-heading{gap:8px}.start-connect{padding:10px}.start-join-row{gap:6px}.start-join-row button{padding-inline:10px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=9"></script><script src="/data/interlude.js?v=4"></script>
+<script src="/data/i18n.js?v=10"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -811,6 +820,7 @@ function stepSong(d){
 }
 function randomSong(){const a=catalogSongs().filter(s=>s.id!==cur);if(a.length)goSong(a[Math.floor(Math.random()*a.length)])}
 const ICON={
+  camera:'<path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/>',
   film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/><path d="m10 9 5 3-5 3z"/>',
   coffee:'<path d="M3 5h14v8a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 7h1.5a3 3 0 0 1 0 6H17M2 21h19"/><path fill="#ff5e5b" stroke="none" d="M10 15.3 6.7 12a2.1 2.1 0 0 1 3-3l.3.3.3-.3a2.1 2.1 0 0 1 3 3z"/>',
  metronome:'<path d="M9 3h6l6 18H3L9 3zM7 17h10M12 17l5-12"/><path d="m14 8 4 2"/>',
@@ -972,7 +982,11 @@ function renderWelcome(){
   const tvLink=el("a","start-address",location.host+"/tv");tvLink.href=location.origin+"/tv";
   const form=el("form","start-join-row"),inp=document.createElement("input"),join=el("button","go","Połącz");
   inp.className="search";inp.placeholder="Link z kodu QR";inp.maxLength=2048;inp.autocapitalize="none";inp.autocomplete="off";inp.inputMode="url";inp.setAttribute("aria-label","Kod z telewizora");
-  join.type="submit";form.onsubmit=e=>{e.preventDefault();connect(inp.value)};form.append(inp,join);
+  const scan=el("button","scan-qr");scan.type="button";scan.setAttribute("aria-label","Zeskanuj kod QR");scan.title="Zeskanuj kod QR";scan.append(svg("camera"));
+  scan.onclick=()=>openQrScanner(scan,parsePilotTicket,code=>{
+    if(code){inp.value=code;connect(code)}else{const status=document.getElementById("status");status.hidden=false;status.textContent="Aparat jest niedostępny. Zamknij okno i wklej link z kodu QR.";inp.focus()}
+  });
+  join.type="submit";form.onsubmit=e=>{e.preventDefault();connect(inp.value)};form.append(inp,scan,join);
   const local=btn("Rozpocznij sesję bez TV","go start-no-tv",async()=>{
     local.disabled=true;
     try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}
@@ -1138,13 +1152,17 @@ function pushTV(force){
   ch.publish("tv",msg).catch(()=>{lastH="";lastM=""});
 }
 
+function parsePilotTicket(raw){
+  let code=String(raw||"").trim();
+  if(code.length>2048)return null;
+  try{const u=new URL(code);if(u.origin!==location.origin)return null;code=new URLSearchParams(u.hash.slice(1)).get("pokoj")||"";}catch{}
+  return /^[a-f0-9]{32}\.pilot\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(code)?code:null;
+}
 async function connect(code,withoutTV=false){
 
-  code = (code || "").trim();
-  try {const u=new URL(code);if(u.origin===location.origin)code=new URLSearchParams(u.hash.slice(1)).get("pokoj")||code;}catch{}
-
+  code=parsePilotTicket(code);
   if(ch)return;
-  if(!/^[a-f0-9]{32}\.pilot\.\d{13}\.[A-Za-z0-9_-]{43}$/.test(code)){const b=document.getElementById("status");b.hidden=false;b.textContent="Zeskanuj aktualny kod QR z telewizora.";return;}
+  if(!code){const b=document.getElementById("status");b.hidden=false;b.textContent="Zeskanuj aktualny kod QR z telewizora.";return;}
 
   const status = document.getElementById("status");
 
