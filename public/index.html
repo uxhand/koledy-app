@@ -899,7 +899,7 @@ function renderPilot(){
     actions.append(btn("Rozpocznij sesję bez TV","go",async()=>{try{const response=await fetch("/api/ably-token?action=session",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const session=await response.json();await connect(session.pilot,true)}catch(e){const status=document.getElementById("status");status.hidden=false;status.textContent=e.message}}));
     c.append(actions);pi.append(c);return;
   }
-  const choosingSong=libOpen&&!edit,utilityBar=el("div","pilot-utility-bar"+(choosingSong?"":" single")),invite=ibtn("tablet","Dodaj ekran","invite-screen",showInvite);
+  const choosingSong=libOpen&&!edit,utilityBar=el("div","pilot-utility-bar"+(choosingSong?"":" single")),invite=ibtn("tablet",choosingSong?"Dodaj ekran":"Dodaj ekran (tekst / nuty)","invite-screen",showInvite);
   invite.setAttribute("aria-label","Dodaj ekran (tekst / nuty)");invite.title="Dodaj ekran (tekst / nuty)";
   if(choosingSong)utilityBar.append(languageButton());
   utilityBar.append(invite);pi.append(utilityBar);
