@@ -4,11 +4,14 @@
   <work>
     <work-title>Jezusa narodzonego</work-title>
   </work>
-  <movement-title>Jezusa narodzonego</movement-title>
   <identification>
-    <creator type="lyricist">Szymon Keller</creator>
-    <creator type="composer">ks. Franciszek Walczyński</creator>
+    <creator type="composer">ks. Franciszek Walczyński (wg źródła)</creator>
+    <creator type="lyricist">Szymon Keller (wg źródła)</creator>
     <source>Zapis nutowy dostarczony przez użytkownika</source>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://giszowiec.org/piesn/jezusa-narodzonego/; https://bibliotekapiosenki.pl/utwory/Jezusa_narodzonego</miscellaneous-field>
+      <miscellaneous-field name="attribution-note">Zachowano autorstwo podane w dostarczonym zapisie. W innych wydaniach występują odmienne atrybucje, m.in. Stefan Surzyński (muzyka) i Stefan Bortkiewicz (tekst).</miscellaneous-field>
+    </miscellaneous>
   </identification>
   <part-list>
     <score-part id="P1">

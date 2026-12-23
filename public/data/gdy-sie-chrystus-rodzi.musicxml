@@ -3,7 +3,13 @@
   <work>
     <work-title>Gdy się Chrystus rodzi</work-title>
   </work>
-  <movement-title>Gdy się Chrystus rodzi</movement-title>
+  <identification>
+    <creator type="composer">Melodia tradycyjna</creator>
+    <creator type="lyricist">Autor słów nieznany</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Gdy_sie_Chrystus_rodzi</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

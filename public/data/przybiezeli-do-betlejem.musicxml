@@ -3,7 +3,13 @@
   <work>
     <work-title>Przybieżeli do Betlejem</work-title>
   </work>
-  <movement-title>Przybieżeli do Betlejem</movement-title>
+  <identification>
+    <creator type="composer">Melodia tradycyjna</creator>
+    <creator type="lyricist">Autor słów nieznany</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Przybiezeli_do_Betlejem</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

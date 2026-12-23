@@ -4,7 +4,13 @@
   <work>
     <work-title>Mizerna, cicha</work-title>
   </work>
-  <movement-title>Mizerna, cicha</movement-title>
+  <identification>
+    <creator type="composer">Jan Karol Gall</creator>
+    <creator type="lyricist">Teofil Lenartowicz</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Mizerna_cicha_stajenka</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

@@ -3,7 +3,13 @@
   <work>
     <work-title>Anioł pasterzom mówił</work-title>
   </work>
-  <movement-title>Anioł pasterzom mówił</movement-title>
+  <identification>
+    <creator type="composer">Melodia tradycyjna</creator>
+    <creator type="lyricist">Autor słów nieznany</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Aniol_pasterzom_mowil</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

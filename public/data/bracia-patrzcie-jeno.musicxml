@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <score-partwise version="3.1">
-  <movement-title>Bracia, patrzcie jeno</movement-title>
+  <work>
+    <work-title>Bracia, patrzcie jeno</work-title>
+  </work>
+  <identification>
+    <creator type="composer">Dąbrowski (przyp.)</creator>
+    <creator type="lyricist">Franciszek Karpiński (przyp.)</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Bracia_patrzcie_jeno; https://www.polskatradycja.pl/piesni/koledy/bracia-patrzcie-jeno.html</miscellaneous-field>
+      <miscellaneous-field name="attribution-note">Melodię przypisuje Dąbrowskiemu śpiewnik Siedleckiego (1908); autorstwo tekstu nie jest pewne.</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

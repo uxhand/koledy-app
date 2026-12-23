@@ -4,7 +4,14 @@
   <work>
     <work-title>Narodził się Jezus Chrystus</work-title>
   </work>
-  <movement-title>Narodził się Jezus Chrystus</movement-title>
+  <identification>
+    <creator type="composer">Stefan Surzyński (przyp.)</creator>
+    <creator type="lyricist">Autor słów nieznany</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Narodzil_sie_Jezus_Chrystus</miscellaneous-field>
+      <miscellaneous-field name="attribution-note">Atrybucja muzyki według wydania lubelskiego (1935); istnieją starsze warianty melodii.</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

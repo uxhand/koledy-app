@@ -1,20 +1,25 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-  <movement-title>Z narodzenia Pana</movement-title>
+  <work>
+    <work-title>Z narodzenia Pana</work-title>
+  </work>
   <identification>
+    <creator type="composer">Melodia tradycyjna</creator>
+    <creator type="lyricist">Autor słów nieznany</creator>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
       <encoding-date>2026-12-22</encoding-date>
-      <supports element="accidental" type="yes"/>
-      <supports element="beam" type="yes"/>
-      <supports element="print" attribute="new-page" type="yes" value="yes"/>
-      <supports element="print" attribute="new-system" type="yes" value="yes"/>
-      <supports element="stem" type="yes"/>
+      <supports element="accidental" type="yes" />
+      <supports element="beam" type="yes" />
+      <supports element="print" attribute="new-page" type="yes" value="yes" />
+      <supports element="print" attribute="new-system" type="yes" value="yes" />
+      <supports element="stem" type="yes" />
     </encoding>
     <miscellaneous>
       <miscellaneous-field name="creationDate">2026-12-22</miscellaneous-field>
       <miscellaneous-field name="platform">Apple Macintosh</miscellaneous-field>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Z_narodzenia_Pana</miscellaneous-field>
     </miscellaneous>
   </identification>
   <defaults>
@@ -62,14 +67,10 @@
       <note-size type="grace">70</note-size>
       <note-size type="grace-cue">49</note-size>
     </appearance>
-    <music-font font-family="Leland"/>
-    <word-font font-family="Edwin" font-size="10"/>
-    <lyric-font font-family="Edwin" font-size="10"/>
+    <music-font font-family="Leland" />
+    <word-font font-family="Edwin" font-size="10" />
+    <lyric-font font-family="Edwin" font-size="10" />
   </defaults>
-  <credit page="1">
-    <credit-type>title</credit-type>
-    <credit-words default-x="600.17" default-y="1611.01" justify="center" valign="top" font-size="22">Z narodzenia Pana</credit-words>
-  </credit>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

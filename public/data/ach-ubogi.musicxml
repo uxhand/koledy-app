@@ -3,6 +3,14 @@
   <work>
     <work-title>Ach, ubogi żłobie</work-title>
   </work>
+  <identification>
+    <creator type="composer">Piotr Studziński</creator>
+    <creator type="lyricist">Autor słów nieznany</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Ach_ubogi_zlobie</miscellaneous-field>
+      <miscellaneous-field name="attribution-note">Autor współcześnie śpiewanej melodii.</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>

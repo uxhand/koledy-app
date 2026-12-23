@@ -3,7 +3,14 @@
   <work>
     <work-title>Bóg się rodzi</work-title>
   </work>
-  <movement-title>Bóg się rodzi</movement-title>
+  <identification>
+    <creator type="composer">Melodia tradycyjna (polonez)</creator>
+    <creator type="lyricist">Franciszek Karpiński</creator>
+    <miscellaneous>
+      <miscellaneous-field name="attribution-source">https://bibliotekapiosenki.pl/utwory/Bog_sie_rodzi</miscellaneous-field>
+      <miscellaneous-field name="attribution-note">Autor melodii nieznany.</miscellaneous-field>
+    </miscellaneous>
+  </identification>
   <part-list>
     <score-part id="P1">
       <part-name>Melodia</part-name>
