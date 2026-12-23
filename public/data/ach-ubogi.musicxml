@@ -1,1 +1,1682 @@
-<?xml version="1.0" encoding="UTF-8"?><score-partwise version="3.1"><work><work-title>Ach, ubogi żłobie</work-title></work><part-list><score-part id="P1"><part-name>Melodia</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>2</divisions><key><fifths>1</fifths></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>Ach</text></lyric><lyric number="2"><text>Zba</text></lyric><lyric number="3"><text>Czy</text></lyric><lyric number="4"><text>Na</text></lyric><lyric number="5"><text>Zmi</text></lyric></note><note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>u</text></lyric><lyric number="2"><text>wi</text></lyric><lyric number="3"><text>żeś</text></lyric><lyric number="4"><text>twarz</text></lyric><lyric number="5"><text>łuj</text></lyric></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>bo</text></lyric><lyric number="2"><text>cie</text></lyric><lyric number="3"><text>nie</text></lyric><lyric number="4"><text>u</text></lyric><lyric number="5"><text>się</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>major</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>gi</text></lyric><lyric number="2"><text>lu</text></lyric><lyric number="3"><text>mógł</text></lyric><lyric number="4"><text>pa</text></lyric><lyric number="5"><text>nad</text></lyric></note></measure><measure number="2"><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>half</type><lyric number="1"><text>żło</text></lyric><lyric number="2"><text>dro</text></lyric><lyric number="3"><text>so</text></lyric><lyric number="4"><text>da</text></lyric><lyric number="5"><text>na</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>major</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>bie</text></lyric><lyric number="2"><text>gi</text></lyric><lyric number="3"><text>bie</text></lyric><lyric number="4"><text>my</text></lyric><lyric number="5"><text>mi</text></lyric></note></measure><measure number="3"><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>cóż</text></lyric><lyric number="2"><text>Tak</text></lyric><lyric number="3"><text>W naj</text></lyric><lyric number="4"><text>Czo</text></lyric><lyric number="5"><text>Ob</text></lyric></note><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>ja</text></lyric><lyric number="2"><text>żeś</text></lyric><lyric number="3"><text>więk</text></lyric><lyric number="4"><text>łem</text></lyric><lyric number="5"><text>myj</text></lyric></note><harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>wi</text></lyric><lyric number="2"><text>to</text></lyric><lyric number="3"><text>szej</text></lyric><lyric number="4"><text>u</text></lyric><lyric number="5"><text>z grze</text></lyric></note><harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony><note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>dzę</text></lyric><lyric number="2"><text>u</text></lyric><lyric number="3"><text>oz</text></lyric><lyric number="4"><text>de</text></lyric><lyric number="5"><text>chów</text></lyric></note></measure><measure number="4"><harmony><root><root-step>D</root-step></root><kind>major</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>half</type><lyric number="1"><text>w to</text></lyric><lyric number="2"><text>bo</text></lyric><lyric number="3"><text>do</text></lyric><lyric number="4"><text>rza</text></lyric><lyric number="5"><text>łza</text></lyric></note><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>bie</text></lyric><lyric number="2"><text>gi</text></lyric><lyric number="3"><text>bie</text></lyric><lyric number="4"><text>my</text></lyric><lyric number="5"><text>mi</text></lyric></note></measure><measure number="5"><harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>Droż</text></lyric><lyric number="2"><text>O</text></lyric><lyric number="3"><text>O</text></lyric><lyric number="4"><text>Wi</text></lyric><lyric number="5"><text>Przyj</text></lyric></note><note><pitch><step>B</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>szy</text></lyric><lyric number="2"><text>pu</text></lyric><lyric number="3"><text>brać</text></lyric><lyric number="4"><text>ta</text></lyric><lyric number="5"><text>mij</text></lyric></note><note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>wi</text></lyric><lyric number="2"><text>ści</text></lyric><lyric number="3"><text>pa</text></lyric><lyric number="4"><text>jąc</text></lyric><lyric number="5"><text>ser</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>major</kind></harmony><note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>dok</text></lyric><lyric number="2"><text>łeś</text></lyric><lyric number="3"><text>ła</text></lyric><lyric number="4"><text>Cię</text></lyric><lyric number="5"><text>ca</text></lyric></note></measure><measure number="6"><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>niż</text></lyric><lyric number="2"><text>ślicz</text></lyric><lyric number="3"><text>cu</text></lyric><lyric number="4"><text>w tej</text></lyric><lyric number="5"><text>te</text></lyric></note><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>ma</text></lyric><lyric number="2"><text>ne</text></lyric><lyric number="3"><text>dro</text></lyric><lyric number="4"><text>sta</text></lyric><lyric number="5"><text>skru</text></lyric></note><harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>nie</text></lyric><lyric number="2"><text>nie</text></lyric><lyric number="3"><text>gie</text></lyric><lyric number="4"><text>jen</text></lyric><lyric number="5"><text>szo</text></lyric></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>bo</text></lyric><lyric number="2"><text>bo</text></lyric><lyric number="3"><text>go</text></lyric><lyric number="4"><text>ce</text></lyric><lyric number="5"><text>ne</text></lyric></note></measure><measure number="7"><harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony><note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>w ma</text></lyric><lyric number="2"><text>O</text></lyric><lyric number="3"><text>Nie</text></lyric><lyric number="4"><text>Mię</text></lyric><lyric number="5"><text>Któ</text></lyric></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>leń</text></lyric><lyric number="2"><text>bra</text></lyric><lyric number="3"><text>w tym</text></lyric><lyric number="4"><text>dzy</text></lyric><lyric number="5"><text>re</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>dominant</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>kiej</text></lyric><lyric number="2"><text>łeś</text></lyric><lyric number="3"><text>le</text></lyric><lyric number="4"><text>by</text></lyric><lyric number="5"><text>Ci</text></lyric></note><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>o</text></lyric><lyric number="2"><text>bar</text></lyric><lyric number="3"><text>żeć</text></lyric><lyric number="4"><text>dlę</text></lyric><lyric number="5"><text>skła</text></lyric></note></measure><measure number="8"><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>so</text></lyric><lyric number="2"><text>ło</text></lyric><lyric number="3"><text>żło</text></lyric><lyric number="4"><text>ta</text></lyric><lyric number="5"><text>da</text></lyric></note><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type></note><note><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>half</type><lyric number="1"><text>bie</text></lyric><lyric number="2"><text>gi</text></lyric><lyric number="3"><text>bie</text></lyric><lyric number="4"><text>mi</text></lyric><lyric number="5"><text>my</text></lyric></note></measure><measure number="9"><harmony><root><root-step>A</root-step></root><kind>minor</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>Droż</text></lyric><lyric number="2"><text>O</text></lyric><lyric number="3"><text>O</text></lyric><lyric number="4"><text>Wi</text></lyric><lyric number="5"><text>Przyj</text></lyric></note><note><pitch><step>B</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>szy</text></lyric><lyric number="2"><text>pu</text></lyric><lyric number="3"><text>brać</text></lyric><lyric number="4"><text>ta</text></lyric><lyric number="5"><text>mij</text></lyric></note><note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>wi</text></lyric><lyric number="2"><text>ści</text></lyric><lyric number="3"><text>pa</text></lyric><lyric number="4"><text>jąc</text></lyric><lyric number="5"><text>ser</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>major</kind></harmony><note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>dok</text></lyric><lyric number="2"><text>łeś</text></lyric><lyric number="3"><text>ła</text></lyric><lyric number="4"><text>Cię</text></lyric><lyric number="5"><text>ca</text></lyric></note></measure><measure number="10"><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>niż</text></lyric><lyric number="2"><text>ślicz</text></lyric><lyric number="3"><text>cu</text></lyric><lyric number="4"><text>w tej</text></lyric><lyric number="5"><text>te</text></lyric></note><note><pitch><step>A</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>ma</text></lyric><lyric number="2"><text>ne</text></lyric><lyric number="3"><text>dro</text></lyric><lyric number="4"><text>sta</text></lyric><lyric number="5"><text>skru</text></lyric></note><harmony><root><root-step>E</root-step></root><kind>minor</kind></harmony><note><pitch><step>B</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>nie</text></lyric><lyric number="2"><text>nie</text></lyric><lyric number="3"><text>gie</text></lyric><lyric number="4"><text>jen</text></lyric><lyric number="5"><text>szo</text></lyric></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>bo</text></lyric><lyric number="2"><text>bo</text></lyric><lyric number="3"><text>go</text></lyric><lyric number="4"><text>ce</text></lyric><lyric number="5"><text>ne</text></lyric></note></measure><measure number="11"><harmony><root><root-step>C</root-step></root><kind>major</kind></harmony><note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>w ma</text></lyric><lyric number="2"><text>O</text></lyric><lyric number="3"><text>Nie</text></lyric><lyric number="4"><text>Mię</text></lyric><lyric number="5"><text>Któ</text></lyric></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><lyric number="1"><text>leń</text></lyric><lyric number="2"><text>bra</text></lyric><lyric number="3"><text>w tym</text></lyric><lyric number="4"><text>dzy</text></lyric><lyric number="5"><text>re</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>major</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>kiej</text></lyric><lyric number="2"><text>łeś</text></lyric><lyric number="3"><text>le</text></lyric><lyric number="4"><text>by</text></lyric><lyric number="5"><text>Ci</text></lyric></note><harmony><root><root-step>D</root-step></root><kind>dominant</kind></harmony><note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>o</text></lyric><lyric number="2"><text>bar</text></lyric><lyric number="3"><text>żeć</text></lyric><lyric number="4"><text>dlę</text></lyric><lyric number="5"><text>skła</text></lyric></note></measure><measure number="12"><harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>half</type><lyric number="1"><text>so</text></lyric><lyric number="2"><text>ło</text></lyric><lyric number="3"><text>żło</text></lyric><lyric number="4"><text>ta</text></lyric><lyric number="5"><text>da</text></lyric></note><note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type><lyric number="1"><text>bie</text></lyric><lyric number="2"><text>gi</text></lyric><lyric number="3"><text>bie</text></lyric><lyric number="4"><text>mi</text></lyric><lyric number="5"><text>my</text></lyric></note></measure></part></score-partwise>
+<?xml version='1.0' encoding='UTF-8'?>
+<score-partwise version="3.1">
+  <work>
+    <work-title>Ach, ubogi żłobie</work-title>
+  </work>
+  <part-list>
+    <score-part id="P1">
+      <part-name>Melodia</part-name>
+    </score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>2</divisions>
+        <key>
+          <fifths>1</fifths>
+        </key>
+        <time>
+          <beats>3</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>Ach</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>Zba</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>Czy</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>Gdy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Któż</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Na</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>Zmi</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>żeś</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>na</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>tu</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>twarz</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>łuj</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>middle</syllabic>
+          <text>bo</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>cie</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>świat</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>się</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>gi</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>lu</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>mógł</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>przy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>stru</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>pa</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>nad</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="2">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>half</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>żło</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>dro</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>So</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>middle</syllabic>
+          <text>by</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>chle</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>da</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>na</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>bie,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>gi,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>bie,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>wasz,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>je,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>my,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mi,</text>
+          <end-line/>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="3">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>Cóż</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>Jak</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>W naj</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>Grze</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>wszy</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>czo</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>ob</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>ja</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>żeś</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>middle</syllabic>
+          <text>więk</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>chy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>stek</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>łem</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>myj</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>to</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>szej</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>z nie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>z grze</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>A</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>dzę</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>u</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>o</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>go</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>zdrę</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>de</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>chów</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="4">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>half</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>w to</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>bo</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>middle</syllabic>
+          <text>zdo</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>zmy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>twie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>rza</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>łza</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>bie?</text>
+          <end-line/>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>gi,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>bie,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>wasz,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>je</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>my,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mi,</text>
+          <end-line/>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="5">
+      <harmony>
+        <root>
+          <root-step>A</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>Droż</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>A</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>któż</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>przyj</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>szy</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>pu</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>brać</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>na</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Cię</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>ta</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mij</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>ści</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>pa</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>zmy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>jąc</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>ser</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>dok</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>łeś</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>middle</syllabic>
+          <text>ła</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>cie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>dząc</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Cię</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>ca</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="6">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>niż</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>ślicz</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>cu</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>tej</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>pła</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>w tej</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>te</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>ma</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>ne</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>dro</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>sproś</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>czą</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>sta</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>skru</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>middle</syllabic>
+          <text>gie</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>middle</syllabic>
+          <text>no</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>ce</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>jen</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>middle</syllabic>
+          <text>szo</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>bo,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>bo,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>go,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>ści,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>go,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>ce</text>
+          <end-line/>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>ne,</text>
+          <end-line/>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="7">
+      <harmony>
+        <root>
+          <root-step>A</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>W ma</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Nie</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>Gorz</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>łzą</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>mię</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>któ</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>middle</syllabic>
+          <text>leń</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>bra</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>w tym</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>kie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>się</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>dzy</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>re</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>kiej</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>łeś</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>łzy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>by</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>Ci</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>o</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>bar</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>żeć</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>wy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>za</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>dlę</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>skła</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="8">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>middle</syllabic>
+          <text>so</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>ło</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>żło</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>middle</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>ta</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>middle</syllabic>
+          <text>da</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>half</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>bie.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>gi.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>bie?</text>
+          <end-line/>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>wasz.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>je.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>mi.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>my.</text>
+          <end-line/>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="9">
+      <harmony>
+        <root>
+          <root-step>A</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>Droż</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>A</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>któż</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>przyj</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>szy</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>pu</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>brać</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>na</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Cię</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>ta</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>mij</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>ści</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>pa</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>zmy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>wi</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>jąc</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>ser</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>dok</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>łeś</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>middle</syllabic>
+          <text>ła</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>cie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>dząc</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Cię</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>ca</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="10">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>niż</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>ślicz</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>cu</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>tej</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>pła</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>w tej</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>te</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>single</syllabic>
+          <text>ma</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>ne</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>dro</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>sproś</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>czą</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>sta</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>skru</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+        </root>
+        <kind>minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>middle</syllabic>
+          <text>gie</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>middle</syllabic>
+          <text>no</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>ce</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>jen</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>middle</syllabic>
+          <text>szo</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>bo,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>bo,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>go,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>ści,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>go,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>ce</text>
+          <end-line/>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>ne,</text>
+          <end-line/>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="11">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>F</step>
+          <alter>1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>W ma</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>O</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>Nie</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>Gorz</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>łzą</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>mię</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>któ</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+        <type>eighth</type>
+        <lyric number="1">
+          <syllabic>middle</syllabic>
+          <text>leń</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>bra</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>single</syllabic>
+          <text>w tym</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>kie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>się</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>dzy</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>re</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>kiej</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>łeś</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>single</syllabic>
+          <text>łzy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>by</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>single</syllabic>
+          <text>Ci</text>
+        </lyric>
+      </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind>dominant</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>begin</syllabic>
+          <text>o</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>bar</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>żeć</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>wy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>za</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>dlę</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>begin</syllabic>
+          <text>skła</text>
+        </lyric>
+      </note>
+    </measure>
+    <measure number="12">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind>major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <type>half</type>
+        <lyric number="1">
+          <syllabic>middle</syllabic>
+          <text>so</text>
+        </lyric>
+        <lyric number="2">
+          <syllabic>middle</syllabic>
+          <text>ło</text>
+        </lyric>
+        <lyric number="3">
+          <syllabic>begin</syllabic>
+          <text>żło</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>middle</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>le</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>ta</text>
+        </lyric>
+        <lyric number="7">
+          <syllabic>middle</syllabic>
+          <text>da</text>
+        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>quarter</type>
+        <lyric number="1">
+          <syllabic>end</syllabic>
+          <text>bie.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>gi.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="3">
+          <syllabic>end</syllabic>
+          <text>bie?</text>
+          <end-line/>
+        </lyric>
+        <lyric number="4">
+          <syllabic>end</syllabic>
+          <text>wasz.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>je.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>mi.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="7">
+          <syllabic>end</syllabic>
+          <text>my.</text>
+          <end-line/>
+        </lyric>
+      </note>
+    </measure>
+  </part>
+</score-partwise>

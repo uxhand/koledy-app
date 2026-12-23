@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
   <work>
@@ -40,22 +40,30 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>Mi</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>single</syllabic>
-          <text>Przed</text>
+          <text>Nad</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>Wiel</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>single</syllabic>
           <text>I</text>
         </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Dłu</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>Śpi</text>
+        </lyric>
       </note>
       <note>
         <pitch>
@@ -64,21 +72,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>middle</syllabic>
           <text>zer</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>single</syllabic>
           <text>Nim</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>kie</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>o</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>go</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>je</text>
         </lyric>
       </note>
       <note>
@@ -88,21 +104,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>na,</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
-          <text>a</text>
+          <text>A</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>zdzi</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>to</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>cze</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>szcze</text>
         </lyric>
       </note>
     </measure>
@@ -120,21 +144,29 @@
         </pitch>
         <duration>2</duration>
         <type>half</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>ci</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>nie</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>wie</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>mno</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>ka</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>sen</text>
         </lyric>
       </note>
       <note>
@@ -144,21 +176,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>cha,</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>li</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
-          <text>nie,</text>
+          <text>nie:</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>dzy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>li,</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>ne,</text>
         </lyric>
       </note>
     </measure>
@@ -176,22 +216,30 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>sta</text>
         </lyric>
-        <lyric number="2" placement="below">
-          <syllabic>single</syllabic>
-          <text>w</text>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>w lo</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>wszel</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>lu</text>
         </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>dłu</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>Dzie</text>
+        </lyric>
       </note>
       <note>
         <pitch>
@@ -200,21 +248,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>middle</syllabic>
           <text>jen</text>
         </lyric>
-        <lyric number="2" placement="below">
-          <syllabic>single</syllabic>
-          <text>locie</text>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>cie</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>kie</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>dzie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>go</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>cię</text>
         </lyric>
       </note>
       <note>
@@ -224,21 +280,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>ka</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>sta</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>stwo</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>u</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>wzdy</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>pro</text>
         </lyric>
       </note>
     </measure>
@@ -256,21 +320,29 @@
         </pitch>
         <duration>2</duration>
         <type>half</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>li</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>nę</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>rze</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>middle</syllabic>
           <text>bo</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>cha</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>mien</text>
         </lyric>
       </note>
       <note>
@@ -280,26 +352,40 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
-          <text>cha</text>
+          <text>cha,</text>
+          <end-line/>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>li</text>
+          <end-line/>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>nie,</text>
+          <end-line/>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
-          <text>dzy,</text>
+          <text>dzy</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>li,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>ne,</text>
+          <end-line/>
         </lyric>
       </note>
     </measure>
     <measure number="5">
-      <print new-system="yes" />
+      <print new-system="yes"/>
       <harmony>
         <root>
           <root-step>D</root-step>
@@ -313,21 +399,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
-          <text>peł</text>
+          <text>Peł</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>single</syllabic>
-          <text>i</text>
+          <text>I</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
-          <text>ca</text>
+          <text>Ca</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
-          <text>ra</text>
+          <text>Ra</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>aż</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>w ci</text>
         </lyric>
       </note>
       <note>
@@ -337,21 +431,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>na</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>po</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>ły</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>dzi</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>szy</text>
         </lyric>
       </note>
       <note>
@@ -361,21 +463,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>nie</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>chy</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>single</syllabic>
           <text>świat</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>o</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>bo</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>u</text>
         </lyric>
       </note>
     </measure>
@@ -394,21 +504,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>middle</syllabic>
           <text>bie</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>le</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>o</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>middle</syllabic>
           <text>glą</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>roz</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>bo</text>
         </lyric>
       </note>
       <note>
@@ -426,21 +544,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>skiej</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>ni</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>rzeź</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>dać</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>go</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>giej</text>
         </lyric>
       </note>
     </measure>
@@ -458,22 +584,30 @@
         </pitch>
         <duration>3</duration>
         <type>half</type>
-        <dot />
-        <lyric number="1" placement="below">
+        <dot/>
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>chwa</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>klę</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>wio</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>Pa</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>rza</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>strze</text>
         </lyric>
       </note>
     </measure>
@@ -491,22 +625,36 @@
         </pitch>
         <duration>3</duration>
         <type>half</type>
-        <dot />
-        <lyric number="1" placement="below">
+        <dot/>
+        <lyric number="1">
           <syllabic>end</syllabic>
-          <text>ły:</text>
+          <text>ły.</text>
+          <end-line/>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
-          <text>czą,</text>
+          <text>czą</text>
+          <end-line/>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>ny;</text>
+          <end-line/>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>na,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>ło,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>chy;</text>
+          <end-line/>
         </lyric>
       </note>
     </measure>
@@ -524,21 +672,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
-          <text>o</text>
+          <text>O</text>
         </lyric>
-        <lyric number="2" placement="below">
-          <syllabic>single</syllabic>
-          <text>z</text>
+        <lyric number="2">
+          <syllabic>begin</syllabic>
+          <text>Z wło</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>Mą</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
-          <text>peł</text>
+          <text>Peł</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>pie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>na</text>
         </lyric>
       </note>
       <note>
@@ -548,21 +704,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>to</text>
         </lyric>
-        <lyric number="2" placement="below">
-          <syllabic>single</syllabic>
-          <text>włosy</text>
+        <lyric number="2">
+          <syllabic>end</syllabic>
+          <text>sy</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>drość</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>ni</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>kło</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>li</text>
         </lyric>
       </note>
       <note>
@@ -572,21 +736,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>le</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>zło</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>Mą</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
-          <text>nat</text>
+          <text>na</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>za</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>cach</text>
         </lyric>
       </note>
     </measure>
@@ -604,21 +776,29 @@
         </pitch>
         <duration>2</duration>
         <type>half</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>middle</syllabic>
           <text>żą</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>ty</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>dro</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>middle</syllabic>
-          <text>chnie</text>
+          <text>tchnie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>war</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>bia</text>
         </lyric>
       </note>
       <note>
@@ -628,21 +808,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>cy,</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>mi,</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>ści,</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>nia,</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>te,</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>łych,</text>
         </lyric>
       </note>
     </measure>
@@ -660,21 +848,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
-          <text>przed</text>
+          <text>na</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
-          <text>skrzy</text>
+          <text>z skrzy</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>Świa</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
-          <text>peł</text>
+          <text>pew</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>nie</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>na</text>
         </lyric>
       </note>
       <note>
@@ -684,21 +880,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
-          <text>na</text>
+          <text>sian</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>dły</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
-          <text>tłość,</text>
+          <text>tłość</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>ni</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>bo</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>u</text>
         </lyric>
       </note>
       <note>
@@ -708,26 +912,34 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
-          <text>mi</text>
+          <text>ku</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>bia</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
-          <text>świat</text>
+          <text>Świa</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
-          <text>zdzi</text>
+          <text>zba</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>o</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>stach</text>
         </lyric>
       </note>
     </measure>
     <measure number="12">
-      <print new-system="yes" />
+      <print new-system="yes"/>
       <harmony>
         <root>
           <root-step>A</root-step>
@@ -741,21 +953,29 @@
         </pitch>
         <duration>2</duration>
         <type>half</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>śpią</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>ły</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
-          <text>ło</text>
+          <text>tło</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>middle</syllabic>
           <text>wie</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>twar</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>ma</text>
         </lyric>
       </note>
       <note>
@@ -765,21 +985,35 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>cy</text>
+          <end-line/>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
-          <text>mi</text>
+          <text>mi,</text>
+          <end-line/>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
-          <text>ści</text>
+          <text>ści,</text>
+          <end-line/>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>nia,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>te,</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>łych</text>
+          <end-line/>
         </lyric>
       </note>
     </measure>
@@ -798,21 +1032,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>single</syllabic>
-          <text>w</text>
-        </lyric>
-        <lyric number="2" placement="below">
-          <syllabic>single</syllabic>
-          <text>pod</text>
-        </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
-          <text>Bóg</text>
+          <text>W pro</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="2">
+          <syllabic>single</syllabic>
+          <text>Pod</text>
+        </lyric>
+        <lyric number="3">
           <syllabic>begin</syllabic>
-          <text>u</text>
+          <text>Bóg-</text>
+        </lyric>
+        <lyric number="4">
+          <syllabic>begin</syllabic>
+          <text>U</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Sło</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>mi</text>
         </lyric>
       </note>
       <note>
@@ -822,21 +1064,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
-          <syllabic>begin</syllabic>
-          <text>promie</text>
+        <lyric number="1">
+          <syllabic>middle</syllabic>
+          <text>mie</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>ma</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>Czło</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>middle</syllabic>
-          <text>pad</text>
+          <text>pa</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>wo</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>ga</text>
         </lyric>
       </note>
       <note>
@@ -846,21 +1096,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>niach</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>lo</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>wiek</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
-          <text>li</text>
+          <text>dli</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>Cia</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>ją</text>
         </lyric>
       </note>
     </measure>
@@ -878,21 +1136,29 @@
         </pitch>
         <duration>2</duration>
         <type>half</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>Je</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>middle</syllabic>
           <text>wa</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>single</syllabic>
           <text>tu</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>single</syllabic>
           <text>na</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>łem</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>single</syllabic>
+          <text>się</text>
         </lyric>
       </note>
       <note>
@@ -902,21 +1168,29 @@
         </pitch>
         <duration>1</duration>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>zus</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>ną</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>begin</syllabic>
           <text>wcie</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>begin</syllabic>
           <text>ko</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>się</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>begin</syllabic>
+          <text>u</text>
         </lyric>
       </note>
     </measure>
@@ -934,22 +1208,30 @@
         </pitch>
         <duration>3</duration>
         <type>half</type>
-        <dot />
-        <lyric number="1" placement="below">
+        <dot/>
+        <lyric number="1">
           <syllabic>begin</syllabic>
           <text>ma</text>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>begin</syllabic>
           <text>tę</text>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>middle</syllabic>
           <text>lo</text>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>middle</syllabic>
           <text>la</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>sta</text>
+        </lyric>
+        <lyric number="6">
+          <syllabic>middle</syllabic>
+          <text>śmie</text>
         </lyric>
       </note>
     </measure>
@@ -961,22 +1243,36 @@
         </pitch>
         <duration>3</duration>
         <type>half</type>
-        <dot />
-        <lyric number="1" placement="below">
+        <dot/>
+        <lyric number="1">
           <syllabic>end</syllabic>
           <text>ły.</text>
+          <end-line/>
         </lyric>
-        <lyric number="2" placement="below">
+        <lyric number="2">
           <syllabic>end</syllabic>
           <text>czą.</text>
+          <end-line/>
         </lyric>
-        <lyric number="3" placement="below">
+        <lyric number="3">
           <syllabic>end</syllabic>
           <text>ny.</text>
+          <end-line/>
         </lyric>
-        <lyric number="4" placement="below">
+        <lyric number="4">
           <syllabic>end</syllabic>
           <text>na.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>ło.</text>
+          <end-line/>
+        </lyric>
+        <lyric number="6">
+          <syllabic>end</syllabic>
+          <text>chy.</text>
+          <end-line/>
         </lyric>
       </note>
       <barline location="right">

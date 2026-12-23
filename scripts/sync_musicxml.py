@@ -5,6 +5,7 @@ The three original scores omit syllabic tags; word-break hints are used only
 when their letters exactly match those of the source phrase.
 """
 import json, re, sys, hashlib
+from bisect import bisect_left, bisect_right
 from pathlib import Path
 from fractions import Fraction
 from xml.etree import ElementTree as ET
@@ -47,7 +48,7 @@ def parse(path):
     tempo=next((float(s.get('tempo')) for s in doc.findall('.//sound') if s.get('tempo')),None)
     bpm=round(tempo/(1.5 if meter==[6,8] else 1)) if tempo else BPM.get(ident,90)
     verses=sorted({int(l.get('number','1')) for l in doc.findall('.//lyric')})
-    div=1; starts=[Fraction(0)]; events=[]; patterns=[]; forward=None; repeat=None
+    div=1; starts=[Fraction(0)]; events=[]; patterns=[]; forward=None; repeat=None; end_lines=set()
     for i,m in enumerate(measures):
         cur=Fraction(0); es=[]; owners=set()
         d=m.findtext('attributes/divisions')
@@ -58,6 +59,7 @@ def parse(path):
             elif e.tag=='note':
                 for l in e.findall('lyric'):
                     num=int(l.get('number','1'));owners.add(num)
+                    if l.find("end-line") is not None:end_lines.add((i,cur,num))
                     es.append((cur,1,(num,l.findtext('syllabic'),l.findtext('text',''))))
                 if e.find('chord') is None:cur+=Fraction(int(e.findtext('duration','0')),div)
             elif e.tag=='backup':cur-=Fraction(int(e.findtext('duration','0')),div)
@@ -110,6 +112,34 @@ def parse(path):
         for label,start,end in [('Zwrotka '+str(v),0,ref or n)]+([('Refren',ref,second or n)] if ref is not None else [])+([('Refren (powt.)',second,n)] if second is not None else []):
             line_text.append('#'+label)
             line_meta=[]
+            # Explicit MusicXML end-line marks are authoritative. Where a
+            # phrase begins inside a measure, retain its exact quarter-note
+            # start/end instead of rounding to the next bar.
+            timed=[(starts[j]+onset,typ,val,j,onset) for j in range(start,end)
+                   for onset,typ,val in current_events[j] if typ==0 or val[0]==wanted[j]]
+            sung=[(t,j,onset,val) for t,typ,val,j,onset in timed if typ==1]
+            if any((j,onset,val[0]) in end_lines for t,j,onset,val in sung):
+                assert sung and (sung[-1][1],sung[-1][2],sung[-1][3][0]) in end_lines, (path,v,label)
+                cuts=[starts[start]]
+                for i,(t,j,onset,val) in enumerate(sung[:-1]):
+                    if (j,onset,val[0]) in end_lines:
+                        cuts.append(sung[i+1][0])
+                cuts.append(starts[end])
+                assert all(a<b for a,b in zip(cuts,cuts[1:])),(path,v,cuts)
+                for a,b in zip(cuts,cuts[1:]):
+                    pieces=[];prev=None
+                    for t,typ,val,j,onset in timed:
+                        if not a<=t<b:continue
+                        if typ==0:pieces.append('['+val+']')
+                        else:
+                            _,syll,text=val
+                            if prev in ('single','end') and syll in ('single','begin'):pieces.append(' ')
+                            pieces.append(text.replace('_',' ').strip())
+                            prev=syll
+                    line_text.append(''.join(pieces).strip())
+                    line_meta.append([bisect_right(starts,a)-1,bisect_left(starts,b),float(a),float(b)])
+                block_meta.append({'verse':v,'lines':line_meta,'ref':label.startswith('Refren'),'optional':second is not None and start==second})
+                continue
             # Group readable phrases, holding each for the real duration of
             # its measures (including pickup and instrumental bars).
             a=start

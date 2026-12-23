@@ -38,3 +38,22 @@ for(const s of songs){
 }
 assert(maxPayload<65536,'TV message exceeds Ably limit: '+maxPayload);
 console.log('timeline checks:',checks,'; largest TV message ~',maxPayload,'bytes');
+// User-edited phrase boundaries and verse counts must survive catalogue regeneration.
+const byId=id=>songs.find(s=>s.id===id);
+const plain=s=>s.replace(/\[[^\]]+\]/g,'').trim();
+const verseLines=(s,v)=>{
+ let i=0,out=[];
+ for(const b of s.form){const lines=s.l.slice(i+1,i+1+b.lines.length);i+=b.lines.length+1;if(b.verse===v&&!b.optional)out.push(...lines.map(plain));}
+ return out;
+};
+for(const [id,count,width] of [['a-wczora-z-wieczora',8,4],['e',7,4],['medrcy-swiata',4,8],['k',6,4],['o-gwiazdo-betlejemska',4,8],['wesola-nowine',7,4],['z-narodzenia-pana',4,5]]){
+ const s=byId(id);assert.equal(s.verseNumbers.length,count,id);
+ for(const v of s.verseNumbers)assert.equal(verseLines(s,v).length,width,id+' verse '+v);
+}
+assert.deepEqual(verseLines(byId('g'),5),['Oto mu się wół i osioł kłaniają,','Trzej królowie podarunki oddają.','Chwała na wysokości,','Chwała na wysokości,','A pokój na ziemi.']);
+assert.equal(verseLines(byId('o-gwiazdo-betlejemska'),1)[4],'Zaprowadź do stajenki,');
+assert.equal(verseLines(byId('z-narodzenia-pana'),4)[4],'Tylko Go z całego serca miłujmy!');
+assert.deepEqual(Array.from(byId('d').measureStarts.slice(-3)),[45,48,51]);
+assert.equal(byId('o-gwiazdo-betlejemska').measureStarts[byId('o-gwiazdo-betlejemska').refStart],24);
+assert(songs.some(s=>s.form.some(b=>b.lines.some(([first,,start])=>start!==undefined&&start>s.measureStarts[first]))),'expected exact submeasure phrase boundary');
+console.log('manual lyric regression checks passed');

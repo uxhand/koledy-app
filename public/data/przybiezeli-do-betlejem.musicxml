@@ -54,10 +54,6 @@
           <syllabic>begin</syllabic>
           <text>Dzi</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>begin</syllabic>
-          <text>Któ</text>
-        </lyric>
         <lyric number="6">
           <syllabic>single</syllabic>
           <text>I</text>
@@ -65,6 +61,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>Po</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>O</text>
         </lyric>
       </note>
       <note>
@@ -90,10 +90,6 @@
           <syllabic>middle</syllabic>
           <text>wi</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>middle</syllabic>
-          <text>re</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>a</text>
@@ -101,6 +97,10 @@
         <lyric number="7">
           <syllabic>middle</syllabic>
           <text>zna</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>to</text>
         </lyric>
       </note>
       <note>
@@ -126,10 +126,6 @@
           <syllabic>end</syllabic>
           <text>li</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>end</syllabic>
-          <text>mu</text>
-        </lyric>
         <lyric number="6">
           <syllabic>middle</syllabic>
           <text>nie</text>
@@ -137,6 +133,10 @@
         <lyric number="7">
           <syllabic>end</syllabic>
           <text>li</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>mu</text>
         </lyric>
       </note>
       <note>
@@ -162,10 +162,6 @@
           <syllabic>single</syllabic>
           <text>się</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>single</syllabic>
-          <text>się</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>li</text>
@@ -173,6 +169,10 @@
         <lyric number="7">
           <syllabic>single</syllabic>
           <text>go</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>się</text>
         </lyric>
       </note>
     </measure>
@@ -200,10 +200,6 @@
           <syllabic>begin</syllabic>
           <text>na</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>single</syllabic>
-          <text>wół</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>gro</text>
@@ -211,6 +207,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>Me</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>wół</text>
         </lyric>
       </note>
       <note>
@@ -236,10 +236,6 @@
           <syllabic>middle</syllabic>
           <text>po</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>single</syllabic>
-          <text>i</text>
-        </lyric>
         <lyric number="6">
           <syllabic>middle</syllabic>
           <text>ma</text>
@@ -247,6 +243,10 @@
         <lyric number="7">
           <syllabic>middle</syllabic>
           <text>sy</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>i</text>
         </lyric>
       </note>
       <note>
@@ -272,10 +272,6 @@
           <syllabic>middle</syllabic>
           <text>wietrz</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>begin</syllabic>
-          <text>o</text>
-        </lyric>
         <lyric number="6">
           <syllabic>middle</syllabic>
           <text>da</text>
@@ -283,6 +279,10 @@
         <lyric number="7">
           <syllabic>middle</syllabic>
           <text>ja</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>o</text>
         </lyric>
       </note>
       <note>
@@ -308,10 +308,6 @@
           <syllabic>end</syllabic>
           <text>nej</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>end</syllabic>
-          <text>sioł</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>mi</text>
@@ -319,6 +315,10 @@
         <lyric number="7">
           <syllabic>end</syllabic>
           <text>szem</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>sioł</text>
         </lyric>
       </note>
     </measure>
@@ -352,10 +352,6 @@
           <syllabic>begin</syllabic>
           <text>mu</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>begin</syllabic>
-          <text>kła</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>pil</text>
@@ -363,6 +359,10 @@
         <lyric number="7">
           <syllabic>single</syllabic>
           <text>być</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>kła</text>
         </lyric>
       </note>
       <harmony>
@@ -394,10 +394,6 @@
           <syllabic>middle</syllabic>
           <text>zy</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>middle</syllabic>
-          <text>nia</text>
-        </lyric>
         <lyric number="6">
           <syllabic>middle</syllabic>
           <text>nu</text>
@@ -405,6 +401,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>pra</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>nia</text>
         </lyric>
       </note>
     </measure>
@@ -438,10 +438,6 @@
           <syllabic>end</syllabic>
           <text>ce</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>end</syllabic>
-          <text>ją</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>ją</text>
@@ -449,6 +445,11 @@
         <lyric number="7">
           <syllabic>end</syllabic>
           <text>wym</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>ją,</text>
+          <end-line/>
         </lyric>
       </note>
     </measure>
@@ -476,10 +477,6 @@
           <syllabic>single</syllabic>
           <text>I</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>single</syllabic>
-          <text>Trzej</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>Pan</text>
@@ -487,6 +484,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>Na</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>single</syllabic>
+          <text>Trzej</text>
         </lyric>
       </note>
       <note>
@@ -512,10 +513,6 @@
           <syllabic>begin</syllabic>
           <text>my</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>begin</syllabic>
-          <text>kró</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>na</text>
@@ -523,6 +520,10 @@
         <lyric number="7">
           <syllabic>middle</syllabic>
           <text>ro</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>kró</text>
         </lyric>
       </note>
       <note>
@@ -548,10 +549,6 @@
           <syllabic>middle</syllabic>
           <text>śle</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>middle</syllabic>
-          <text>lo</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>czy</text>
@@ -559,6 +556,10 @@
         <lyric number="7">
           <syllabic>middle</syllabic>
           <text>dzo</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>lo</text>
         </lyric>
       </note>
       <note>
@@ -584,10 +585,6 @@
           <syllabic>end</syllabic>
           <text>li</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>end</syllabic>
-          <text>wie</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>sta</text>
@@ -595,6 +592,10 @@
         <lyric number="7">
           <syllabic>end</syllabic>
           <text>nym</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>wie</text>
         </lyric>
       </note>
     </measure>
@@ -622,10 +623,6 @@
           <syllabic>single</syllabic>
           <text>co</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>begin</syllabic>
-          <text>po</text>
-        </lyric>
         <lyric number="6">
           <syllabic>single</syllabic>
           <text>wraz</text>
@@ -633,6 +630,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>dzi</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>po</text>
         </lyric>
       </note>
       <note>
@@ -658,10 +659,6 @@
           <syllabic>single</syllabic>
           <text>to</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>middle</syllabic>
-          <text>da</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>z Jó</text>
@@ -669,6 +666,10 @@
         <lyric number="7">
           <syllabic>end</syllabic>
           <text>siaj</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>da</text>
         </lyric>
       </note>
       <note>
@@ -694,10 +695,6 @@
           <syllabic>begin</syllabic>
           <text>bę</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>middle</syllabic>
-          <text>run</text>
-        </lyric>
         <lyric number="6">
           <syllabic>middle</syllabic>
           <text>ze</text>
@@ -705,6 +702,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>Pa</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>run</text>
         </lyric>
       </note>
       <note>
@@ -730,10 +731,6 @@
           <syllabic>end</syllabic>
           <text>dzie</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>end</syllabic>
-          <text>ki</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>fem</text>
@@ -741,6 +738,10 @@
         <lyric number="7">
           <syllabic>end</syllabic>
           <text>nem</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>ki</text>
         </lyric>
       </note>
     </measure>
@@ -774,10 +775,6 @@
           <syllabic>single</syllabic>
           <text>za</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>begin</syllabic>
-          <text>od</text>
-        </lyric>
         <lyric number="6">
           <syllabic>begin</syllabic>
           <text>pia</text>
@@ -785,6 +782,10 @@
         <lyric number="7">
           <syllabic>begin</syllabic>
           <text>ła</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>begin</syllabic>
+          <text>od</text>
         </lyric>
       </note>
       <harmony>
@@ -816,10 +817,6 @@
           <syllabic>begin</syllabic>
           <text>Dzie</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>middle</syllabic>
-          <text>da</text>
-        </lyric>
         <lyric number="6">
           <syllabic>middle</syllabic>
           <text>stu</text>
@@ -827,6 +824,10 @@
         <lyric number="7">
           <syllabic>middle</syllabic>
           <text>ska</text>
+        </lyric>
+        <lyric number="5">
+          <syllabic>middle</syllabic>
+          <text>da</text>
         </lyric>
       </note>
     </measure>
@@ -860,10 +861,6 @@
           <syllabic>end</syllabic>
           <text>cię</text>
         </lyric>
-        <lyric number="5">
-          <syllabic>end</syllabic>
-          <text>ją</text>
-        </lyric>
         <lyric number="6">
           <syllabic>end</syllabic>
           <text>ją</text>
@@ -872,11 +869,16 @@
           <syllabic>end</syllabic>
           <text>wym</text>
         </lyric>
+        <lyric number="5">
+          <syllabic>end</syllabic>
+          <text>ją.</text>
+          <end-line/>
+        </lyric>
       </note>
     </measure>
     <measure number="9">
       <barline location="left">
-        <repeat direction="forward" />
+        <repeat direction="forward"/>
       </barline>
       <harmony>
         <root>
@@ -973,7 +975,8 @@
         <type>eighth</type>
         <lyric number="1">
           <syllabic>end</syllabic>
-          <text>ści</text>
+          <text>ści,</text>
+          <end-line/>
         </lyric>
       </note>
     </measure>
@@ -1073,7 +1076,8 @@
         <type>eighth</type>
         <lyric number="1">
           <syllabic>end</syllabic>
-          <text>ści</text>
+          <text>ści,</text>
+          <end-line/>
         </lyric>
       </note>
     </measure>
@@ -1135,7 +1139,7 @@
         </lyric>
       </note>
       <note>
-        <rest />
+        <rest/>
         <duration>2</duration>
         <type>quarter</type>
       </note>
@@ -1194,16 +1198,17 @@
         <type>quarter</type>
         <lyric number="1">
           <syllabic>end</syllabic>
-          <text>mi</text>
+          <text>mi.</text>
+          <end-line/>
         </lyric>
       </note>
       <note>
-        <rest />
+        <rest/>
         <duration>2</duration>
         <type>quarter</type>
       </note>
       <barline location="right">
-        <repeat direction="backward" />
+        <repeat direction="backward"/>
       </barline>
     </measure>
   </part>
