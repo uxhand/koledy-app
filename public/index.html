@@ -305,21 +305,21 @@ function standalone(){return navigator.standalone===true||window.matchMedia('(di
 function dismissed(){try{return Date.now()-Number(localStorage.getItem(key)||0)<7*86400000}catch(e){return false}}
 function close(remember){if(remember){try{localStorage.setItem(key,String(Date.now()))}catch(e){}}if(modal){modal.remove();modal=null}}
 function show(){
-if(!mobile||standalone()||dismissed()||modal||!document.documentElement.classList.contains('start-screen')||document.documentElement.classList.contains('pair-confirm-screen')||location.hash||(!ios&&!deferred))return;
+if(!mobile||standalone()||dismissed()||modal||!document.documentElement.classList.contains('start-screen')||document.documentElement.classList.contains('pair-confirm-screen')||location.hash)return;
 modal=document.createElement('div');modal.className='pwa-overlay';
 modal.innerHTML='<section class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="pwa-title"><button type="button" class="pwa-close" aria-label="Zamknij">×</button><img src="/pwa-icon.svg" alt="" width="80" height="80"><h2 id="pwa-title">Zainstaluj seeng.app</h2><p>Patrz i śpiewaj.</p><p>Dodaj aplikację do ekranu głównego i korzystaj z niej bez paska przeglądarki.</p><div class="pwa-action"></div><button type="button" class="pwa-later">Może później</button></section>';
 document.body.appendChild(modal);
 modal.querySelector('.pwa-close').onclick=modal.querySelector('.pwa-later').onclick=function(){close(true)};
 var action=modal.querySelector('.pwa-action');
 if(deferred){var b=document.createElement('button');b.className='pwa-install';b.textContent='Zainstaluj aplikację';action.appendChild(b);b.onclick=async function(){var prompt=deferred;deferred=null;try{await prompt.prompt();var choice=await prompt.userChoice;close(choice.outcome!=='accepted')}catch(e){close(true)}}}
-else{action.textContent='W Safari naciśnij Udostępnij, wybierz „Do ekranu początkowego”, a następnie „Dodaj”. Jeśli widzisz opcję „Otwórz jako aplikację internetową”, włącz ją.'}
+else{var b=document.createElement('button');b.type='button';b.className='pwa-install';b.textContent='Zainstaluj aplikację';action.appendChild(b);b.onclick=async function(){if(deferred){var prompt=deferred;deferred=null;try{await prompt.prompt();var choice=await prompt.userChoice;close(choice.outcome!=='accepted');return}catch(e){}}var hint=document.createElement('p');hint.textContent=ios?'W Safari naciśnij Udostępnij, wybierz „Do ekranu początkowego”, włącz „Otwórz jako aplikację internetową”, jeśli dostępne, i naciśnij „Dodaj”.':'Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Jeśli tej opcji nie ma, otwórz seeng.app w Chrome.';action.replaceChildren(hint)}}
 modal.querySelector('.pwa-close').focus();
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(show,2000)}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;schedule()});
 window.addEventListener('appinstalled',function(){deferred=null;close(false)});
 document.addEventListener('keydown',function(e){if(modal&&e.key==='Escape')close(true)});
-window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobile)navigator.serviceWorker.register('/sw.js').catch(function(){});if(ios)schedule()});
+window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobile)navigator.serviceWorker.register('/sw.js').catch(function(){});if(mobile)schedule()});
 })();
 </script>
 </head>
