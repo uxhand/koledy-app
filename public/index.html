@@ -355,7 +355,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-2"></script>
-<script src="/data/backing/scores.js?v=1"></script><script src="/data/backing/engine.js?v=2"></script>
+<script src="/data/backing/scores.js?v=1"></script><script src="/data/backing/engine.js?v=3"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -1201,9 +1201,8 @@ const v4Tracks=[
   ["melody","Melodia",["Flet","Fortepian","Skrzypce","Obój"],80,true],
   ["chords","Akordy",["Rhodes","Fortepian","Gitara","Organy","Smyczki"],65,true],
   ["bass","Bas",["Kontrabas","Gitara basowa","Synth Bass"],75,true],
-  ["guitarArp","Gitara",["Gitara"],55,false],
-  ["harpArp","Harfa",["Harfa"],55,false]
-].map(([id,name,options,volume,enabled])=>({id,name,options,volume,instrument:options[0],enabled,arpeggio:id==="guitarArp"||id==="harpArp"}));
+  ["arpeggio","Arpeggio",["Gitara","Harfa"],55,true]
+].map(([id,name,options,volume,enabled])=>({id,name,options,volume,instrument:options[0],enabled,arpeggio:id==="arpeggio"}));
 function addPlaybackModes(card){
   const tabs=el("div","v4-tabs"),buttons=new Map(),panels=new Map();
   tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Tryb odtwarzania");
@@ -1242,7 +1241,7 @@ function addPlaybackModes(card){
       for(const name of track.options){const option=el("option",null,name);option.value=name;select.append(option)}
       select.value=track.instrument;select.setAttribute("aria-label",track.name);select.onchange=()=>{track.instrument=select.value;if(v4Tab==="backing")resetBackingRoute()};
       row.append(select);
-    }else if(track.arpeggio)row.append(el("span","v4-note v4-arp-caption",beats===3?"Arpeggio · ćwierćnuty":"Arpeggio · ósemki"));
+    }
     const level=el("div","v4-track-row"),range=el("input"),value=el("span",null,track.volume+"%");
     range.type="range";range.min=0;range.max=100;range.value=track.volume;range.setAttribute("aria-label","Głośność: "+track.name);
     range.oninput=()=>{track.volume=Number(range.value);value.textContent=track.volume+"%";Backing.updateTrack(track)};

@@ -27,12 +27,12 @@ for(const song of [g,f]){
   const t=ctx.buildScoreTimeline(song,b=>b.ref&&repeat?2:1),plan=B.planEvents(score,t,B.playbackMeter(song));
   assert(plan.length>0);
   assert(plan.every(e=>e.end>e.start&&e.end<=t.duration+1e-7));
-  assert(plan.every(e=>["melody","chords","bass","guitarArp","harpArp"].includes(e.track)));
+  assert(plan.every(e=>["melody","chords","bass","arpeggio"].includes(e.track)));
   assert(plan.every(e=>!t.boundaries.some(b=>e.start<b-1e-7&&e.end>b+1e-7)));
-  const guitar=plan.filter(e=>e.track==="guitarArp"),harp=plan.filter(e=>e.track==="harpArp");
-  assert(guitar.length>0&&guitar.length===harp.length);
-  assert(guitar.every((e,i)=>e.start===harp[i].start&&e.end===harp[i].end&&e.note===harp[i].note));
-  assert(guitar.every(e=>score.tracks.chords.some(c=>c[2]===e.note)));
+  const arpeggio=plan.filter(e=>e.track==="arpeggio");
+  assert(arpeggio.length>0);
+  assert(arpeggio.every(e=>score.tracks.chords.some(c=>c[2]===e.note)));
+  assert.equal(new Set(arpeggio.map(e=>[e.start,e.end,e.note].join(":"))).size,arpeggio.length,"no doubled arpeggio events");
 
   const count=plan.filter(e=>e.track==="melody").length;
   assert(count>score.tracks.melody.length);
@@ -48,11 +48,21 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  createBufferSource(){let s={playbackRate:param(),connect(){},disconnect(){},start(t){this.startTime=t;created.push(this)},stop(t){this.stopTime=t}};return s}};
 (async()=>{
  await B.initBank(audio);assert.equal(B.state(),"ready");
- const tracks=[{id:"melody",instrument:"Flet",enabled:true,volume:80},{id:"chords",instrument:"Smyczki",enabled:true,volume:65},{id:"bass",instrument:"Kontrabas",enabled:true,volume:75},{id:"guitarArp",instrument:"Gitara",enabled:true,volume:55},{id:"harpArp",instrument:"Harfa",enabled:false,volume:55}];
+ const html=fs.readFileSync(path.join(__dirname,"../public/index.html"),"utf8");
+ const tracks=vm.runInNewContext(html.match(/const v4Tracks=([\s\S]*?);/)[1]);
+ assert.equal(tracks.length,4);
+ const arp=tracks.find(t=>t.id==="arpeggio");
+ assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Harfa"]);
  const timeline=ctx.buildScoreTimeline(g,b=>1),options={context:audio,song:g,timeline,tracks,output:{},position:0,limit:timeline.boundaries[0],tempo:g.bpm/60,transpose:0};
  B.schedule(options);const initial=created.length;assert(initial>0);
  B.schedule(options);assert.equal(created.length,initial,"no double-scheduling");
- tracks[4].enabled=true;B.updateTrack(tracks[4]);B.schedule(options);assert.equal(created.length,initial+1,"harp can be added independently");
+ const guitarSources=created.slice();
+ arp.instrument="Harfa";B.reset();B.schedule(options);
+ assert.equal(created.length,2*initial,"switching instrument keeps the same event count");
+ assert(created.slice(initial).some((src,i)=>src.buffer!==guitarSources[i].buffer),"harp uses different samples");
+ arp.enabled=false;B.reset();const beforeMute=created.length;B.schedule(options);
+ assert(created.length-beforeMute<initial,"muting arpeggio removes its notes");
+ arp.enabled=true;
 
  B.reset();B.schedule({...options,transpose:2});assert(created.length>initial);
  const before=created.length;B.schedule({...options,position:options.limit});assert.equal(created.length,before,"no sound past the interlude boundary");

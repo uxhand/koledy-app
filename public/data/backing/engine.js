@@ -2,7 +2,7 @@
    Source positions and repeat structure come from the same timeline as lyrics. */
 (function(root){
   "use strict";
-  const names=["melody","chords","bass","guitarArp","harpArp"],levels={melody:.34,chords:.18,bass:.30,guitarArp:.23,harpArp:.23};
+  const names=["melody","chords","bass","arpeggio"],levels={melody:.34,chords:.18,bass:.30,arpeggio:.23};
   let bank=null,loading=null,state="idle",audioContext=null;
   let plan=null,source=null,layout=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
   function scoreFor(song){
@@ -47,7 +47,7 @@
       }else spans.push({start:l.start,end:l.end,sourceStart:l.sourceStart,sourceEnd:l.sourceEnd,verse:l.verse});
     }
     const arp=arpeggioEvents(score.tracks.chords,meter);
-    const parts={...score.tracks,guitarArp:arp,harpArp:arp};
+    const parts={...score.tracks,arpeggio:arp};
     const result=[];
     for(const span of spans)for(const track of names)for(const [start,end,note] of parts[track]||[]){
       const from=Math.max(start,span.sourceStart),to=Math.min(end,span.sourceEnd);
