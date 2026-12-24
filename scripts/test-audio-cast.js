@@ -52,7 +52,8 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  const button=element(),audio=Object.assign(element(),{srcObject:null,paused:true,play(){this.paused=false;this.handlers.playing();return Promise.resolve()},pause(){this.paused=true;this.handlers.pause?.()}});
  const receiver=A.createReceiver({ticket:"screen",button,audio});
  sender.start();await until(()=>castId);assert.equal(state,"pending");assert.equal(local.gain.value,1,"phone remains audible until receiver confirms");assert.equal(silence[0].offset.value,0);assert(silence[0].started);
- receiver.observe(castId);assert.equal(button.style.display,"block");button.onclick();
+ receiver.observe(castId);assert.equal(button.style.display,"block");
+ // A TV that allows autoplay connects and plays without any button press.
  await until(()=>state==="active");assert.equal(local.gain.value,0);assert.equal(audio.paused,false);assert.equal(button.style.display,"none");
  sender.start();assert.equal(state,"idle");assert.equal(castId,"");assert.equal(local.gain.value,1,"turning off TV restores phone immediately");
  receiver.observe("");assert.equal(audio.srcObject,null);
@@ -60,7 +61,7 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  sender.start();await until(()=>castId);
  let blockedOnce=true;
  audio.play=function(){if(blockedOnce){blockedOnce=false;return Promise.reject(Error("NotAllowedError"))}this.paused=false;this.handlers.playing();return Promise.resolve()};
- receiver.observe(castId);button.onclick();
+ receiver.observe(castId);
  await until(()=>button.textContent==="Odtwórz dźwięk"&&!button.disabled);
  await until(()=>message.includes("blokuje automatyczne"));
  assert.equal(local.gain.value,1,"no mute during autoplay block");
@@ -75,7 +76,27 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  window.RTCPeerConnection=undefined;receiver.observe(castId);await until(()=>state==="error");
  assert.match(message,/nie obsługuje/);assert.equal(local.gain.value,1);receiver.observe("");
  window.RTCPeerConnection=Peer;
- console.log("Audio cast: local route, confirmation, actual audio element play, cancellation and unsupported-TV fallback (mock WebRTC) passed");
+ // Test the controller’s production pairing flow, not only the WebRTC helper.
+ const html=read("public/index.html");
+ const connectCode=html.slice(html.indexOf("async function connect(code,withoutTV=false)"),html.indexOf("let savedRoom=room;"));
+ async function testPairing(withoutTV,failAttach=false){
+   let attached=false,starts=0;
+   const status={},elementStub={hidden:true};
+   const c=vm.createContext({
+     ch:null,connected:false,activeTicket:"",sessionWithoutTV:false,room:"",parsePilotTicket:x=>x,
+     AblyPubSub:{createClient(){return {channels:{get(){return {async attach(){if(failAttach)throw Error("attach failed");attached=true}}}},connection:{on(){}}}}},
+     document:{getElementById:()=>status,querySelector:()=>elementStub,documentElement:{classList:{remove(){}}}},
+     sessionStorage:{setItem(){},removeItem(){}},location:{hash:""},history:{},
+     paintPreviewControls(){},syncPreviewTextScale(){},renderTV(){},renderPilot(){},pushTV(){},setInterval(){},console:{error(){}},
+     tvCast:{state:()=>"idle",start(){assert(attached);assert.equal(c.activeTicket,"room.pilot");assert.equal(c.sessionWithoutTV,false);starts++}}
+   });
+   vm.runInContext(connectCode,c);
+   await c.connect("room.pilot",withoutTV);
+   assert.equal(starts,withoutTV||failAttach?0:1);
+   if(!failAttach){await c.connect("room.pilot",withoutTV);assert.equal(starts,withoutTV?0:1,"do not restart after manual cancellation");}
+ }
+ await testPairing(false);await testPairing(true);await testPairing(false,true);
+ console.log("Audio cast: automatic pairing and TV playback, autoplay confirmation, local-only session, cancellation and unsupported-TV fallback (mock WebRTC) passed");
  // Verify the real API's role checks with an in-memory Ably replacement.
  const channels=new Map();
  const createHttpClient=()=>({channels:{get(name){

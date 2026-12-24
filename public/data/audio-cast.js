@@ -1,4 +1,4 @@
-/* Optional audio-only WebRTC link. STUN discovers available network paths;
+/* Automatic audio-only WebRTC link. STUN discovers available network paths;
    audio remains peer-to-peer. No microphone, camera, TURN or audio uploads.
    Keep the phone's local output until the TV confirms play.
    ES5 syntax is intentional: legacy TV browsers must still render the lyrics. */
@@ -104,7 +104,7 @@
         return apply.then(function(){
           if(attempt!==a)return;
           if(!a.active){
-            var hint=d.progress==="autoplay"?"TV blokuje automatyczne odtwarzanie. Kliknij „Odtwórz dźwięk” na TV.":linked(a.pc)?"Połączenie zestawione. Czekam na odtwarzanie na TV…":d.answer||d.progress==="connecting"?"TV potwierdził. Łączenie urządzeń…":"Potwierdź odtwarzanie przyciskiem na ekranie TV.";
+            var hint=d.progress==="autoplay"?"TV blokuje automatyczne odtwarzanie. Kliknij „Odtwórz dźwięk” na TV.":linked(a.pc)?"Połączenie zestawione. Czekam na odtwarzanie na TV…":d.answer||d.progress==="connecting"?"TV potwierdził. Łączenie urządzeń…":"Automatyczne łączenie dźwięku z TV…";
             if(hint!==message)paint("pending",hint);
           }
           confirm(a);if(!a.active)a.poll=setTimeout(function(){check(a)},1000);
@@ -136,7 +136,7 @@
         a.deadline=setTimeout(function(){fail(a,errorText(a.answer&&!linked(a.pc)?"ice-failed":"timeout"))},65000);
         a.pc.createOffer().then(function(offer){if(attempt!==a)throw Error("Cancelled");return a.pc.setLocalDescription(offer)})
           .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",a.ticket,a.id,"offer",sdp).catch(function(){throw diagnostic("signal-error")})})
-          .then(function(){if(attempt!==a)return;setRequest(a.id);paint("pending","Potwierdź odtwarzanie przyciskiem na ekranie TV.");check(a)})
+          .then(function(){if(attempt!==a)return;setRequest(a.id);paint("pending","Automatyczne łączenie dźwięku z TV…");check(a)})
           .catch(function(e){fail(a,errorText(e&&e.castCode||"offer-error"))});
       }catch(e){fail(a)}
     }
@@ -173,7 +173,9 @@
       if(attempt!==a||!audio.srcObject||!linked(a.pc))return;
       function blocked(){
         if(attempt!==a)return;
+        if(a.playing&&!audio.paused)return;
         a.playing=false;show("Odtwórz dźwięk",false);progress(a,"autoplay");
+        try{button.focus()}catch(e){}
       }
       try{
         audio.muted=false;audio.volume=1;
@@ -216,14 +218,15 @@
           .then(function(){if(attempt===a){a.answerSent=true;tryPlay(a);ready(a)}}).catch(function(e){fail(a,e&&e.castCode||"answer-error")});
       }catch(e){fail(a,"failed")}
     }
-    button.onclick=function(){var a=attempt;if(!a||button.disabled)return;if(a.pc)play(a);else connect(a)};
+    button.onclick=function(){var a=attempt;if(!a||button.disabled)return;play(a)};
     function observe(id){
       id=typeof id==="string"&&/^[a-f0-9]{32}$/.test(id)?id:"";
       if(id===currentId)return;
       dispose();currentId=id;if(!id)return;
       if(!support()||!("srcObject" in audio)){show("TV nie obsługuje przesyłania dźwięku",true);report(id,"unsupported");return}
-      attempt={id:id};show("Włącz dźwięk TV",false);
-      try{button.focus()}catch(e){}
+      // The signed TV session starts negotiation automatically. Only a browser
+      // autoplay restriction should require a press on the TV.
+      attempt={id:id};connect(attempt);
     }
     return {observe:observe,stop:function(){currentId="";dispose()}};
   }
