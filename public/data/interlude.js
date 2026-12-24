@@ -36,7 +36,7 @@
   }
   function paint(overlay,remaining,pulseAt,period,now,options){
     options=options||{};
-    var isIntro=options.kind==="intro",isCount=options.kind==="countIn",total=isIntro?1:isCount?2:4;
+    var isIntro=options.kind==="intro",isCount=options.kind==="countIn",total=isIntro?1:isCount?2:options.totalBars===2?2:4;
     var meter=typeof options.meter==="string"&&/^\d{1,2}\/\d{1,2}$/.test(options.meter)?options.meter:"";
     var view=overlay.__interludeView;
     if(!view||view.title.parentNode!==overlay||view.total!==total||view.kind!==options.kind){
@@ -72,7 +72,7 @@
   }
   // Both screens use the same local animation clock, independent of network polling.
   function clock(d,now){
-    var isIntro=d.introActive===true,isCount=d.countIn>0,total=isIntro?1:isCount?2:4;
+    var isIntro=d.introActive===true,isCount=d.countIn>0,total=isIntro?1:isCount?2:d.interludeTotalBars===2?2:4;
     var sent=typeof d.interludeAt==="number"&&isFinite(d.interludeAt)?d.interludeAt:now;
     var skew=now-sent,at=skew>=-1000&&skew<=5000?sent:now;
     var bpm=typeof d.bpm==="number"&&d.bpm>=20&&d.bpm<=200?d.bpm:90;
@@ -82,10 +82,11 @@
     var pulse=typeof d.interludePulseAt==="number"&&isFinite(d.interludePulseAt)?d.interludePulseAt+(at-sent):now;
     var firstPulse=typeof d.introPulseStartAt==="number"&&isFinite(d.introPulseStartAt)?d.introPulseStartAt+(at-sent):pulse;
     var remaining=isIntro?1:typeof d.interludeRemainingBars==="number"&&isFinite(d.interludeRemainingBars)?d.interludeRemainingBars:isCount?d.countIn:d.interlude;
-    return {remaining:Math.max(0,Math.min(total,remaining)),at:at,barMs:barMs,pulseAt:pulse,period:period,options:{kind:isIntro?"intro":isCount?"countIn":"interlude",meter:d.meter,beatCount:beats,running:d.introRunning===true,pulseStartAt:firstPulse}};
+    return {remaining:Math.max(0,Math.min(total,remaining)),at:at,barMs:barMs,pulseAt:pulse,period:period,options:{kind:isIntro?"intro":isCount?"countIn":"interlude",meter:d.meter,totalBars:total,beatCount:beats,running:d.introRunning===true,pulseStartAt:firstPulse}};
   }
   function paintClock(overlay,c,now){
     paint(overlay,c.remaining-Math.max(0,now-c.at)/c.barMs,c.pulseAt,c.period,now,c.options);
   }
   root.InterludeView={align:align,clearLayout:clearLayout,barsLeft:barsLeft,paint:paint,clock:clock,paintClock:paintClock};
 })(window);
+

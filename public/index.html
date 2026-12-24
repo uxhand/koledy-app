@@ -314,7 +314,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=22"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=23"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -704,11 +704,17 @@ function tap(){
 
 /* przewijanie */
 let scoreBeats=0;
-let interludeEnabled=true,interludeRemaining=0,interludeDone=new Set();
+let interludeEnabled=true,interludeRemaining=0,interludeTotalBars=4,interludeDone=new Set();
+function interludeBarsForMode(mode){return mode==="backing"?2:4}
+function paintInterludeButton(){
+  if(!ui.interlude)return;
+  ui.interlude.textContent=I18n.text("Przygrywka między zwrotkami · "+interludeBarsForMode(v4Tab)+" takty");
+  ui.interlude.setAttribute("aria-pressed",String(interludeEnabled));
+}
 function paintInterlude(){
   const now=Date.now();
   ov.className="ov s interlude";
-  InterludeView.paint(ov,interludeRemaining/beatLength(),metroPulseAt||now,metroPulsePeriod||60000/bpm,now,{meter:displayedMeter()});
+  InterludeView.paint(ov,interludeRemaining/beatLength(),metroPulseAt||now,metroPulsePeriod||60000/bpm,now,{meter:displayedMeter(),totalBars:interludeTotalBars});
   apply();
 }
 function tick(ts){
@@ -725,8 +731,10 @@ function tick(ts){
     const boundary=timeline.boundaries.find(n=>!interludeDone.has(n)&&scoreBeats<n&&scoreBeats+delta>=n);
     if(boundary!==undefined){
       interludeDone.add(boundary);
-      // Hold the score on the first beat of the upcoming verse for exactly four measures.
-      interludeRemaining=Math.max(.000001,4*beatLength()-(scoreBeats+delta-boundary));
+      // Keep the length of an already-started interlude stable if the
+      // mode changes. The next one uses the newly selected mode.
+      interludeTotalBars=interludeBarsForMode(v4Tab);
+      interludeRemaining=Math.max(.000001,interludeTotalBars*beatLength()-(scoreBeats+delta-boundary));
       scoreBeats=boundary;
       paintInterlude();raf=requestAnimationFrame(tick);return;
     }
@@ -837,7 +845,7 @@ function toggleBackingClick(){
 function setPlaybackMode(mode){
   if(mode===v4Tab||!["click","backing"].includes(mode))return;
   const wasAudible=shouldPlayClick(v4Tab,audioEnabled,false);
-  v4Tab=mode;cancelBackingStart();
+  v4Tab=mode;cancelBackingStart();paintInterludeButton();
   if(mode==="backing")prepareBacking();
   resetBackingRoute();
   if(wasAudible!==shouldPlayClick(mode,audioEnabled,false))resetRegularClickRoute();
@@ -1319,7 +1327,7 @@ function renderPilot(){
   pm.append(mi,pl);st.append(bv,pm);
   tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
-  const interludeBtn=btn("Przygrywka między zwrotkami · 4 takty","interlude-btn",()=>{interludeEnabled=!interludeEnabled;if(playing&&v4Tab==="backing")resetBackingRoute();interludeBtn.setAttribute("aria-pressed",String(interludeEnabled))});interludeBtn.setAttribute("aria-pressed",String(interludeEnabled));c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
+  const interludeBtn=btn("","interlude-btn",()=>{interludeEnabled=!interludeEnabled;if(playing&&v4Tab==="backing")resetBackingRoute();paintInterludeButton()});ui.interlude=interludeBtn;paintInterludeButton();c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
   addPlaybackModes(c2);
 
   const c3=el("div","card key-card"),h3=el("div","hd key-meter"),kv=el("div","key-info"),mv=el("div","meter-info");
@@ -1404,13 +1412,13 @@ function pushTV(force){
   const position=timelinePosition(K.find(s=>s.id===cur),timeline,scoreBeats);
   const now=Date.now(),inInterlude=playing&&interludeRemaining>0,inCount=counting,inIntro=showIntroPanel(),showCountdown=inInterlude||inCount||inIntro;
   const remainingBars=inCount?countInRemaining(now):inInterlude?interludeRemaining/beatLength():0;
-  const interlude=inInterlude?InterludeView.barsLeft(remainingBars):0,countIn=inCount?InterludeView.barsLeft(remainingBars,2):0;
-  const meter=displayedMeter(),overlayText=inIntro?"♫ Wstęp muzyczny aktywny":inCount?"♫ Nabicie "+meter+" · "+countIn+" / 2 takty":inInterlude?"♫ Przygrywka "+meter+" · "+interlude+" / 4 takty":ov.textContent;
+  const interlude=inInterlude?InterludeView.barsLeft(remainingBars,interludeTotalBars):0,countIn=inCount?InterludeView.barsLeft(remainingBars,2):0;
+  const meter=displayedMeter(),overlayText=inIntro?"♫ Wstęp muzyczny aktywny":inCount?"♫ Nabicie "+meter+" · "+countIn+" / 2 takty":inInterlude?"♫ Przygrywka "+meter+" · "+interlude+" / "+interludeTotalBars+" takty":ov.textContent;
   const m=JSON.stringify([tvTextScale,position.measure,position.verse,yy,overlayText,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,inIntro,inIntro&&held,Math.floor(scoreBeats),playing?musicalLine():selectedStart,showCountdown?metroPulseAt:0,inCount?countInAnchor?.at:0]);
   if(!force&&h===lastH&&m===lastM)return;
   const msg={tvTextScale:sessionWithoutTV?1:tvTextScale,interlude,countIn,introActive:inIntro,introRunning:inIntro&&held&&metroPulseAt>0,meter,hideChords:hideTVChords,y:yy,o:overlayText,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:showCountdown?-1:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(showCountdown){
-    msg.interludeNextLine=musicalLine();msg.interludeRemainingBars=remainingBars;
+    msg.interludeNextLine=musicalLine();msg.interludeRemainingBars=remainingBars;msg.interludeTotalBars=inInterlude?interludeTotalBars:inCount?2:1;
     msg.interludeAt=inCount&&countInAnchor&&remainingBars>=2&&now<countInAnchor.at?countInAnchor.at:now;
     msg.interludeBarMs=inCount&&countInAnchor?countInAnchor.barMs:barDurationMs();
     msg.interludePulseAt=metroPulseAt||(inCount?countInAnchor?.at||now:now);msg.interludePulsePeriod=metroPulsePeriod||60000/bpm;
