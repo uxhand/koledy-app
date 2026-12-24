@@ -29,3 +29,22 @@ function timelinePosition(song,timeline,time) {
   while(measure+1<line.last&&song.measureStarts[measure+1]<=sourceTime)measure++;
   return {verse:line.verse,measure};
 }
+
+
+// A read-ahead cue is strictly a visual concern. The score position, audio,
+// measure highlight and repeat/interlude clock continue to use actual time.
+function lyricCue(timeline, position, bpm, beats, stopAt=Infinity) {
+  const current=timelineIndex(timeline,position);
+  const line=timeline.lines[current],next=timeline.lines[current+1];
+  const result={current,active:current,next:-1,nextAt:null,speed:Math.max(1,bpm)/60*(beats===6?1.5:1)};
+  if(!line||!next||!Number.isFinite(position)||position>=timeline.duration)return result;
+  // Never look through a pending interlude; it has its own countdown.
+  if(next.start>=stopAt-1e-7)return result;
+  const seconds=Math.max(.55,Math.min(.95,60/Math.max(1,bpm)));
+  // A short pickup/phrase must stay active for at least half its duration.
+  const advance=Math.min(seconds*result.speed,Math.max(0,(line.end-line.start)*.5));
+  const nextAt=next.start-advance;
+  if(position>=nextAt-1e-7)result.active=current+1;
+  else {result.next=current+1;result.nextAt=nextAt;}
+  return result;
+}

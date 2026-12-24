@@ -28,11 +28,25 @@
     "Zmniejsz tekst na TV i telefonie":"Decrease TV and phone text size","Powiększ tekst na TV i telefonie":"Increase TV and phone text size",
     "Przywróć domyślną wielkość tekstu":"Reset text size","Przywróć 100%":"Reset to 100%","Podgląd nut":"Sheet music preview",
     "Nabicie":"Count-in","Wstęp":"Intro","Przygrywka":"Interlude","REF x2":"Chorus ×2","Podwójny refren":"Repeat chorus",
-    "Ta kolęda nie ma refrenu":"This song has no chorus","Przygrywka między zwrotkami · 4 takty":"4-bar interlude between verses",
+    "Ta kolęda nie ma refrenu":"This song has no chorus","Przygrywka między zwrotkami · 4 takty":"4-bar interlude between verses","Przygrywka między zwrotkami · 2 takty":"2-bar interlude between verses",
     "♫ Wstęp muzyczny":"♫ Musical intro","♫ Wstęp muzyczny aktywny":"♫ Musical intro active","Wstęp muzyczny: metronom bez uruchamiania tekstu i nut":"Musical intro: metronome only, lyrics and music wait",
     "Wstęp muzyczny – metronom bez uruchamiania tekstu i nut":"Musical intro – metronome only, lyrics and music wait",
     "Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.":"Musical intro: Start runs the metronome while lyrics and music wait. Press Intro again to begin singing.",
     "Podział miary":"Beat subdivision","Ósemki":"Eighth notes","Ćwierćnuty z kropką":"Dotted quarters","Ćwierćnuta":"Quarter note","Triola":"Triplet",
+    "Brak podkładu dla tej kolędy.":"No backing track for this song.",
+    "Ładowanie dźwięków instrumentów…":"Loading instrument sounds…",
+    "Nie udało się załadować dźwięków. Dotknij Start, aby spróbować ponownie.":"Could not load instrument sounds. Tap Start to try again.",
+    "Dźwięk jest niedostępny w tej przeglądarce.":"Audio is unavailable in this browser.",
+    "Podkład testowy · melodia, akordy i bas z zapisu.":"Demo backing · melody, chords and bass from the score.",
+    "Brak partii":"No part",
+    "Włącz lub wycisz: Click":"Enable or mute click","Głośność: Click":"Click volume",
+    "Harfa":"Harp","Smyczki":"Strings","Arpeggio · ćwierćnuty":"Arpeggio · quarter notes","Arpeggio · ósemki":"Arpeggio · eighth notes",
+    "Podkład":"Backing track","Tryb odtwarzania":"Playback mode","Dźwięk":"Sound",
+    "Brak podkładu audio. Nabicie i tekst działają; mikser jest w przygotowaniu.":"No backing audio yet. Count-in and lyrics are available; the mixer is in development.",
+    "Wstęp muzyczny: bez uruchamiania tekstu i nut":"Musical intro: lyrics and music wait",
+    "Wstęp muzyczny – bez uruchamiania tekstu i nut":"Musical intro – lyrics and music wait",
+    "Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.":"Musical intro: Start runs in the selected mode while lyrics and music wait. Press Intro again to begin singing.",
+    "Melodia":"Melody","Akordy":"Chords","Bas":"Bass","Perkusja":"Drums","Fortepian":"Piano","Flet":"Flute","Skrzypce":"Violin","Obój":"Oboe","Gitara":"Guitar","Organy":"Organ","Gitara basowa":"Bass guitar","Kontrabas":"Double bass","Ballada":"Ballad","Akustyczny":"Acoustic",
     "Dźwięk metronomu":"Metronome sound","Janczary":"Sleigh bells","Klasyczny metronom":"Classic metronome","Klasyczny":"Classic",
     "Pogłos: wł.":"Reverb: on","Pogłos: wył.":"Reverb: off","Opóźnienie dźwięku":"Audio delay","Prędkość przewijania":"Scroll speed","Wolno":"Slow","Średnio":"Medium","Szybko":"Fast",
     "Ustaw tempo":"Set tempo","Tempo w uderzeniach na minutę":"Tempo in beats per minute","Dotknij, żeby ustawić tempo ręcznie":"Tap to set tempo manually","Zwolnij tempo":"Decrease tempo","Przyspiesz tempo":"Increase tempo","Wystukaj tempo":"Tap tempo",
@@ -159,3 +173,4 @@
   }
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
 })(window,document);
+

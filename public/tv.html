@@ -322,9 +322,10 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 html,body,.tv{background:#151f37}.sc.joining{height:100%;padding:0 3vw;display:flex;align-items:center;justify-content:center}.join{width:100%;position:relative}.join-pair{display:flex;align-items:center;justify-content:center}.tv-welcome-brand,.tv-qr-column,.join-pair>.room-code{box-sizing:border-box;width:33.333%;padding:1.6vw;margin:0;background:transparent;border:0;border-radius:0}.tv-welcome-brand,.tv-qr-column{border-right:1px solid #71809a}.tv-welcome-mark{color:#E6C97E;font:700 6vw/.85 Arial,sans-serif;letter-spacing:.7vw}.tv-welcome-brand h1.tv-brand{font:700 3.7vw/1.2 Arial,sans-serif;color:#E6C97E;letter-spacing:-.04em;margin:1vw 0}.tv-welcome-brand .brand-tagline{display:block;color:white;font:600 1.8vw Arial,sans-serif;margin:0}.tv-features{text-align:left;margin:2vw auto 0;width:85%;font:600 1.8vw/2 Arial,sans-serif}.tv-qr-column .qr{display:block;width:24vw;margin:auto;padding:.6vw;border-radius:1vw}.tv-qr-column #connection-status{color:white;font:600 1.8vw/1.3 Arial,sans-serif;margin:1vw 0}.join-pair>.room-code .room-label{color:white;font-size:2vw;letter-spacing:0}.join-pair>.room-code .room-digits{color:#E6C97E;border:2px solid #E6C97E;border-radius:1vw;font:700 4.4vw/1.5 Arial,sans-serif;letter-spacing:.04em}.join-pair>.room-code p{color:white;font-size:1.7vw}.join>[data-language-toggle]{position:absolute;right:0;top:-5vw}.sc.pair-confirming .tv-welcome-brand,.sc.pair-confirming .tv-qr-column{display:none}.sc.pair-confirming .join-pair>.room-code{width:100%;border:3px solid #E6C97E;padding:3%}.sc.pair-confirming .join-pair>.room-code .room-digits{font-size:11vw;border:0}.sc.pair-confirming .join-pair>.room-code .room-label{font-size:4vw}.sc.pair-confirming .join-pair>.room-code p{font-size:2.5vw}
 
 .tv-welcome-mark{box-sizing:border-box;width:12vw;height:12vw;margin:0 auto;border:1px solid #E6C97E;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:5vw;line-height:.9;letter-spacing:.5vw}
+#tvAudioButton{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;padding:14px 22px;background:#e6c97e;color:#151f37;border:2px solid #e6c97e;border-radius:9px;font:700 20px system-ui,sans-serif;cursor:pointer;max-width:90vw}#tvAudioButton:focus{outline:3px solid white;outline-offset:3px}#tvAudioButton:disabled{background:#242d44;color:#e6c97e}
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=19"></script><script src="/data/interlude.js?v=4"></script>
+<script src="/data/i18n.js?v=23"></script><script src="/data/interlude.js?v=5"></script><script src="/data/audio-cast.js?v=2"></script>
 </head>
 
 <body>
@@ -338,6 +339,7 @@ html,body,.tv{background:#151f37}.sc.joining{height:100%;padding:0 3vw;display:f
   </div>
   <div class="ov" id="ov"></div>
 </div>
+<button type="button" id="tvAudioButton" style="display:none">Włącz dźwięk TV</button><audio id="tvAudioStream" style="display:none" playsinline></audio>
 
 <script>
 
@@ -380,12 +382,15 @@ function layoutScreen(d){
     if(previewY!==null){sc.style.transform="translateY("+previewY+"px)";return;}
   }
   InterludeView.clearLayout(sc);
-  var active=typeof d.activeLine==="number"&&Math.floor(d.activeLine)===d.activeLine?rows[d.activeLine]:null;
+  var layoutLine=typeof d.layoutLine==="number"?d.layoutLine:d.activeLine;
+  var active=typeof layoutLine==="number"&&Math.floor(layoutLine)===layoutLine?rows[layoutLine]:null;
+  var highlight=typeof d.activeLine==="number"&&Math.floor(d.activeLine)===d.activeLine?rows[d.activeLine]:null;
   var windowLine=typeof d.windowLine==="number"&&Math.floor(d.windowLine)===d.windowLine&&d.windowLine>=0?rows[d.windowLine]:null;
   var top=screen.clientWidth*.025;
   if(windowLine){
     var last=rows[Math.min(d.windowLine+3,rows.length-1)];
     var yy=Math.min(top-windowLine.offsetTop,screen.clientHeight-top-last.offsetTop-last.offsetHeight);
+    if(highlight&&highlight!==active)yy=Math.min(yy,screen.clientHeight-top-highlight.offsetTop-highlight.offsetHeight);
     if(active)yy=Math.max(yy,top-active.offsetTop);
     sc.style.transform="translateY("+yy+"px)";
   }else if(!mobile&&rows.length&&typeof d.progress==="number"&&isFinite(d.progress)){
@@ -401,6 +406,33 @@ function layoutScreen(d){
   }
 }
 
+// Advance just the next lyric highlight independently of the polling
+// interval. The server message age uses the server clock, not the device's.
+var lyricCueTimer=null;
+function lyricCueWait(cue,m){
+  if(!cue||typeof cue.afterMs!=="number"||!isFinite(cue.afterMs)||cue.afterMs<0||cue.afterMs>2500)return null;
+  if(typeof m.publishedAt!=="number"||typeof m.serverAt!=="number"||!isFinite(m.publishedAt)||!isFinite(m.serverAt))return null;
+  var age=Math.max(0,m.serverAt-m.publishedAt);
+  // Do not schedule from an old disconnected state.
+  if(age>4000)return null;
+  var transit=typeof m.transitMs==="number"&&isFinite(m.transitMs)?Math.max(0,Math.min(250,m.transitMs/2)):0;
+  return Math.max(0,cue.afterMs-age-transit);
+}
+function paintLyricLine(index){
+  Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===index)});
+}
+function updateLyricCue(d,m){
+  clearTimeout(lyricCueTimer);lyricCueTimer=null;paintLyricLine(d.activeLine);
+  var cue=d.lyricCue;
+  if(!d.playing||d.interlude>0||d.countIn>0||d.introActive===true||!cue||typeof cue.line!=="number"||cue.line!==d.activeLine+1||cue.line>=sc.querySelectorAll(".l").length)return;
+  var wait=lyricCueWait(cue,m);if(wait===null)return;
+  function showNext(){
+    // Preserve the actual scroll anchor and only advance the read-ahead cue.
+    paintLyricLine(cue.line);d.activeLine=cue.line;
+    if(lastLayoutData===d)layoutScreen(d);
+  }
+  if(wait<=0)showNext();else lyricCueTimer=setTimeout(showNext,wait);
+}
 // Animate independently of the 700 ms polling interval. The pilot sends the
 // most recently scheduled audible beat, its period and remaining musical time.
 var interludeClock=null,interludeTimer=null;
@@ -517,6 +549,8 @@ function start(){
     var link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=function(){var u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(function(){});else prompt(I18n.text("Link do sesji"),u)};document.body.appendChild(link);
     if(!mobile){showJoin("Zeskanuj kod telefonem");refreshPair(session.tv)}else sc.textContent="Oczekiwanie na prowadzącego...";
     var lastId=null,lastTree="";
+    var receiver=!mobile&&session.audio&&window.AudioCast?AudioCast.createReceiver({ticket:session.audio,button:document.getElementById("tvAudioButton"),audio:document.getElementById("tvAudioStream")}):null;
+    if(receiver)window.addEventListener("pagehide",function(){receiver.stop()});
     function receive(m){
       var d = m.data;
 
@@ -538,11 +572,10 @@ function start(){
       }
 
       if(!joined) return;
+      if(receiver)receiver.observe(d.audioCast);
       sc.classList.toggle("hide-chords",!invite&&d.hideChords===true);
       sc.classList.toggle("block-view",!!d.song);
-      Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===d.activeLine)});
-
-      lastLayoutData=d;layoutScreen(d);
+      lastLayoutData=d;updateLyricCue(d,m);layoutScreen(d);
 
       if((d.interlude>0||d.countIn>0||d.introActive===true)&&(d.oc==="ov s"||d.oc==="ov s interlude")){
         updateTVInterlude(d);
@@ -554,10 +587,10 @@ function start(){
 
     }
     function poll(){
-      var req=new XMLHttpRequest();
+      var pollStarted=Date.now(),req=new XMLHttpRequest();
       req.open("GET","/api/ably-token?action=state&ticket="+encodeURIComponent(session.tv)+(!joined&&!mobile?"&pairing=1":""),true);
       req.timeout=10000;
-      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(!joined&&!mobile){var p=state.confirmation;pairConfirmation=p&&/^\d{6}$/.test(p.code)&&p.ttl>0?{code:p.code,until:Date.now()+Math.min(75000,p.ttl)}:null;paintPair()}if(state.data&&state.id!==lastId){receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
+      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(!joined&&!mobile){var p=state.confirmation;pairConfirmation=p&&/^\d{6}$/.test(p.code)&&p.ttl>0?{code:p.code,until:Date.now()+Math.min(75000,p.ttl)}:null;paintPair()}if(state.data&&state.id!==lastId){state.transitMs=Math.max(0,Date.now()-pollStarted);receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
       req.onerror=req.ontimeout=function(){setTimeout(poll,2500)};
       req.send();
     }

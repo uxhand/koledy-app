@@ -1,0 +1,13 @@
+Demo instrument recordings extracted from TimGM6mb.sf2.
+
+Copyright 2004 Tim Brechbill
+Copyright 2010 David Bolton
+Licensed under the GNU General Public License, version 2.
+See LICENSE-TimGM6mb.txt for the license text.
+
+Original source identified in the Debian timgm6mb-soundfont package:
+https://github.com/musescore/musescore-old/commit/90c33ef9d87b3f5ff92efd3b07d89eb455fb1fef
+The source SoundFont is distributed separately as timgm6mb-soundfont.
+The extraction script is scripts/extract-demo-samples.py in the application repository.
+The extracts are unmodified PCM samples with original loop/root metadata;
+the demo selects a subset of instrument zones.
