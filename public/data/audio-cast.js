@@ -1,19 +1,35 @@
-/* Automatic audio-only WebRTC link. STUN discovers available network paths;
-   audio remains peer-to-peer. No microphone, camera, TURN or audio uploads.
+/* Automatic audio-only WebRTC link. STUN discovers direct network paths;
+   an optional authenticated TURN relay is used if a direct path is unavailable.
+   No microphone, camera or recorded audio uploads.
    Keep the phone's local output until the TV confirms play.
    ES5 syntax is intentional: legacy TV browsers must still render the lyrics. */
 (function(root){
   "use strict";
   var mix=null;
   var endpoint="/api/ably-token?action=audio-signal";
-  // Both LAN and server-reflexive candidates may be needed on Firefox and
-  // iOS. STUN exchanges only network discovery traffic, never audio.
-  function peer(){return new root.RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]})}
+  // Different networks allow different STUN ports. Prefer the standard
+  // direct ICE path, but add an optional server-issued TURN relay.
+  function directServers(){return [
+    {urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},
+    {urls:"stun:stun.cloudflare.com:3478"},{urls:"stun:stun.cloudflare.com:443"}
+  ]}
+  function iceOptions(ticket,id){
+    return signal("POST",ticket,id,"ice").then(function(d){
+      var all=directServers();
+      if(d&&Array.isArray(d.iceServers))d.iceServers.forEach(function(s){
+        if(!s||typeof s.username!=="string"||typeof s.credential!=="string")return;
+        var urls=(Array.isArray(s.urls)?s.urls:[s.urls]).filter(function(u){return typeof u==="string"&&/^turns?:turn\.cloudflare\.com:(?:80|443|3478|5349)\?transport=(?:tcp|udp)$/.test(u)});
+        if(urls.length)all.push({urls:urls,username:s.username,credential:s.credential});
+      });
+      return all;
+    },directServers);
+  }
+  function peer(servers){return new root.RTCPeerConnection({iceServers:servers,iceTransportPolicy:"all"})}
   function diagnostic(code){var e=Error(code);e.castCode=code;return e}
   var errorMessages={
     unsupported:"Telewizor nie obsługuje przesyłania dźwięku.",
     "no-ice":"Nie znaleziono ścieżki sieciowej (ICE).",
-    "ice-failed":"Nie udało się połączyć urządzeń w sieci (ICE).",
+    "ice-failed":"Nie udało się połączyć urządzeń w sieci (ICE). Sprawdź wspólne Wi-Fi i VPN; spróbuj ponownie.",
     "offer-error":"TV nie odebrał oferty połączenia.",
     "answer-error":"Nie udało się uzgodnić formatu audio z TV.",
     "signal-error":"Nie udało się wymienić danych połączenia z TV.",
@@ -55,7 +71,7 @@
   }
   function gather(pc){
     return new root.Promise(function(resolve,reject){
-      var timeout=setTimeout(finish,8500);
+      var timeout=setTimeout(finish,14000);
       function cleanup(){clearTimeout(timeout);pc.removeEventListener("icegatheringstatechange",change)}
       function finish(){
         cleanup();
@@ -125,7 +141,9 @@
         if(typeof context.createConstantSource==="function"){
           a.silence=context.createConstantSource();a.silence.offset.value=0;a.silence.connect(a.destination);a.silence.start();
         }
-        a.pc=peer();
+        iceOptions(a.ticket,a.id).then(function(servers){
+        if(attempt!==a)return;
+        a.pc=peer(servers);
         a.destination.stream.getAudioTracks().forEach(function(track){a.pc.addTrack(track,a.destination.stream)});
         watch(a.pc,function(){
           if(attempt!==a)return;
@@ -133,11 +151,12 @@
           if(disconnected(a.pc)){if(!a.disconnect)a.disconnect=setTimeout(function(){a.disconnect=null;if(attempt===a&&disconnected(a.pc))fail(a,"Utracono połączenie z TV. Dźwięk wrócił do telefonu.")},2500)}
           else{clearTimeout(a.disconnect);a.disconnect=null;confirm(a)}
         });
-        a.deadline=setTimeout(function(){fail(a,errorText(a.answer&&!linked(a.pc)?"ice-failed":"timeout"))},65000);
+        a.deadline=setTimeout(function(){fail(a,errorText(a.answer&&!linked(a.pc)?"ice-failed":"timeout"))},78000);
         a.pc.createOffer().then(function(offer){if(attempt!==a)throw Error("Cancelled");return a.pc.setLocalDescription(offer)})
           .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",a.ticket,a.id,"offer",sdp).catch(function(){throw diagnostic("signal-error")})})
           .then(function(){if(attempt!==a)return;setRequest(a.id);paint("pending","Automatyczne łączenie dźwięku z TV…");check(a)})
           .catch(function(e){fail(a,errorText(e&&e.castCode||"offer-error"))});
+        }).catch(function(e){fail(a,errorText(e&&e.castCode||"offer-error"))});
       }catch(e){fail(a)}
     }
     return {start:start,stop:stop,requestId:function(){return requestId},state:function(){return state},message:function(){return message}};
@@ -196,9 +215,11 @@
     audio.addEventListener("pause",function(){if(attempt){attempt.playing=false;if(attempt.reported)fail(attempt,"blocked")}});
     function connect(a){
       show("Łączenie dźwięku…",true);progress(a,"connecting");
-      a.deadline=setTimeout(function(){fail(a,a.pc&&linked(a.pc)?"blocked":"ice-failed")},55000);
+      a.deadline=setTimeout(function(){fail(a,a.pc&&linked(a.pc)?"blocked":"ice-failed")},67000);
       try{
-        a.pc=peer();
+        iceOptions(options.ticket,a.id).then(function(servers){
+        if(attempt!==a)return;
+        a.pc=peer(servers);
         a.pc.ontrack=function(event){
           if(attempt!==a||event.track.kind!=="audio")return;
           audio.srcObject=event.streams&&event.streams[0]?event.streams[0]:new root.MediaStream([event.track]);
@@ -216,6 +237,7 @@
         },function(){throw diagnostic("signal-error")}).then(function(){return a.pc.createAnswer()}).then(function(answer){return a.pc.setLocalDescription(answer)})
           .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",options.ticket,a.id,"answer",sdp).catch(function(){throw diagnostic("signal-error")})})
           .then(function(){if(attempt===a){a.answerSent=true;tryPlay(a);ready(a)}}).catch(function(e){fail(a,e&&e.castCode||"answer-error")});
+        }).catch(function(e){fail(a,e&&e.castCode||"answer-error")});
       }catch(e){fail(a,"failed")}
     }
     button.onclick=function(){var a=attempt;if(!a||button.disabled)return;play(a)};
