@@ -86,3 +86,26 @@ for(const meter of [2,3,4,6])for(const mode of ["click","backing"])for(const exp
  if(expected){pilot.toggleSongInterlude();assert.equal(vm.runInContext("interludeTotalBars",pilot),expected,"active interlude keeps its original length")}
 }
 console.log("Three-state interlude cycle, song-specific default, duration and mode changes verified.");
+
+// The pilot uses the selected playback clock and exact meter for lookahead,
+// then uses the same boundary identifier while the interlude is active.
+const scheduled=[],scheduler=vm.createContext({
+ v4Tab:"backing",audioEnabled:true,playing:true,interludeRemaining:0,transportAudio:{input:{}},ctx:{},
+ Backing:{state:()=>"ready",schedule:o=>scheduled.push(o)},bpm:60,beats:4,performance:{now:()=>1000},last:1000,
+ songNow:()=>ordinary,timeline:{boundaries:[4,16],duration:20},v4Tracks:[],pol:2,beatLength:()=>4,
+ interludeEnabled:true,interludeDone:new Set(),scoreBeats:3.95,interludeTotalBars:2,interludeBarsForMode:()=>2
+});
+vm.runInContext(get("function scheduleBacking(","function start()"),scheduler);
+scheduler.scheduleBacking();
+assert.equal(scheduled.length,2);
+assert.equal(scheduled[0].limit,4);
+assert(Math.abs(scheduled[1].position+.05)<1e-7);
+assert.equal(scheduled[1].interlude.boundary,4);
+assert.equal(scheduled[1].interlude.totalBars,2);
+Object.assign(scheduler,{scoreBeats:4,interludeDone:new Set([4]),interludeRemaining:7.95});
+scheduler.scheduleBacking();
+assert.equal(scheduled.length,3);assert.equal(scheduled[2].interlude.boundary,4);
+assert(Math.abs(scheduled[2].position-.05)<1e-7);
+scheduler.v4Tab="click";scheduler.scheduleBacking();assert.equal(scheduled.length,3,"metronome-only mode has no chord");
+scheduler.v4Tab="backing";scheduler.audioEnabled=false;scheduler.scheduleBacking();assert.equal(scheduled.length,3);
+console.log("Interlude chord lookahead, shared boundary, and click-only mode verified.");

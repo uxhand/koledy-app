@@ -95,6 +95,20 @@
     catch(e){return []}
     finally{if(typeof clearTimeout==="function")clearTimeout(timeout)}
   }
+  // Repeat only the first written chord from the supplied score, as requested
+  // for interludes. Preserve its exact voicing and leave absent chords silent.
+  function interludeEvents(score,barBeats,totalBars){
+    if(!score||!Number.isFinite(barBeats)||barBeats<=0||![2,4].includes(totalBars))return [];
+    const chords=(score.tracks.chords||[]).filter(([a,b,n])=>Number.isFinite(a)&&b>a&&Number.isFinite(n));
+    if(!chords.length)return [];
+    const first=Math.min(...chords.map(c=>c[0]));
+    const notes=[...new Set(chords.filter(c=>Math.abs(c[0]-first)<1e-7).map(c=>c[2]))].sort((a,b)=>a-b);
+    const events=[];
+    for(let bar=0;bar<totalBars;bar++)for(const note of notes){
+      events.push({track:"chords",note,start:bar*barBeats,end:(bar+1)*barBeats,level:.55});
+    }
+    return events;
+  }
   function initBank(context){
     if(bank&&audioContext===context)return Promise.resolve();
     if(loading&&audioContext===context)return loading;
@@ -156,10 +170,11 @@
     }
     // Apply level envelope to the existing sample; no pitches or rhythms are generated.
     const short=Math.min(zone.recorded?.005:.012,duration/3),tail=Math.min(.09,duration/3);
-    env.gain.setValueAtTime(0,now);env.gain.linearRampToValueAtTime(1,now+short);
+    const level=event.level??1;
+    env.gain.setValueAtTime(0,now);env.gain.linearRampToValueAtTime(level,now+short);
     const plucked=["Fortepian","Rhodes","Gitara","Harfa","Gitara basowa","Kontrabas"].includes(track.instrument);
     // The new recordings already contain the natural decay/attack dynamics.
-    env.gain.linearRampToValueAtTime(zone.recorded?1:plucked?.35:.85,now+Math.max(short,duration-tail));
+    env.gain.linearRampToValueAtTime(level*(zone.recorded?1:plucked?.35:.85),now+Math.max(short,duration-tail));
     env.gain.linearRampToValueAtTime(0,now+duration);
     src.connect(env);env.connect(gains.get(event.track));
     const set=voices;set.add(src);
@@ -167,7 +182,7 @@
     src.start(now);src.stop(now+duration+.01);
   }
   function schedule(options){
-    const {context,song,timeline,tracks,output,position,limit,tempo,transpose}=options;
+    const {context,song,timeline,tracks,output,position,limit,tempo,transpose,interlude}=options;
     const score=scoreFor(song);
     if(!bank||state!=="ready"||audioContext!==context||!score||!output||!Number.isFinite(position)||tempo<=0)return;
     if(source!==score||layout!==timeline){invalidate();source=score;layout=timeline;plan=planEvents(score,timeline,playbackMeter(song))}
@@ -176,13 +191,15 @@
       for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);gain.connect(output);gains.set(track.id,gain)}
     }
     const horizon=Math.min(limit,position+tempo*.13),time=context.currentTime+.012;
-    for(let i=0;i<plan.length;i++){
-      const e=plan[i];if(e.start>=horizon)break;
-      if(e.end<=position||e.start>=limit||scheduled.has(i))continue;
+    const events=interlude?interludeEvents(score,interlude.barBeats,interlude.totalBars):plan;
+    for(let i=0;i<events.length;i++){
+      const e=events[i],key=interlude?"interlude:"+interlude.boundary+":"+i:i;
+      if(e.start>=horizon)break;
+      if(e.end<=position||e.start>=limit||scheduled.has(key))continue;
       const track=tracks.find(t=>t.id===e.track);
       if(!track||!gains.has(e.track)||!track.enabled)continue;
-      scheduled.add(i);playNote(context,e,track,position,limit,tempo,transpose,time);
+      scheduled.add(key);playNote(context,e,track,position,limit,tempo,transpose,time);
     }
   }
-  root.Backing={scoreFor,playbackMeter,arpeggioEvents,planEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
+  root.Backing={scoreFor,playbackMeter,arpeggioEvents,planEvents,interludeEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
 })(typeof window==="undefined"?globalThis:window);

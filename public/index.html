@@ -361,7 +361,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=6"></script><script src="/data/audio-cast.js?v=4"></script>
+<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=7"></script><script src="/data/audio-cast.js?v=4"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -829,13 +829,27 @@ function prepareBacking(){
   }catch(e){if(ui.backingStatus)ui.backingStatus.textContent="Dźwięk jest niedostępny w tej przeglądarce.";return Promise.resolve(false)}
 }
 function scheduleBacking(){
-  if(v4Tab!=="backing"||!audioEnabled||!playing||interludeRemaining>0||!transportAudio||!ctx||Backing.state()!=="ready")return;
-  const speed=bpm/60*(beats===6?1.5:1);
-  const position=Math.min(timeline.duration,scoreBeats+Math.max(0,performance.now()-last)/1000*speed);
+  if(v4Tab!=="backing"||!audioEnabled||!playing||!transportAudio||!ctx||Backing.state()!=="ready")return;
+  const speed=bpm/60*(beats===6?1.5:1),advance=Math.max(0,performance.now()-last)/1000*speed;
+  const options={context:ctx,song:songNow(),timeline,tracks:v4Tracks,output:transportAudio.input,tempo:speed,transpose:pol};
+  const barBeats=beatLength();
+  function scheduleInterlude(boundary,totalBars,position){
+    const limit=totalBars*barBeats;
+    if(totalBars>0&&position<limit)Backing.schedule({...options,position,limit,interlude:{boundary,barBeats,totalBars}});
+  }
+  if(interludeRemaining>0){
+    scheduleInterlude(scoreBeats,interludeTotalBars,interludeTotalBars*barBeats-interludeRemaining+advance);
+    return;
+  }
+  const position=Math.min(timeline.duration,scoreBeats+advance);
   const nextBoundary=interludeEnabled?timeline.boundaries.find(n=>!interludeDone.has(n)&&n>scoreBeats+1e-7):undefined;
   const limit=nextBoundary??timeline.duration;
-  if(position>=limit)return;
-  Backing.schedule({context:ctx,song:songNow(),timeline,tracks:v4Tracks,output:transportAudio.input,position,limit,tempo:speed,transpose:pol});
+  if(position<limit)Backing.schedule({...options,position,limit});
+  // Look ahead at the incoming downbeat, using the same clock, so the first
+  // chord and metronome start together without waiting for the next UI frame.
+  if(nextBoundary!==undefined&&position+speed*.13>=nextBoundary){
+    scheduleInterlude(nextBoundary,interludeBarsForMode(v4Tab),position-nextBoundary);
+  }
 }
 function start(){
   if(playing||counting||starting||held||backingStartPending)return;

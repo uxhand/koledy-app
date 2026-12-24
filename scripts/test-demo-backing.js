@@ -50,14 +50,31 @@ for(const song of ctx.songs){
   }
  }
 }
+// Interludes use only the exact first written chord, never a guessed chord.
+for(const song of ctx.songs){
+ const score=B.scoreFor(song),chords=score.tracks.chords,first=Math.min(...chords.map(c=>c[0]));
+ const notes=[...new Set(chords.filter(c=>Math.abs(c[0]-first)<1e-7).map(c=>c[2]))].sort((a,b)=>a-b);
+ const meter=B.playbackMeter(song),barBeats=meter[0]*4/meter[1];
+ for(const total of [2,4]){
+   const events=asArray(B.interludeEvents(score,barBeats,total));
+   assert.equal(events.length,total*notes.length);
+   for(let bar=0;bar<total;bar++){
+     const notesInBar=events.filter(e=>e.start===bar*barBeats);
+     assert.deepEqual(notesInBar.map(e=>e.note),notes);
+     assert(notesInBar.every(e=>e.track==="chords"&&e.end===(bar+1)*barBeats&&e.level===.55));
+   }
+ }
+}
+assert.equal(B.interludeEvents({tracks:{chords:[]}},4,2).length,0,"missing score harmony stays silent");
+assert.equal(B.interludeEvents(B.scoreFor(g),4,0).length,0);
 console.log("All "+ctx.songs.length+" catalog scores: matching hashes, form, notes, meters and tracks verified.");
 // Fake WebAudio: verify buffers load and only existing event pitches are scheduled.
 // No audio is produced by these tests.
 const created=[],gainNodes=[];
-const param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},cancelScheduledValues(){},setTargetAtTime(v){this.value=v}});
+const param=()=>({value:0,ramps:[],setValueAtTime(){},linearRampToValueAtTime(v,t){this.ramps.push([v,t])},cancelScheduledValues(){},setTargetAtTime(v){this.value=v}});
 const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getChannelData(){return new Float32Array(n)}}},
- createGain(){const g={gain:param(),connect(){},disconnect(){}};gainNodes.push(g);return g},
- createBufferSource(){let s={playbackRate:param(),connect(){},disconnect(){},start(t){this.startTime=t;created.push(this)},stop(t){this.stopTime=t}};return s}};
+ createGain(){const g={gain:param(),connect(n){this.target=n},disconnect(){}};gainNodes.push(g);return g},
+ createBufferSource(){let s={playbackRate:param(),connect(n){this.target=n},disconnect(){},start(t){this.startTime=t;created.push(this)},stop(t){this.stopTime=t}};return s}};
 (async()=>{
  await B.initBank(audio);assert.equal(B.state(),"ready");
  const html=fs.readFileSync(path.join(__dirname,"../public/index.html"),"utf8");
@@ -80,5 +97,25 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  const before=created.length;B.schedule({...options,position:options.limit});assert.equal(created.length,before,"no sound past the interlude boundary");
  tracks[0].volume=0;B.updateTrack(tracks[0]);assert.equal(gainNodes.some(g=>g.gain.value===0),true);
  B.reset();
+ const chordTrack=tracks.find(t=>t.id==="chords"),score=B.scoreFor(g),notes=asArray(B.interludeEvents(score,4,2)).filter(e=>e.start===0);
+ const start=created.length,interlude={boundary:options.limit,barBeats:4,totalBars:2};
+ const introOptions={...options,position:-.03,limit:8,tempo:1,transpose:2,interlude};
+ B.schedule(introOptions);
+ assert.equal(created.length-start,notes.length,"only the first chord sounds on the incoming downbeat");
+ const played=created.slice(start);
+ for(let i=0;i<notes.length;i++){
+   const pitch=notes[i].note+2,z=bank.patches[chordTrack.instrument].reduce((a,b)=>Math.abs(b.anchor-pitch)<Math.abs(a.anchor-pitch)?b:a);
+   assert(Math.abs(played[i].playbackRate.value-Math.pow(2,(pitch-z.root+z.tune/100)/12))<1e-9);
+   assert.equal(played[i].target.gain.ramps[0][0],.55,"mezzopiano note envelope");
+   assert.equal(played[i].target.target.gain.value,chordTrack.volume/100*.18,"chosen chord instrument and mixer volume");
+ }
+ B.schedule({...introOptions,position:.04});
+ assert.equal(created.length-start,notes.length,"no duplicate chord when the visual interlude starts");
+ B.schedule({...introOptions,position:3.98});
+ assert.equal(created.length-start,2*notes.length,"same written chord once in the next bar");
+ B.schedule({...introOptions,position:8});assert.equal(created.length-start,2*notes.length,"no chord past interlude end");
+ B.reset(); chordTrack.enabled=false;const muted=created.length;
+ B.schedule(introOptions);assert.equal(created.length,muted,"muted chord channel respected");
+ chordTrack.enabled=true;B.reset();
  console.log("Sample-bank decoding, scheduling, transposition, level and boundary checks passed.");
 })().catch(e=>{console.error(e);process.exit(1)});
