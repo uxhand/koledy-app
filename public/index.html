@@ -319,7 +319,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=26"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=27"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -1095,7 +1095,7 @@ function renderLibrary(){
   fill();c.append(header,catalogTabs(),navRow(),filter,lab,list);pi.append(c);
 }
 function subdivisionBox(){
- const row=el("div","row eq subdivisions");row.setAttribute("role","group");row.setAttribute("aria-label","Podział miary");
+ const row=el("div","row eq subdivisions");row.setAttribute("role","group");row.setAttribute("aria-label","Rytm");
  const options=beats===6?[["eighth","Ósemki"],["dotted","Ćwierćnuty z kropką"]]:[["quarter","Ćwierćnuta"],["eighth","Ósemki"],["swing","Swing"],["triplet","Triola"]];
  for(const [id,label] of options){
   const b=btn("",null,()=>{subdivision=id;saveSong();row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
@@ -1372,7 +1372,7 @@ function renderPilot(){
   pm.append(mi,pl);st.append(bv,pm);
   tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
-  const interludeBtn=btn("","interlude-btn",toggleSongInterlude);ui.interlude=interludeBtn;paintInterludeButton();c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
+  const interludeBtn=btn("","interlude-btn",toggleSongInterlude);ui.interlude=interludeBtn;paintInterludeButton();c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Rytm · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
   {
     const output=el("div","tv-audio-output"),localButton=ibtn("vol","Telefon / Bluetooth","tv-audio-button",restoreLocalAudio),castStatus=el("p","v4-note");
     castStatus.setAttribute("role","status");ui.tvCastStatus=castStatus;ui.localAudioButton=localButton;

@@ -32,7 +32,7 @@
     "♫ Wstęp muzyczny":"♫ Musical intro","♫ Wstęp muzyczny aktywny":"♫ Musical intro active","Wstęp muzyczny: metronom bez uruchamiania tekstu i nut":"Musical intro: metronome only, lyrics and music wait",
     "Wstęp muzyczny – metronom bez uruchamiania tekstu i nut":"Musical intro – metronome only, lyrics and music wait",
     "Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.":"Musical intro: Start runs the metronome while lyrics and music wait. Press Intro again to begin singing.",
-    "Podział miary":"Beat subdivision","Ósemki":"Eighth notes","Ćwierćnuty z kropką":"Dotted quarters","Ćwierćnuta":"Quarter note","Triola":"Triplet",
+    "Rytm":"Rhythm","Ósemki":"Eighth notes","Ćwierćnuty z kropką":"Dotted quarters","Ćwierćnuta":"Quarter note","Triola":"Triplet",
     "Brak podkładu dla tej kolędy.":"No backing track for this song.",
     "Ładowanie dźwięków instrumentów…":"Loading instrument sounds…",
     "Nie udało się załadować dźwięków. Dotknij Start, aby spróbować ponownie.":"Could not load instrument sounds. Tap Start to try again.",
@@ -116,7 +116,7 @@
     [/^Szukaj w bibliotece \((\d+) kolęd\)$/,function(m){return "Search catalog ("+m[1]+" songs)";},/^Search catalog \((\d+) songs\)$/,function(m){return "Szukaj w bibliotece ("+m[1]+" kolęd)";}],
     [/^♥ Ulubione \((\d+)\)$/,function(m){return "♥ Favorites ("+m[1]+")";},/^♥ Favorites \((\d+)\)$/,function(m){return "♥ Ulubione ("+m[1]+")";}],
     [/^tonacja (.+)$/,function(m){return "key "+m[1];},/^key (.+)$/,function(m){return "tonacja "+m[1];}],
-    [/^Podział miary · (.+)$/,function(m){return "Beat subdivision · "+m[1];},/^Beat subdivision · (.+)$/,function(m){return "Podział miary · "+m[1];}],
+    [/^Rytm · (.+)$/,function(m){return "Rhythm · "+m[1];},/^Rhythm · (.+)$/,function(m){return "Rytm · "+m[1];}],
     [/^(\d+) takt\.\/lin\.$/,function(m){return m[1]+" bars/line";},/^(\d+) bars\/line$/,function(m){return m[1]+" takt./lin.";}],
     [/^(\d+) milisekund$/,function(m){return m[1]+" milliseconds";},/^(\d+) milliseconds$/,function(m){return m[1]+" milisekund";}],
     [/^♫ (Nabicie|Przygrywka)(.*)$/,function(m){return "♫ "+(m[1]==="Nabicie"?"Count-in":"Interlude")+m[2].replace(/takty/g,"bars");},/^♫ (Count-in|Interlude)(.*)$/,function(m){return "♫ "+(m[1]==="Count-in"?"Nabicie":"Przygrywka")+m[2].replace(/bars/g,"takty");}]
