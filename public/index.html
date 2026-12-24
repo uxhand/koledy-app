@@ -358,7 +358,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-2"></script>
-<script src="/data/backing/scores.js?v=1"></script><script src="/data/backing/engine.js?v=3"></script>
+<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -786,7 +786,7 @@ function cancelBackingStart(){backingStartNonce++;backingStartPending=false}
 function paintBackingStatus(){
   if(!ui.backingStatus)return;
   const score=Backing.scoreFor(songNow()),state=Backing.state();
-  ui.backingStatus.textContent=!score?"Brak podkładu dla tej kolędy.":state==="loading"?"Ładowanie dźwięków instrumentów…":state==="error"?"Nie udało się załadować dźwięków. Dotknij Start, aby spróbować ponownie.":state==="ready"?"Podkład testowy · melodia, akordy i bas z zapisu.":"Podkład testowy · melodia, akordy i bas z zapisu.";
+  ui.backingStatus.textContent=!score?"Brak podkładu dla tej kolędy.":state==="loading"?"Ładowanie dźwięków instrumentów…":state==="error"?"Nie udało się załadować dźwięków. Dotknij Start, aby spróbować ponownie.":state==="ready"?"Podkład gotowy":"Podkład dostępny";
 }
 function prepareBacking(){
   if(!Backing.scoreFor(songNow()))return Promise.resolve(false);

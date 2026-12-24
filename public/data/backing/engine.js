@@ -19,7 +19,7 @@
   // Never invent a harmony or pitch: use only the chord's root, third
   // and fifth, and stop at its original end (including any silence).
   function arpeggioEvents(chords,meter){
-    if(!Array.isArray(chords)||!meter||meter[1]!==4||![3,4].includes(meter[0]))return [];
+    if(!Array.isArray(chords)||!meter||!((meter[1]===4&&[2,3,4].includes(meter[0]))||(meter[0]===6&&meter[1]===8)))return [];
     const groups=new Map();
     for(const [start,end,note] of chords){
       if(end<=start)continue;
@@ -27,7 +27,9 @@
       if(!groups.has(key))groups.set(key,{start,end,notes:[]});
       groups.get(key).notes.push(note);
     }
-    const step=meter[0]===3?1:.5,order=meter[0]===3?[0,1,2]:[0,1,2,1],result=[];
+    // Reuse the requested three-tone pattern in compound 6/8, at eighth-note scale;
+    // 2/4 reuses the requested 4/4 pattern without any additional pitches.
+    const step=meter[0]===3?1:.5,order=meter[0]===3||meter[1]===8?[0,1,2]:[0,1,2,1],result=[];
     for(const {start,end,notes} of groups.values()){
       const triad=[...new Set(notes)].sort((a,b)=>a-b).slice(0,3);
       if(triad.length!==3)continue;
