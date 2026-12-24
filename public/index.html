@@ -284,6 +284,8 @@ html.start-screen{--bg:#151f37;--card:#151f37;--fg:#fff;--muted:#c0c9db;--gold:#
 .welcome-logo-frame{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #E6C97E;border-radius:8px;padding:8px 18px;margin:0 auto 12px}.welcome-logo-frame .welcome-mark{margin:8px auto;}
 
 .welcome-logo-frame{box-sizing:border-box;width:116px;height:116px;padding:0;border:1px solid #E6C97E;border-radius:8px;gap:0}.welcome-logo-frame .welcome-mark{font-size:44px;margin:5px auto;letter-spacing:5px;padding-left:5px}
+
+.start-heading{padding-top:44px}.start-heading .start-brand{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}.welcome-logo-frame{width:88px;height:88px;flex:0 0 88px;margin:0}.welcome-logo-frame .welcome-mark{font-size:34px;margin:4px auto;letter-spacing:4px;padding-left:4px}.welcome-brand-copy{min-width:0;text-align:left}.welcome-brand-copy .welcome-name{font-size:clamp(25px,8vw,38px);white-space:nowrap}.start-heading .welcome-brand-copy .brand-tagline{margin:4px 0 0;font-size:clamp(12px,3.8vw,17px)}.start-connect .welcome-connect{justify-content:center;text-align:center;position:relative}.start-connect .welcome-connect svg{position:absolute;left:18px}@media(max-width:350px){.start-heading .start-brand{gap:10px}.welcome-logo-frame{width:76px;height:76px;flex-basis:76px}.welcome-logo-frame .welcome-mark{font-size:29px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -987,7 +989,7 @@ let hideTVChords=false,pairChallenge=null;
 // Set to the author's verified Ko-fi profile URL when the account is ready.
 const SUPPORT_URL="";
 function renderWelcome(){
-  const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","o"));logoTitle.append(mark,el("span","welcome-name","seeng.app"));brand.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));heading.append(brand,languageButton());
+  const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","o"));logoTitle.append(el("span","welcome-name","seeng.app"));const brandCopy=el("div","welcome-brand-copy");brandCopy.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));brand.append(mark,brandCopy);heading.append(brand,languageButton());
   if(pairChallenge){
     // Avoid the welcome area and the first-step instructions while the
     // pending connection waits for its second code.
