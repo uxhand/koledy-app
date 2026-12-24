@@ -30,4 +30,7 @@ assert.equal(pl.text('Change song'),'Zmień piosenkę');
 assert.equal(en.text('Metronom'),'Click');assert.equal(pl.text('Click'),'Metronom');
 assert.equal(en.text('Głośność: Metronom'),'Click volume');assert.equal(pl.text('Click volume'),'Głośność: Metronom');
 assert.equal(en.text('Rytm · 4/4'),'Rhythm · 4/4');assert.equal(pl.text('Rhythm · 4/4'),'Rytm · 4/4');
+for(const [local,english] of [['Przygrywka 2 takty','2-bar interlude'],['Przygrywka 4 takty','4-bar interlude'],['Brak przygrywki','No interlude']]){
+ assert.equal(en.text(local),english);assert.equal(pl.text(english),local);
+}
 console.log('V3 locale and IP endpoint checks passed');

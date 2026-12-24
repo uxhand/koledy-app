@@ -28,7 +28,7 @@
     "Zmniejsz tekst na TV i telefonie":"Decrease TV and phone text size","Powiększ tekst na TV i telefonie":"Increase TV and phone text size",
     "Przywróć domyślną wielkość tekstu":"Reset text size","Przywróć 100%":"Reset to 100%","Podgląd nut":"Sheet music preview",
     "Nabicie":"Count-in","Wstęp":"Intro","Przygrywka":"Interlude","REF x2":"Chorus ×2","Podwójny refren":"Repeat chorus",
-    "Ta kolęda nie ma refrenu":"This song has no chorus","Przygrywka między zwrotkami · 4 takty":"4-bar interlude between verses","Przygrywka między zwrotkami · 2 takty":"2-bar interlude between verses",
+    "Ta kolęda nie ma refrenu":"This song has no chorus","Przygrywka 2 takty":"2-bar interlude","Przygrywka 4 takty":"4-bar interlude","Brak przygrywki":"No interlude","Przygrywka między zwrotkami · 4 takty":"4-bar interlude between verses","Przygrywka między zwrotkami · 2 takty":"2-bar interlude between verses",
     "♫ Wstęp muzyczny":"♫ Musical intro","♫ Wstęp muzyczny aktywny":"♫ Musical intro active","Wstęp muzyczny: metronom bez uruchamiania tekstu i nut":"Musical intro: metronome only, lyrics and music wait",
     "Wstęp muzyczny – metronom bez uruchamiania tekstu i nut":"Musical intro – metronome only, lyrics and music wait",
     "Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.":"Musical intro: Start runs the metronome while lyrics and music wait. Press Intro again to begin singing.",

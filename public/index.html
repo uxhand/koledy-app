@@ -321,7 +321,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=28"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=29"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -724,20 +724,28 @@ function tap(){
 
 /* przewijanie */
 let scoreBeats=0;
-let interludeEnabled=true,interludeForOtherSongs=true,interludeRemaining=0,interludeTotalBars=4,interludeDone=new Set();
+// Null preserves the existing mode default until the user chooses a length.
+let interludeEnabled=true,interludeChoice=null,interludeForOtherSongs=null,interludeRemaining=0,interludeTotalBars=4,interludeDone=new Set();
 const NO_DEFAULT_INTERLUDE_SONG="a-wczora-z-wieczora";
-function selectSongInterlude(id){interludeEnabled=id===NO_DEFAULT_INTERLUDE_SONG?false:interludeForOtherSongs}
+function selectSongInterlude(id){
+  interludeChoice=id===NO_DEFAULT_INTERLUDE_SONG?0:interludeForOtherSongs;
+  interludeEnabled=interludeChoice!==0;
+}
 function toggleSongInterlude(){
-  interludeEnabled=!interludeEnabled;
-  if(cur!==NO_DEFAULT_INTERLUDE_SONG)interludeForOtherSongs=interludeEnabled;
-  if(playing&&v4Tab==="backing")resetBackingRoute();
+  const wasEnabled=interludeEnabled,current=interludeBarsForMode(v4Tab);
+  interludeChoice=current===2?4:current===4?0:2;
+  interludeEnabled=interludeChoice!==0;
+  if(cur!==NO_DEFAULT_INTERLUDE_SONG)interludeForOtherSongs=interludeChoice;
+  // Only an enable/disable change alters the backing's scheduling boundary.
+  if(playing&&v4Tab==="backing"&&wasEnabled!==interludeEnabled)resetBackingRoute();
   paintInterludeButton();
 }
-function interludeBarsForMode(mode){return mode==="backing"?2:4}
+function interludeBarsForMode(mode){return interludeChoice===null?(mode==="backing"?2:4):interludeChoice}
 function paintInterludeButton(){
   if(!ui.interlude)return;
-  ui.interlude.textContent=I18n.text("Przygrywka między zwrotkami · "+interludeBarsForMode(v4Tab)+" takty");
-  ui.interlude.setAttribute("aria-pressed",String(interludeEnabled));
+  const bars=interludeBarsForMode(v4Tab);
+  ui.interlude.textContent=I18n.text(bars?"Przygrywka "+bars+" takty":"Brak przygrywki");
+  ui.interlude.setAttribute("aria-pressed",String(bars!==0));
 }
 function paintInterlude(){
   const now=Date.now();

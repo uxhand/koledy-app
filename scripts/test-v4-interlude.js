@@ -24,7 +24,7 @@ assert.equal(V.clock({countIn:2,interludeTotalBars:4},now).options.totalBars,2,"
 assert.equal(V.clock({introActive:true,interludeTotalBars:4},now).options.totalBars,1);
 const overlay=new Element(),pilot=vm.createContext({
  playing:true,dragPointer:null,last:0,bpm:60,beats:4,v4Tab:"backing",timeline:{boundaries:[4,40],duration:100},
- beatLength(){return pilot.beats},ov:overlay,requestAnimationFrame(){return 1},apply(){},showSyncedWindow(){},stopClicks(){},releaseScreenWake(){},
+ beatLength(){return pilot.beats===6?3:pilot.beats},ov:overlay,requestAnimationFrame(){return 1},apply(){},showSyncedWindow(){},stopClicks(){},releaseScreenWake(){},
  metroPulseAt:0,metroPulsePeriod:1000,displayedMeter(){return pilot.beats+"/4"},InterludeView:V,
  ui:{interlude:new Element()},I18n:{text:s=>s}
 });
@@ -33,7 +33,7 @@ for(const meter of [3,4])for(const mode of ["click","backing"]){
  const total=mode==="backing"?2:4;
  Object.assign(pilot,{beats:meter,v4Tab:mode,last:0,playing:true,timeline:{boundaries:[meter,40],duration:100}});
  vm.runInContext("scoreBeats=beats-1;interludeRemaining=0;interludeDone.clear();paintInterludeButton();tick(1000)",pilot);
- assert.equal(pilot.ui.interlude.textContent,"Przygrywka między zwrotkami · "+total+" takty");
+ assert.equal(pilot.ui.interlude.textContent,"Przygrywka "+total+" takty");
  assert.equal(vm.runInContext("interludeTotalBars",pilot),total);
  assert.equal(vm.runInContext("interludeRemaining",pilot),meter*total);
  assert.equal(overlay.__interludeView.items.length,total);
@@ -55,18 +55,34 @@ Object.assign(pilot,{stopAll(){},chooseCatalog(){},catalogOf(){return "pl"},save
  resetBackingRoute(){},cur:"",dbl:false,pol:0,libOpen:false,subdivision:"quarter",bpl:2});
 vm.runInContext(get("function goSong(","function stepSong("),pilot);
 const special={id:"a-wczora-z-wieczora",meter:[3,4],bpm:60},ordinary={id:"other",meter:[3,4],bpm:60};
+const bars=()=>vm.runInContext("interludeBarsForMode(v4Tab)",pilot);
 for(const mode of ["click","backing"]){
  pilot.v4Tab=mode;pilot.playing=true;
+ vm.runInContext("interludeForOtherSongs=null",pilot);
  pilot.goSong(special);pilot.last=0;pilot.timeline={boundaries:[3,40],duration:100};
  vm.runInContext("scoreBeats=2;interludeRemaining=0;interludeDone.clear();paintInterludeButton();tick(1000)",pilot);
  assert.equal(pilot.ui.interlude["aria-pressed"],"false");
+ assert.equal(pilot.ui.interlude.textContent,"Brak przygrywki");
  assert.equal(vm.runInContext("interludeRemaining",pilot),0);
  assert.equal(vm.runInContext("scoreBeats",pilot),3);
- pilot.toggleSongInterlude();assert.equal(pilot.ui.interlude["aria-pressed"],"true");
- pilot.goSong(ordinary);assert.equal(vm.runInContext("interludeEnabled",pilot),true);
- pilot.toggleSongInterlude();assert.equal(vm.runInContext("interludeEnabled",pilot),false);
- pilot.goSong(special);assert.equal(vm.runInContext("interludeEnabled",pilot),false);
- pilot.goSong(ordinary);assert.equal(vm.runInContext("interludeEnabled",pilot),false);
- pilot.toggleSongInterlude();
+ for(const expected of [2,4,0,2]){
+  pilot.toggleSongInterlude();assert.equal(bars(),expected);
+  assert.equal(pilot.ui.interlude["aria-pressed"],String(expected!==0));
+ }
+ pilot.goSong(ordinary);assert.equal(bars(),mode==="backing"?2:4);
+ // The explicit three-state selection is shared by ordinary songs and modes.
+ const next=bars()===2?4:0;
+ pilot.toggleSongInterlude();assert.equal(bars(),next);
+ pilot.v4Tab=mode==="click"?"backing":"click";assert.equal(bars(),next);
+ pilot.goSong(special);assert.equal(bars(),0);
+ pilot.goSong(ordinary);assert.equal(bars(),next);
 }
-console.log("Song-specific interlude default and uninterrupted verse transitions verified in both modes");
+// Explicit choice schedules exactly the selected length in both modes.
+for(const meter of [2,3,4,6])for(const mode of ["click","backing"])for(const expected of [0,2,4]){
+ Object.assign(pilot,{v4Tab:mode,beats:meter,last:0,playing:true,timeline:{boundaries:[meter===6?3:meter,40],duration:100}});
+ vm.runInContext("interludeChoice="+expected+";interludeEnabled=interludeChoice!==0;scoreBeats=beatLength()-1;interludeRemaining=0;interludeDone.clear();paintInterludeButton();tick("+(meter===6?1000/1.5:1000)+")",pilot);
+ assert(Math.abs(vm.runInContext("interludeRemaining",pilot)-(meter===6?3:meter)*expected)<1e-7);
+ assert.equal(pilot.ui.interlude.textContent,expected?"Przygrywka "+expected+" takty":"Brak przygrywki");
+ if(expected){pilot.toggleSongInterlude();assert.equal(vm.runInContext("interludeTotalBars",pilot),expected,"active interlude keeps its original length")}
+}
+console.log("Three-state interlude cycle, song-specific default, duration and mode changes verified.");
