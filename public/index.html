@@ -1239,7 +1239,7 @@ function addPlaybackModes(card){
     clickSettings.className=backing?"v4-track v4-click-settings":"v4-click-settings";
     clickLabel.textContent=backing?"Click":"Dźwięk metronomu";
     clickMute.hidden=!backing;
-    (backing?mixer:clickPanel).append(clickSettings);
+    if(backing)status.after(clickSettings);else clickPanel.append(clickSettings);
     for(const [id,b] of buttons){
       const on=id===v4Tab;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;panels.get(id).hidden=!on;
     }

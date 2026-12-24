@@ -45,6 +45,7 @@ console.log("V4 click routing, independent mixer mute and volume, count-in, sync
 class Element{
  constructor(type,cls,text){this.type=type;this.className=cls;this.textContent=text;this.children=[];this.attrs={};this.events={}}
  append(...items){for(const item of items){if(item.parent)item.parent.children=item.parent.children.filter(x=>x!==item);item.parent=this;this.children.push(item)}}
+ after(item){if(item.parent)item.parent.children=item.parent.children.filter(x=>x!==item);item.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,item)}
  prepend(...items){for(const item of items)item.parent=this;this.children.unshift(...items)}
  setAttribute(name,value){this.attrs[name]=String(value)}
  addEventListener(name,fn){this.events[name]=fn}
@@ -61,7 +62,7 @@ const [clickTab,backingTab]=tabs.children;
 assert.equal(transport,shared);assert.equal(clickTab.attrs["aria-selected"],"true");assert(backingPanel.hidden);
 const settings=clickPanel.children[0];assert(settings.className.includes("v4-click-settings"));
 backingTab.onclick();
-assert.equal(backingTab.attrs["aria-selected"],"true");assert.equal(clickTab.attrs["aria-selected"],"false");assert(clickPanel.hidden);assert(!backingPanel.hidden);assert.equal(card.children[1],shared);assert(backingPanel.children[0].children.includes(settings));assert.equal(clickPanel.children.length,0);
+assert.equal(backingTab.attrs["aria-selected"],"true");assert.equal(clickTab.attrs["aria-selected"],"false");assert(clickPanel.hidden);assert(!backingPanel.hidden);assert.equal(card.children[1],shared);assert.equal(backingPanel.children[0].children[1],settings);assert.equal(clickPanel.children.length,0);
 backingTab.events.keydown({key:"ArrowLeft",preventDefault(){}});
 assert.equal(clickTab.attrs["aria-selected"],"true");assert(clickTab.focused);assert.equal(card.children[1],shared);assert.equal(clickPanel.children[0],settings);
 console.log("V4 shared player and tab state checks passed");
