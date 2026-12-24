@@ -408,5 +408,175 @@
     "ext": "wav",
     "instrument": "harp",
     "size": 1171586
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/F#2v8.flac",
+    "sha": "ffb5fdab4db9271b211c36fa2c2da6567d2ac86a",
+    "id": "piano-42",
+    "pitch": 42,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 2331259
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/C3v8.flac",
+    "sha": "c2d2a2019e13bf292923667a3db1df8a47ea5cfc",
+    "id": "piano-48",
+    "pitch": 48,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 1741485
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/F#3v8.flac",
+    "sha": "8b928e0affb6f03174588e8d1bce28b8d538f127",
+    "id": "piano-54",
+    "pitch": 54,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 1805025
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/C4v8.flac",
+    "sha": "5d1c81dd7ee1d21cbec2fa1f2f605c098cf19679",
+    "id": "piano-60",
+    "pitch": 60,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 1774472
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/F#4v8.flac",
+    "sha": "191f7ee347d4513c8c7f0f41222239cfdbf7f497",
+    "id": "piano-66",
+    "pitch": 66,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 1495175
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/C5v8.flac",
+    "sha": "8f2a4baab012730693c1b173ce463056c22e42d0",
+    "id": "piano-72",
+    "pitch": 72,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 1516971
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/F#5v8.flac",
+    "sha": "1128d4579bb3a2d48ae1e53104377fd05d566463",
+    "id": "piano-78",
+    "pitch": 78,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 1164441
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/C6v8.flac",
+    "sha": "4728c69c56c82a98e54cf93a289afd282705317d",
+    "id": "piano-84",
+    "pitch": 84,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 695617
+  },
+  {
+    "repo": "sfzinstruments/SalamanderGrandPiano",
+    "path": "Samples/D#6v8.flac",
+    "sha": "5eec895354095719acfa86d88f08488f3939b058",
+    "id": "piano-87",
+    "pitch": 87,
+    "ext": "flac",
+    "instrument": "piano",
+    "size": 778561
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/E2.wav",
+    "sha": "e11cdc7e1d9ddeedbf511a63ec0f4bfca7849371",
+    "id": "organ-40",
+    "pitch": 40,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 414282
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/Gs2.wav",
+    "sha": "42b56fc0a0bed51e26bf4f2a81104c1c07926f5e",
+    "id": "organ-44",
+    "pitch": 44,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 497578
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/C3.wav",
+    "sha": "c98054c16e8e535fc09d1df2eb9ea521990f81ba",
+    "id": "organ-48",
+    "pitch": 48,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 441178
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/Gs3.wav",
+    "sha": "7b15e004752f8558d8a61014161e2f651decce58",
+    "id": "organ-56",
+    "pitch": 56,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 356554
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/C4.wav",
+    "sha": "011aeb8c31b4e26e9141c3e0aef4a6ec05a3c99c",
+    "id": "organ-60",
+    "pitch": 60,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 372420
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/E4.wav",
+    "sha": "42c46e518256ecd01498bb45c2a487cb38d0f828",
+    "id": "organ-64",
+    "pitch": 64,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 363594
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/C5.wav",
+    "sha": "177e07b0f645867fcad6604bff1cae78c3693bc4",
+    "id": "organ-72",
+    "pitch": 72,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 395338
+  },
+  {
+    "repo": "adewale/keyboardia",
+    "path": "app/public/instruments/hammond-organ/E5.wav",
+    "sha": "4a1ccc44ffa0bb29f3d6e04f1b0c01350a737fd4",
+    "id": "organ-76",
+    "pitch": 76,
+    "ext": "wav",
+    "instrument": "organ",
+    "size": 390672
   }
 ]

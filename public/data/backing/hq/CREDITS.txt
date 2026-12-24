@@ -18,6 +18,21 @@ Meta Open Sound — Meta and contributors; CC0 1.0 for instrument recordings.
 https://github.com/facebookincubator/Meta-open-sound
 https://creativecommons.org/publicdomain/zero/1.0/
 
+Fortepian — Salamander Grand Piano v3 (Yamaha C5):
+Alexander Holm, CC BY 3.0 Unported.
+https://github.com/sfzinstruments/SalamanderGrandPiano
+https://creativecommons.org/licenses/by/3.0/
+Adaptation: selected individual medium-velocity recordings, trimmed, gain-adjusted,
+resampled, MP3 encoded, and mapped to note pitches.
+
+Organy — Drawbar Organ Emulation (Hammond-style):
+Roberto / FreePats Project, recorded from setBfree; CC0 1.0.
+https://freepats.zenvoid.org/Organ/electric-organ.html
+https://creativecommons.org/publicdomain/zero/1.0/
+Intermediate isolated recordings and mappings from Keyboardia:
+https://github.com/adewale/keyboardia/tree/main/app/public/instruments/hammond-organ
+Adaptation: selected notes, trimmed, gain-adjusted, crossfaded loop, encoded as MP3.
+
 All new recordings: trimmed, gain-adjusted, resampled and encoded.
 Sustained recordings include a crossfade between two parts of the same recording.
 Original source filenames and Git blob hashes: sources.json.

@@ -58,14 +58,14 @@
     result.sort((a,b)=>a.start-b.start||a.end-b.end);
     return result;
   }
-  // V5: official isolated recordings for six instruments only. A complete
+  // V5: sample banks for selected instruments only. A complete
   // patch is replaced atomically; an unsupported codec or failed download
   // leaves the original TimGM patch available.
-  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Harfa"];
-  async function loadHQ(context){
+  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Harfa","Fortepian","Organy"];
+  async function loadHQ(context,completed){
     if(typeof context.decodeAudioData!=="function")return [];
     const base="/data/backing/hq/";
-    const response=await fetch(base+"manifest.json?v=1",{credentials:"same-origin"});
+    const response=await fetch(base+"manifest.json?v=2",{credentials:"same-origin"});
     if(!response.ok)throw Error("HQ manifest unavailable");
     const manifest=await response.json();
     if(manifest.version!==1||!manifest.instruments)return [];
@@ -85,13 +85,13 @@
           });
           buffers[z.sample]={buffer:b,loop0:z.loop0,loop1:z.loop1};
         }
-        return {name,zones:patch.zones,buffers};
+        const ready={name,zones:patch.zones,buffers};completed.push(ready);return ready;
       }catch(e){return null}
     }))).filter(Boolean);
   }
   async function loadHQBounded(context){
-    let timeout;
-    try{return await Promise.race([loadHQ(context),new Promise(resolve=>{timeout=setTimeout(()=>resolve([]),12000)})])}
+    let timeout;const completed=[];
+    try{return await Promise.race([loadHQ(context,completed),new Promise(resolve=>{timeout=setTimeout(()=>resolve(completed.slice()),12000)})])}
     catch(e){return []}
     finally{if(typeof clearTimeout==="function")clearTimeout(timeout)}
   }
