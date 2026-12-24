@@ -321,7 +321,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=30"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=31"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -361,7 +361,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=8"></script><script src="/data/audio-cast.js?v=4"></script>
+<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=8"></script><script src="/data/audio-cast.js?v=4"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -585,7 +585,7 @@ try{
   for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   new OAC(1,1,44100).decodeAudioData(u.buffer,b=>{janBuf=b},()=>{});
 }catch(e){}
-const SND=[["janczary","Janczary"],["shaker","Shaker"],["hihat","Hi-hat"],["klasyczny","Klasyczny metronom"],["digital","Digital"]];
+const SND=[["janczary","Janczary"],["shaker","Shaker"],["hihat","Hi-hat"],["bongosy","Bongosy"],["klasyczny","Klasyczny metronom"],["digital","Digital"]];
 function noise(t,dur,type,freq,q,gain,atk){
   const len=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
@@ -617,10 +617,36 @@ function reverbIn(output,wet=.28){
   verbRoutes.set(output,convolver);
   return convolver;
 }
+// Level matching against the existing janczary reference, without
+// changing the master slider or the accented/weak beat relationship.
+const clickSoundLevels={janczary:1,shaker:2.1,hihat:2.3,bongosy:1,klasyczny:1.1,digital:1.75};
+const bongoBuffers=new WeakMap();
+function clickBongos(t,accent){
+  const data=window.SeengBongos;
+  if(!data)return clickJanczary(t);
+  let buffers=bongoBuffers.get(ctx);
+  if(!buffers){
+    buffers={};
+    for(const [name,encoded] of Object.entries(data.samples)){
+      const pcm=atob(encoded),b=ctx.createBuffer(1,pcm.length/2,data.rate),samples=b.getChannelData(0);
+      for(let i=0;i<samples.length;i++){
+        const v=pcm.charCodeAt(2*i)|(pcm.charCodeAt(2*i+1)<<8);
+        samples[i]=(v>=32768?v-65536:v)/32768;
+      }
+      buffers[name]=b;
+    }
+    bongoBuffers.set(ctx,buffers);
+  }
+  const src=ctx.createBufferSource();
+  src.buffer=accent>=.99?buffers.low:buffers.high;
+  src.connect(dest);src.onended=()=>src.disconnect();src.start(t);
+}
 function click(t,soft,output=ctx.destination){
-  const m=ctx.createGain();m.gain.value=typeof soft==="number"?soft:soft?.55:1;m.connect(output);if(rev)m.connect(reverbIn(output));dest=m;
+  const accent=typeof soft==="number"?soft:soft?.55:1;
+  const m=ctx.createGain();m.gain.value=accent*(clickSoundLevels[snd]??1);m.connect(output);if(rev)m.connect(reverbIn(output));dest=m;
   if(snd==="shaker")noise(t,.13,"bandpass",4500,.9,.22,.02);
   else if(snd==="hihat")noise(t,.05,"highpass",7500,.7,.2,0);
+  else if(snd==="bongosy")clickBongos(t,accent);
   else if(snd==="klasyczny"){tone(t,950,.05,.28,"sine",650);noise(t,.02,"bandpass",2000,1,.15,0)}
   else if(snd==="digital")tone(t,1000,.06,.16,"sine");
   else clickJanczary(t);

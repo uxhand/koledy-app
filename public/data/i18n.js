@@ -47,7 +47,7 @@
     "Wstęp muzyczny – bez uruchamiania tekstu i nut":"Musical intro – lyrics and music wait",
     "Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.":"Musical intro: Start runs in the selected mode while lyrics and music wait. Press Intro again to begin singing.",
     "Melodia":"Melody","Akordy":"Chords","Bas":"Bass","Perkusja":"Drums","Fortepian":"Piano","Flet":"Flute","Skrzypce":"Violin","Obój":"Oboe","Gitara":"Guitar","Organy":"Organ","Gitara basowa":"Bass guitar","Kontrabas":"Double bass","Ballada":"Ballad","Akustyczny":"Acoustic",
-    "Dźwięk metronomu":"Metronome sound","Janczary":"Sleigh bells","Klasyczny metronom":"Classic metronome","Klasyczny":"Classic",
+    "Dźwięk metronomu":"Metronome sound","Janczary":"Sleigh bells","Bongosy":"Bongos","Klasyczny metronom":"Classic metronome","Klasyczny":"Classic",
     "Pogłos: wł.":"Reverb: on","Pogłos: wył.":"Reverb: off","Opóźnienie dźwięku":"Audio delay","Prędkość przewijania":"Scroll speed","Wolno":"Slow","Średnio":"Medium","Szybko":"Fast",
     "Ustaw tempo":"Set tempo","Tempo w uderzeniach na minutę":"Tempo in beats per minute","Dotknij, żeby ustawić tempo ręcznie":"Tap to set tempo manually","Zwolnij tempo":"Decrease tempo","Przyspiesz tempo":"Increase tempo","Wystukaj tempo":"Tap tempo",
     "Tonacja":"Key","Metrum":"Meter","♭ Bemole":"♭ Flats","♯ Krzyżyki":"♯ Sharps","− Półton":"− Semitone","+ Półton":"+ Semitone",
