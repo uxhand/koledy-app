@@ -3,7 +3,7 @@ const root=path.join(__dirname,"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await wait(30)}throw Error("Timed out")}
-const sdp="v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n";
+const sdp="v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=candidate:1 1 UDP 2122260223 host.local 12345 typ host\r\n";
 const records=new Map();
 class XHR{
  open(method,url){this.method=method;this.url=new URL(url,"https://beta.seeng.app")}
@@ -13,12 +13,12 @@ class XHR{
   const entry=records.get(id)||{};records.set(id,entry);
   let result;
   if(payload){entry[payload.type]=payload.sdp||payload.reason||true;result={ok:true}}
-  else result=ticket==="screen"?{offer:entry.offer||null}:{answer:entry.answer||null,status:entry.error?"error":entry.ready?"ready":null,reason:entry.error};
+  else result=ticket==="screen"?{offer:entry.offer||null}:{answer:entry.answer||null,status:entry.error?"error":entry.ready?"ready":null,reason:entry.error,progress:entry.progress};
   this.status=200;this.responseText=JSON.stringify(result);queueMicrotask(()=>this.onload());
  }
 }
 class Peer{
- constructor(){this.iceGatheringState="complete";this.iceConnectionState="new";this.connectionState="new";this.localDescription=null}
+ constructor(config){assert(config.iceServers.some(s=>s.urls.startsWith("stun:")));this.iceGatheringState="complete";this.iceConnectionState="new";this.connectionState="new";this.localDescription=null}
  addTrack(){}
  createOffer(){return Promise.resolve({type:"offer",sdp})}
  createAnswer(){return Promise.resolve({type:"answer",sdp})}
@@ -37,7 +37,9 @@ const code=vm.createContext({window,XMLHttpRequest:XHR,Uint8Array,setTimeout,cle
 vm.runInContext(read("public/data/audio-cast.js"),code);
 const A=window.AudioCast;
 function node(){return {outputs:[],gain:{value:1},connect(n){this.outputs.push(n)},disconnect(n){this.outputs=this.outputs.filter(x=>x!==n)}}}
-const gains=[],dest=node(),ctx={destination:dest,createGain(){const g=node();gains.push(g);return g},resume:()=>Promise.resolve(),createMediaStreamDestination(){
+const gains=[],silence=[],dest=node(),ctx={destination:dest,createGain(){const g=node();gains.push(g);return g},resume:()=>Promise.resolve(),createConstantSource(){
+ const n=Object.assign(node(),{offset:{value:1},start(){this.started=true},stop(){this.stopped=true}});silence.push(n);return n;
+},createMediaStreamDestination(){
  const t={stop(){this.stopped=true}},d=node();d.stream={getTracks:()=>[t],getAudioTracks:()=>[t]};return d;
 }};
 function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn){this.handlers[e]=fn}}}
@@ -49,11 +51,25 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  const sender=A.createSender({getContext:()=>ctx,getTicket:()=>"pilot",onState:(s,m)=>{state=s;message=m},onRequest:id=>castId=id});
  const button=element(),audio=Object.assign(element(),{srcObject:null,paused:true,play(){this.paused=false;this.handlers.playing();return Promise.resolve()},pause(){this.paused=true;this.handlers.pause?.()}});
  const receiver=A.createReceiver({ticket:"screen",button,audio});
- sender.start();await until(()=>castId);assert.equal(state,"pending");assert.equal(local.gain.value,1,"phone remains audible until receiver confirms");
+ sender.start();await until(()=>castId);assert.equal(state,"pending");assert.equal(local.gain.value,1,"phone remains audible until receiver confirms");assert.equal(silence[0].offset.value,0);assert(silence[0].started);
  receiver.observe(castId);assert.equal(button.style.display,"block");button.onclick();
  await until(()=>state==="active");assert.equal(local.gain.value,0);assert.equal(audio.paused,false);assert.equal(button.style.display,"none");
  sender.start();assert.equal(state,"idle");assert.equal(castId,"");assert.equal(local.gain.value,1,"turning off TV restores phone immediately");
  receiver.observe("");assert.equal(audio.srcObject,null);
+ // Simulate Firefox blocking the initial asynchronous play attempt.
+ sender.start();await until(()=>castId);
+ let blockedOnce=true;
+ audio.play=function(){if(blockedOnce){blockedOnce=false;return Promise.reject(Error("NotAllowedError"))}this.paused=false;this.handlers.playing();return Promise.resolve()};
+ receiver.observe(castId);button.onclick();
+ await until(()=>button.textContent==="Odtwórz dźwięk"&&!button.disabled);
+ await until(()=>message.includes("blokuje automatyczne"));
+ assert.equal(local.gain.value,1,"no mute during autoplay block");
+ button.onclick();await until(()=>state==="active");assert.equal(local.gain.value,0);
+ sender.stop();receiver.observe("");assert(silence.every(n=>n.stopped));
+ // Reject missing candidates rather than send an unusable offer.
+ class NoCandidates extends Peer{createOffer(){return Promise.resolve({type:"offer",sdp:"v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"})}}
+ window.RTCPeerConnection=NoCandidates;sender.start();await until(()=>state==="error");assert.match(message,/ICE/);assert.equal(castId,"");assert.equal(local.gain.value,1);
+ window.RTCPeerConnection=Peer;
  // Unsupported screen never makes the phone silent.
  sender.start();await until(()=>castId);
  window.RTCPeerConnection=undefined;receiver.observe(castId);await until(()=>state==="error");
@@ -88,6 +104,8 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  assert.equal((await get(other.audio)).result.offer,null,"signals are room-bound");
  assert.equal((await get(session.audio)).result.offer,sdp);
  assert.equal((await post(session.audio,"answer",{sdp})).code,200);
+ assert.equal((await post(session.audio,"progress",{reason:"autoplay"})).code,200);
+ assert.equal((await get(session.pilot)).result.progress,"autoplay");
  assert.equal((await post(session.audio,"ready")).code,200);
  assert.equal((await get(session.pilot)).result.status,"ready");
  assert.equal((await get(session.pilot)).result.answer,sdp);

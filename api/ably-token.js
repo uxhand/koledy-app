@@ -78,7 +78,7 @@ async function challengeFor(ably,key,data,now){
 }
 // Only the original TV session receives the screen-audio ticket. Viewers
 // remain receive-only and cannot inject a WebRTC answer or audio status.
-const audioLimits=new Map(), AUDIO_SIGNAL_MS=65000;
+const audioLimits=new Map(), AUDIO_SIGNAL_MS=85000;
 function audioLimit(room,role,method,now){
   for(const [k,v] of audioLimits)if(v.until<=now)audioLimits.delete(k);
   const k=room+":"+role+":"+method;
@@ -103,7 +103,7 @@ async function audioSignal(req,res,key){
   try{
     const channel=createHttpClient({key}).channels.get(channelName);
     if(req.method==="POST"){
-      if(!(role==="pilot"?["offer"]:["answer","ready","error"]).includes(data.type))return res.status(403).json({error:"Forbidden signal"});
+      if(!(role==="pilot"?["offer"]:["answer","ready","error","progress"]).includes(data.type))return res.status(403).json({error:"Forbidden signal"});
       let payload={at:now};
       if(data.type==="offer"||data.type==="answer"){
         const sdp=data.sdp;
@@ -111,7 +111,8 @@ async function audioSignal(req,res,key){
         if(typeof sdp!=="string"||sdp.length>12000||!/^v=0(?:\r?\n)/.test(sdp)||((sdp.match(/^m=/gm)||[]).length!==1)||!/^m=audio /m.test(sdp))return res.status(400).json({error:"Invalid audio SDP"});
         payload.sdp=sdp;
       }
-      if(data.type==="error")payload.reason=["unsupported","failed","blocked"].includes(data.reason)?data.reason:"failed";
+      if(data.type==="error")payload.reason=["unsupported","failed","blocked","no-ice","ice-failed","offer-error","answer-error","signal-error","timeout"].includes(data.reason)?data.reason:"failed";
+      if(data.type==="progress")payload.reason=["connecting","autoplay"].includes(data.reason)?data.reason:"connecting";
       await channel.publish(data.type,payload);
       return res.status(200).json({ok:true});
     }
@@ -120,7 +121,7 @@ async function audioSignal(req,res,key){
     const get=name=>messages.find(m=>m.name===name)?.data;
     if(role==="screen-audio")return res.status(200).json({offer:get("offer")?.sdp||null});
     const status=messages.find(m=>m.name==="ready"||m.name==="error");
-    return res.status(200).json({answer:get("answer")?.sdp||null,status:status?.name||null,reason:status?.data?.reason||null});
+    return res.status(200).json({answer:get("answer")?.sdp||null,status:status?.name||null,reason:status?.data?.reason||null,progress:get("progress")?.reason||null});
   }catch(e){return res.status(503).json({error:"Audio signaling unavailable"});}
 }
 module.exports=async(req,res)=>{

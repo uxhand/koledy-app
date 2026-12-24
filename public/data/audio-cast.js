@@ -1,10 +1,27 @@
-/* Optional audio-only, local-network WebRTC link. No microphone, camera, TURN,
-   or audio uploads. Keep the phone's local output until the TV confirms play.
+/* Optional audio-only WebRTC link. STUN discovers available network paths;
+   audio remains peer-to-peer. No microphone, camera, TURN or audio uploads.
+   Keep the phone's local output until the TV confirms play.
    ES5 syntax is intentional: legacy TV browsers must still render the lyrics. */
 (function(root){
   "use strict";
   var mix=null;
   var endpoint="/api/ably-token?action=audio-signal";
+  // Both LAN and server-reflexive candidates may be needed on Firefox and
+  // iOS. STUN exchanges only network discovery traffic, never audio.
+  function peer(){return new root.RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]})}
+  function diagnostic(code){var e=Error(code);e.castCode=code;return e}
+  var errorMessages={
+    unsupported:"Telewizor nie obsługuje przesyłania dźwięku.",
+    "no-ice":"Nie znaleziono ścieżki sieciowej (ICE).",
+    "ice-failed":"Nie udało się połączyć urządzeń w sieci (ICE).",
+    "offer-error":"TV nie odebrał oferty połączenia.",
+    "answer-error":"Nie udało się uzgodnić formatu audio z TV.",
+    "signal-error":"Nie udało się wymienić danych połączenia z TV.",
+    blocked:"TV zablokował odtwarzanie dźwięku.",
+    timeout:"TV nie potwierdził odtwarzania na czas.",
+    failed:"Nie udało się uruchomić dźwięku na TV."
+  };
+  function errorText(code){return (errorMessages[code]||errorMessages.failed)+" Dźwięk pozostaje w telefonie."}
   function getMix(context){
     if(mix&&mix.context===context)return mix;
     var master=context.createGain(),local=context.createGain();
@@ -38,10 +55,16 @@
   }
   function gather(pc){
     return new root.Promise(function(resolve,reject){
-      if(pc.iceGatheringState==="complete"){resolve(pc.localDescription.sdp);return}
-      var timeout=setTimeout(function(){cleanup();reject(Error("ICE gathering timed out"))},6500);
+      var timeout=setTimeout(finish,8500);
       function cleanup(){clearTimeout(timeout);pc.removeEventListener("icegatheringstatechange",change)}
-      function change(){if(pc.iceGatheringState==="complete"){cleanup();resolve(pc.localDescription.sdp)}}
+      function finish(){
+        cleanup();
+        var sdp=pc.localDescription&&pc.localDescription.sdp;
+        // A slow/unreachable STUN server must not discard already collected
+        // LAN candidates. Conversely, never send a candidate-free SDP.
+        if(sdp&&/^a=candidate:/m.test(sdp))resolve(sdp);else reject(diagnostic("no-ice"));
+      }
+      function change(){if(pc.iceGatheringState==="complete")finish()}
       pc.addEventListener("icegatheringstatechange",change);change();
     });
   }
@@ -57,6 +80,7 @@
       if(!a)return;
       clearTimeout(a.poll);clearTimeout(a.deadline);clearTimeout(a.disconnect);
       if(a.mix){a.mix.local.gain.value=1;if(a.destination){try{a.mix.master.disconnect(a.destination)}catch(e){}}}
+      if(a.silence){try{a.silence.stop();a.silence.disconnect()}catch(e){}}
       if(a.destination){a.destination.stream.getTracks().forEach(function(t){t.stop()})}
       if(a.pc){watch(a.pc,null);try{a.pc.close()}catch(e){}}
     }
@@ -74,11 +98,18 @@
       if(attempt!==a||a.active)return;
       signal("GET",a.ticket,a.id).then(function(d){
         if(attempt!==a)return;
-        if(d.status==="error"){fail(a,d.reason==="unsupported"?"Telewizor nie obsługuje przesyłania dźwięku. Dźwięk pozostaje w telefonie.":"Nie udało się uruchomić dźwięku na TV. Dźwięk pozostaje w telefonie.");return}
-        a.ready=d.status==="ready";
-        var apply=d.answer&&!a.answer?a.pc.setRemoteDescription({type:"answer",sdp:d.answer}).then(function(){a.answer=true}):root.Promise.resolve();
-        return apply.then(function(){if(attempt!==a)return;confirm(a);if(!a.active)a.poll=setTimeout(function(){check(a)},1000)});
-      }).catch(function(){if(attempt===a&&!a.active)a.poll=setTimeout(function(){check(a)},1500)});
+        if(d.status==="error"){fail(a,errorText(d.reason));return}
+        a.ready=d.status==="ready";a.signalFailures=0;
+        var apply=d.answer&&!a.answer?a.pc.setRemoteDescription({type:"answer",sdp:d.answer}).then(function(){a.answer=true},function(){throw diagnostic("answer-error")}):root.Promise.resolve();
+        return apply.then(function(){
+          if(attempt!==a)return;
+          if(!a.active){
+            var hint=d.progress==="autoplay"?"TV blokuje automatyczne odtwarzanie. Kliknij „Odtwórz dźwięk” na TV.":linked(a.pc)?"Połączenie zestawione. Czekam na odtwarzanie na TV…":d.answer||d.progress==="connecting"?"TV potwierdził. Łączenie urządzeń…":"Potwierdź odtwarzanie przyciskiem na ekranie TV.";
+            if(hint!==message)paint("pending",hint);
+          }
+          confirm(a);if(!a.active)a.poll=setTimeout(function(){check(a)},1000);
+        });
+      }).catch(function(e){if(attempt===a&&!a.active){if(e&&e.castCode){fail(a,errorText(e.castCode));return}if(++a.signalFailures>=4){fail(a,errorText("signal-error"));return}a.poll=setTimeout(function(){check(a)},1500)}});
     }
     function start(){
       if(attempt){stop();return}
@@ -86,22 +117,27 @@
       var context,ticket=options.getTicket();
       try{context=options.getContext();if(!ticket||!context||typeof context.createMediaStreamDestination!=="function")throw Error("Unsupported");context.resume().catch(function(){})}
       catch(e){paint("error","Nie można uruchomić przesyłania dźwięku na tym urządzeniu.");return}
-      var a={id:randomId(),ticket:ticket};attempt=a;paint("pending","Łączenie z telewizorem…");
+      var a={id:randomId(),ticket:ticket,signalFailures:0};attempt=a;paint("pending","Wyszukiwanie połączenia z telewizorem…");
       try{
         a.mix=getMix(context);a.destination=context.createMediaStreamDestination();a.mix.master.connect(a.destination);
-        a.pc=new root.RTCPeerConnection({iceServers:[]});
+        // Keep the stream live even before Start is pressed. This source is
+        // exactly zero and feeds only the stream, never the phone speakers.
+        if(typeof context.createConstantSource==="function"){
+          a.silence=context.createConstantSource();a.silence.offset.value=0;a.silence.connect(a.destination);a.silence.start();
+        }
+        a.pc=peer();
         a.destination.stream.getAudioTracks().forEach(function(track){a.pc.addTrack(track,a.destination.stream)});
         watch(a.pc,function(){
           if(attempt!==a)return;
-          if(failed(a.pc)){fail(a);return}
+          if(failed(a.pc)){fail(a,errorText("ice-failed"));return}
           if(disconnected(a.pc)){if(!a.disconnect)a.disconnect=setTimeout(function(){a.disconnect=null;if(attempt===a&&disconnected(a.pc))fail(a,"Utracono połączenie z TV. Dźwięk wrócił do telefonu.")},2500)}
           else{clearTimeout(a.disconnect);a.disconnect=null;confirm(a)}
         });
-        a.deadline=setTimeout(function(){fail(a,"TV nie potwierdził odtwarzania. Dźwięk pozostaje w telefonie.")},55000);
+        a.deadline=setTimeout(function(){fail(a,errorText(a.answer&&!linked(a.pc)?"ice-failed":"timeout"))},65000);
         a.pc.createOffer().then(function(offer){if(attempt!==a)throw Error("Cancelled");return a.pc.setLocalDescription(offer)})
-          .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",a.ticket,a.id,"offer",sdp)})
+          .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",a.ticket,a.id,"offer",sdp).catch(function(){throw diagnostic("signal-error")})})
           .then(function(){if(attempt!==a)return;setRequest(a.id);paint("pending","Potwierdź odtwarzanie przyciskiem na ekranie TV.");check(a)})
-          .catch(function(){fail(a)});
+          .catch(function(e){fail(a,errorText(e&&e.castCode||"offer-error"))});
       }catch(e){fail(a)}
     }
     return {start:start,stop:stop,requestId:function(){return requestId},state:function(){return state},message:function(){return message}};
@@ -119,7 +155,7 @@
     function report(id,reason){request("POST",options.ticket,id,"error",null,reason,function(){})}
     function fail(a,reason){
       if(attempt!==a)return;
-      var id=a.id;dispose();show(reason==="unsupported"?"TV nie obsługuje dźwięku":"Nie udało się uruchomić dźwięku TV",true);report(id,reason);
+      var id=a.id;dispose();show(errorMessages[reason]||errorMessages.failed,true);report(id,reason);
     }
     function ready(a){
       if(attempt!==a||a.reported||a.reporting||!a.answerSent||!a.playing||!linked(a.pc))return;
@@ -129,37 +165,55 @@
         a.reported=true;a.reporting=false;clearTimeout(a.deadline);hide();
       }).catch(function(){if(attempt===a){a.reporting=false;a.retry=setTimeout(function(){ready(a)},1200)}});
     }
+    function progress(a,stage){
+      if(attempt!==a||a.stage===stage)return;
+      a.stage=stage;request("POST",options.ticket,a.id,"progress",null,stage,function(){});
+    }
     function play(a){
-      if(attempt!==a||!audio.srcObject)return;
+      if(attempt!==a||!audio.srcObject||!linked(a.pc))return;
+      function blocked(){
+        if(attempt!==a)return;
+        a.playing=false;show("Odtwórz dźwięk",false);progress(a,"autoplay");
+      }
       try{
+        audio.muted=false;audio.volume=1;
         var p=audio.play();
-        if(p&&typeof p.catch==="function")p.catch(function(){if(attempt===a)show("Włącz dźwięk TV",false)});
-      }catch(e){show("Włącz dźwięk TV",false)}
+        if(p&&typeof p.then==="function")p.then(function(){
+          // Firefox may resolve play() without a new playing event if the
+          // stream was already started by a previous user gesture.
+          if(attempt===a&&!audio.paused){a.playing=true;ready(a)}
+        },blocked);
+      }catch(e){blocked()}
+    }
+    function tryPlay(a){
+      if(attempt!==a||a.triedPlay||!a.answerSent||!audio.srcObject||!linked(a.pc))return;
+      a.triedPlay=true;show("Odtwórz dźwięk",false);
+      play(a);
     }
     audio.addEventListener("playing",function(){if(attempt){attempt.playing=true;ready(attempt)}});
     audio.addEventListener("pause",function(){if(attempt){attempt.playing=false;if(attempt.reported)fail(attempt,"blocked")}});
     function connect(a){
-      show("Łączenie dźwięku…",true);
-      a.deadline=setTimeout(function(){fail(a,"failed")},46000);
+      show("Łączenie dźwięku…",true);progress(a,"connecting");
+      a.deadline=setTimeout(function(){fail(a,a.pc&&linked(a.pc)?"blocked":"ice-failed")},55000);
       try{
-        a.pc=new root.RTCPeerConnection({iceServers:[]});
+        a.pc=peer();
         a.pc.ontrack=function(event){
           if(attempt!==a||event.track.kind!=="audio")return;
           audio.srcObject=event.streams&&event.streams[0]?event.streams[0]:new root.MediaStream([event.track]);
-          show("Włącz dźwięk TV",false);play(a);
+          tryPlay(a);
         };
         watch(a.pc,function(){
           if(attempt!==a)return;
-          if(failed(a.pc)){fail(a,"failed");return}
-          if(disconnected(a.pc)){if(!a.disconnect)a.disconnect=setTimeout(function(){a.disconnect=null;if(attempt===a&&disconnected(a.pc))fail(a,"failed")},2500)}
-          else{clearTimeout(a.disconnect);a.disconnect=null;ready(a)}
+          if(failed(a.pc)){fail(a,"ice-failed");return}
+          if(disconnected(a.pc)){if(!a.disconnect)a.disconnect=setTimeout(function(){a.disconnect=null;if(attempt===a&&disconnected(a.pc))fail(a,"ice-failed")},2500)}
+          else{clearTimeout(a.disconnect);a.disconnect=null;tryPlay(a);ready(a)}
         });
         signal("GET",options.ticket,a.id).then(function(d){
-          if(attempt!==a||!d.offer)throw Error("Offer unavailable");
+          if(attempt!==a||!d.offer)throw diagnostic("offer-error");
           return a.pc.setRemoteDescription({type:"offer",sdp:d.offer})
-        }).then(function(){return a.pc.createAnswer()}).then(function(answer){return a.pc.setLocalDescription(answer)})
-          .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",options.ticket,a.id,"answer",sdp)})
-          .then(function(){if(attempt===a){a.answerSent=true;ready(a)}}).catch(function(){fail(a,"failed")});
+        },function(){throw diagnostic("signal-error")}).then(function(){return a.pc.createAnswer()}).then(function(answer){return a.pc.setLocalDescription(answer)})
+          .then(function(){return gather(a.pc)}).then(function(sdp){if(attempt!==a)throw Error("Cancelled");return signal("POST",options.ticket,a.id,"answer",sdp).catch(function(){throw diagnostic("signal-error")})})
+          .then(function(){if(attempt===a){a.answerSent=true;tryPlay(a);ready(a)}}).catch(function(e){fail(a,e&&e.castCode||"answer-error")});
       }catch(e){fail(a,"failed")}
     }
     button.onclick=function(){var a=attempt;if(!a||button.disabled)return;if(a.pc)play(a);else connect(a)};
