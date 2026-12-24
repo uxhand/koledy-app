@@ -27,9 +27,9 @@
       if(!groups.has(key))groups.set(key,{start,end,notes:[]});
       groups.get(key).notes.push(note);
     }
-    // Reuse the requested three-tone pattern in compound 6/8, at eighth-note scale;
+    // Triple and compound meter use the requested three-tone eighth-note pattern;
     // 2/4 reuses the requested 4/4 pattern without any additional pitches.
-    const step=meter[0]===3?1:.5,order=meter[0]===3||meter[1]===8?[0,1,2]:[0,1,2,1],result=[];
+    const step=.5,order=meter[0]===3||meter[1]===8?[0,1,2]:[0,1,2,1],result=[];
     for(const {start,end,notes} of groups.values()){
       const triad=[...new Set(notes)].sort((a,b)=>a-b).slice(0,3);
       if(triad.length!==3)continue;
@@ -158,8 +158,8 @@
   function playNote(context,event,track,position,limit,tempo,transpose,time){
     const patch=bank.patches[track.instrument];
     if(!patch?.length)return;
-    // Glockenspiel sounds two octaves above written pitch; the score is unchanged.
-    const note=event.note+transpose+(track.instrument==="Dzwonki"?24:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
+    // The user-selected register for glockenspiel and organ is one octave higher.
+    const note=event.note+transpose+(["Dzwonki","Organy"].includes(track.instrument)?12:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
     if(!s)return;
     const start=Math.max(event.start,position),end=Math.min(event.end,limit);
     const duration=(end-start)/tempo;

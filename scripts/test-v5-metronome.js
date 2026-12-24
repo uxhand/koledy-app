@@ -21,6 +21,11 @@ for(const name of ["low","high"]){const bytes=Buffer.from(data.samples[name],"ba
 sandbox.snd="bongosy";sandbox.click(1,1);sandbox.click(2,.8);sandbox.click(3,.45);
 assert.equal(made.length,3);assert.notEqual(made[0].buffer,made[1].buffer);assert.equal(made[1].buffer,made[2].buffer);
 assert.deepEqual(gains.slice(-3).map(g=>g.gain.value),[1,.8,.45]);
+const low=made[0].buffer,high=made[1].buffer;
+sandbox.click(4,1,ctx.destination,"high");sandbox.click(5,.45,ctx.destination,"low");
+sandbox.click(6,.8,ctx.destination,"high");sandbox.click(7,.45,ctx.destination,"low");
+assert.deepEqual(made.slice(3).map(s=>s.buffer),[high,low,high,low]);
+assert.deepEqual(gains.slice(-4).map(g=>g.gain.value),[1,.45,.8,.45]);
 for(const name of ["janczary","shaker","hihat","klasyczny","digital"]){
  sandbox.snd=name;sandbox.click(4,1);const full=gains.at(-1).gain.value;
  assert(name==="janczary"?full===1:full>1);

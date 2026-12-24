@@ -33,12 +33,12 @@ async function test(fail){
   B.schedule({context:ctx,song,timeline,tracks:[{id:"melody",enabled:true,volume:80,instrument:name}],output:{},position:0,limit:1,tempo:1,transpose:0});
   assert.equal(made.length,before+1);
   assert.equal(!!made.at(-1).buffer.hq,name!=="Obój"&&name!==failed);
-  if(name==="Dzwonki"){
-   const note=69+24,zones=failed===name?old.patches[name]:manifest.instruments[name].zones;
+  if(name==="Dzwonki"||name==="Organy"){
+   const note=69+12,zones=failed===name?old.patches[name]:manifest.instruments[name].zones;
    const zone=zones.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a);
-   assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"glockenspiel sounds in its high register with the same pitch class");
+   assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"glockenspiel and organ sound one octave higher with the same pitch class");
   }
   B.reset();
  }
 }
-(async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");console.log("58 HQ sample ranges, eight replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");await test("organ.bin");console.log("58 HQ sample ranges, eight replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});

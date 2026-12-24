@@ -13,7 +13,7 @@ assert.equal(B.scoreFor({...g,sourceHash:"wrong"}),null);
 const chord=[[0,4,48],[0,4,52],[0,4,55]],asArray=x=>JSON.parse(JSON.stringify(x));
 assert.deepEqual(asArray(B.arpeggioEvents(chord,[4,4])),[[0,.5,48],[.5,1,52],[1,1.5,55],[1.5,2,52],[2,2.5,48],[2.5,3,52],[3,3.5,55],[3.5,4,52]]);
 const waltz=[[0,3,48],[0,3,52],[0,3,55]];
-assert.deepEqual(asArray(B.arpeggioEvents(waltz,[3,4])),[[0,1,48],[1,2,52],[2,3,55]]);
+assert.deepEqual(asArray(B.arpeggioEvents(waltz,[3,4])),[[0,.5,48],[.5,1,52],[1,1.5,55],[1.5,2,48],[2,2.5,52],[2.5,3,55]]);
 // Reuse the user's existing patterns, scaled to the two remaining meters.
 assert.deepEqual(asArray(B.arpeggioEvents([[0,2,48],[0,2,52],[0,2,55]],[2,4])),[[0,.5,48],[.5,1,52],[1,1.5,55],[1.5,2,52]]);
 assert.deepEqual(asArray(B.arpeggioEvents(waltz,[6,8])),[[0,.5,48],[.5,1,52],[1,1.5,55],[1.5,2,48],[2,2.5,52],[2.5,3,55]]);

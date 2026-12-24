@@ -361,7 +361,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=8"></script><script src="/data/audio-cast.js?v=4"></script>
+<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=9"></script><script src="/data/audio-cast.js?v=4"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -621,7 +621,7 @@ function reverbIn(output,wet=.28){
 // changing the master slider or the accented/weak beat relationship.
 const clickSoundLevels={janczary:1,shaker:2.1,hihat:2.3,bongosy:1,klasyczny:1.1,digital:1.75};
 const bongoBuffers=new WeakMap();
-function clickBongos(t,accent){
+function clickBongos(t,accent,hit){
   const data=window.SeengBongos;
   if(!data)return clickJanczary(t);
   let buffers=bongoBuffers.get(ctx);
@@ -638,15 +638,15 @@ function clickBongos(t,accent){
     bongoBuffers.set(ctx,buffers);
   }
   const src=ctx.createBufferSource();
-  src.buffer=accent>=.99?buffers.low:buffers.high;
+  src.buffer=buffers[hit]||(accent>=.99?buffers.low:buffers.high);
   src.connect(dest);src.onended=()=>src.disconnect();src.start(t);
 }
-function click(t,soft,output=ctx.destination){
+function click(t,soft,output=ctx.destination,bongoHit){
   const accent=typeof soft==="number"?soft:soft?.55:1;
   const m=ctx.createGain();m.gain.value=accent*(clickSoundLevels[snd]??1);m.connect(output);if(rev)m.connect(reverbIn(output));dest=m;
   if(snd==="shaker")noise(t,.13,"bandpass",4500,.9,.22,.02);
   else if(snd==="hihat")noise(t,.05,"highpass",7500,.7,.2,0);
-  else if(snd==="bongosy")clickBongos(t,accent);
+  else if(snd==="bongosy")clickBongos(t,accent,bongoHit);
   else if(snd==="klasyczny"){tone(t,950,.05,.28,"sine",650);noise(t,.02,"bandpass",2000,1,.15,0)}
   else if(snd==="digital")tone(t,1000,.06,.16,"sine");
   else clickJanczary(t);
@@ -726,8 +726,12 @@ function startClicks(total,after,fn){
       // Keep the 6/8 internal eighth-note clock so visual dots and bar duration remain correct.
       if(ph===0)pattern=compound?[0,1/3,2/3]:countInBeat?[0]:subdivision==="eighth"?[0,.5]:subdivision==="swing"?[0,2/3]:subdivision==="triplet"?[0,1/3,2/3]:[0];
       // The metronome is an independent mixer channel in backing mode.
-      if(shouldPlayClick(v4Tab,audioEnabled,countInBeat)&&(ph===0||(!countInBeat&&(!compound||subdivision!=="dotted"))))
-        click(t,ph>0?.45:k%beats===0?1:.8,(countInBeat?countInAudio:clickAudio).input);
+      if(shouldPlayClick(v4Tab,audioEnabled,countInBeat)&&(ph===0||(!countInBeat&&(!compound||subdivision!=="dotted")))){
+        // Alternate the two existing bongo hits on eighth notes, including
+        // all six eighths of compound meter. Count-in still uses main beats.
+        const bongoHit=!countInBeat&&subdivision==="eighth"?((compound?k+ph:ph)%2===0?"high":"low"):undefined;
+        click(t,ph>0?.45:k%beats===0?1:.8,(countInBeat?countInAudio:clickAudio).input,bongoHit);
+      }
       if(compound||ph===0)setTimeout(()=>flash(k+(compound?ph:0),g),Math.max(0,(t-ctx.currentTime)*1000));
       next+=60/bpm*((pattern[ph+1]??1)-pattern[ph]);
       if(++ph>=pattern.length){ph=0;bt+=compound?3:1;if(bt===after)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000))}

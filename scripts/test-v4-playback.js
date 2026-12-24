@@ -9,7 +9,7 @@ const sandbox={
  ctx,transportAudio:null,clickAudio:null,countInAudio:null,previewClickGain:null,retiringAudio:new Set(),v4Tab:"click",audioEnabled:true,backingClickEnabled:true,clickVolume:75,beats:4,subdivision:"quarter",counting:false,bpm:120,gen:0,timer:null,ui:{},
  makeTransportAudio(kind){return {input:++nextBus,kind,output:{gain:param()}}},disconnectAudio(bus){disconnected.push(bus.input);sandbox.retiringAudio.delete(bus)},
  Backing:{reset(){backingResets++},scoreFor(){return {tracks:{melody:[[0,1,60]]}}}},scheduleBacking(){},cancelBackingStart(){},paintInterludeButton(){},prepareBacking(){},paintBackingStatus(){},songNow(){return {}},setTimeout(fn,delay){callbacks.push({fn,delay})},setInterval(fn){beatTick=fn;return ++busy},clearInterval(){beatTick=null},
- stopClicks(){sandbox.gen++;for(const bus of [sandbox.transportAudio,sandbox.clickAudio,sandbox.countInAudio])if(bus)sandbox.disconnectAudio(bus);sandbox.transportAudio=sandbox.clickAudio=sandbox.countInAudio=null},click(t,soft,input){clicks.push({t,soft,input})},flash(){}
+ stopClicks(){sandbox.gen++;for(const bus of [sandbox.transportAudio,sandbox.clickAudio,sandbox.countInAudio])if(bus)sandbox.disconnectAudio(bus);sandbox.transportAudio=sandbox.clickAudio=sandbox.countInAudio=null},click(t,soft,input,bongoHit){clicks.push({t,soft,input,bongoHit})},flash(){}
 };
 vm.createContext(sandbox);
 vm.runInContext(get("function startClicks(","function setBpm(")+get("function shouldPlayClick(","function paintIntro(")+get("function setClickVolume(","let snd="),sandbox);
@@ -57,6 +57,9 @@ for(const meter of [2,3,4,6])for(const sub of (meter===6?["eighth","dotted"]:["q
  const nextOffset=sub==="eighth"?(meter===6?1/6:.25):sub==="triplet"?1/6:sub==="swing"?1/3:.5;
  assert(Math.abs(regular[1].t-boundary-nextOffset)<1e-7,"selected subdivision resumes");
  assert.equal(sandbox.subdivision,sub);
+ assert(count.every(c=>c.bongoHit===undefined),"count-in uses meter beats, not eighth-note bongo alternation");
+ if(sub==="eighth")assert(regular.every((c,i)=>c.bongoHit===(i%2===0?"high":"low")),"eighths alternate high and low bongo hits across the bar");
+ else assert(regular.every(c=>c.bongoHit===undefined));
 }
 sandbox.counting=false;
 console.log("V4 click routing, independent mixer mute and volume, count-in, synchronized start and continuous clock checks passed");
