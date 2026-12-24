@@ -382,12 +382,15 @@ function layoutScreen(d){
     if(previewY!==null){sc.style.transform="translateY("+previewY+"px)";return;}
   }
   InterludeView.clearLayout(sc);
-  var active=typeof d.activeLine==="number"&&Math.floor(d.activeLine)===d.activeLine?rows[d.activeLine]:null;
+  var layoutLine=typeof d.layoutLine==="number"?d.layoutLine:d.activeLine;
+  var active=typeof layoutLine==="number"&&Math.floor(layoutLine)===layoutLine?rows[layoutLine]:null;
+  var highlight=typeof d.activeLine==="number"&&Math.floor(d.activeLine)===d.activeLine?rows[d.activeLine]:null;
   var windowLine=typeof d.windowLine==="number"&&Math.floor(d.windowLine)===d.windowLine&&d.windowLine>=0?rows[d.windowLine]:null;
   var top=screen.clientWidth*.025;
   if(windowLine){
     var last=rows[Math.min(d.windowLine+3,rows.length-1)];
     var yy=Math.min(top-windowLine.offsetTop,screen.clientHeight-top-last.offsetTop-last.offsetHeight);
+    if(highlight&&highlight!==active)yy=Math.min(yy,screen.clientHeight-top-highlight.offsetTop-highlight.offsetHeight);
     if(active)yy=Math.max(yy,top-active.offsetTop);
     sc.style.transform="translateY("+yy+"px)";
   }else if(!mobile&&rows.length&&typeof d.progress==="number"&&isFinite(d.progress)){
@@ -403,6 +406,33 @@ function layoutScreen(d){
   }
 }
 
+// Advance just the next lyric highlight independently of the polling
+// interval. The server message age uses the server clock, not the device's.
+var lyricCueTimer=null;
+function lyricCueWait(cue,m){
+  if(!cue||typeof cue.afterMs!=="number"||!isFinite(cue.afterMs)||cue.afterMs<0||cue.afterMs>2500)return null;
+  if(typeof m.publishedAt!=="number"||typeof m.serverAt!=="number"||!isFinite(m.publishedAt)||!isFinite(m.serverAt))return null;
+  var age=Math.max(0,m.serverAt-m.publishedAt);
+  // Do not schedule from an old disconnected state.
+  if(age>4000)return null;
+  var transit=typeof m.transitMs==="number"&&isFinite(m.transitMs)?Math.max(0,Math.min(250,m.transitMs/2)):0;
+  return Math.max(0,cue.afterMs-age-transit);
+}
+function paintLyricLine(index){
+  Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===index)});
+}
+function updateLyricCue(d,m){
+  clearTimeout(lyricCueTimer);lyricCueTimer=null;paintLyricLine(d.activeLine);
+  var cue=d.lyricCue;
+  if(!d.playing||d.interlude>0||d.countIn>0||d.introActive===true||!cue||typeof cue.line!=="number"||cue.line!==d.activeLine+1||cue.line>=sc.querySelectorAll(".l").length)return;
+  var wait=lyricCueWait(cue,m);if(wait===null)return;
+  function showNext(){
+    // Preserve the actual scroll anchor and only advance the read-ahead cue.
+    paintLyricLine(cue.line);d.activeLine=cue.line;
+    if(lastLayoutData===d)layoutScreen(d);
+  }
+  if(wait<=0)showNext();else lyricCueTimer=setTimeout(showNext,wait);
+}
 // Animate independently of the 700 ms polling interval. The pilot sends the
 // most recently scheduled audible beat, its period and remaining musical time.
 var interludeClock=null,interludeTimer=null;
@@ -545,9 +575,7 @@ function start(){
       if(receiver)receiver.observe(d.audioCast);
       sc.classList.toggle("hide-chords",!invite&&d.hideChords===true);
       sc.classList.toggle("block-view",!!d.song);
-      Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===d.activeLine)});
-
-      lastLayoutData=d;layoutScreen(d);
+      lastLayoutData=d;updateLyricCue(d,m);layoutScreen(d);
 
       if((d.interlude>0||d.countIn>0||d.introActive===true)&&(d.oc==="ov s"||d.oc==="ov s interlude")){
         updateTVInterlude(d);
@@ -559,10 +587,10 @@ function start(){
 
     }
     function poll(){
-      var req=new XMLHttpRequest();
+      var pollStarted=Date.now(),req=new XMLHttpRequest();
       req.open("GET","/api/ably-token?action=state&ticket="+encodeURIComponent(session.tv)+(!joined&&!mobile?"&pairing=1":""),true);
       req.timeout=10000;
-      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(!joined&&!mobile){var p=state.confirmation;pairConfirmation=p&&/^\d{6}$/.test(p.code)&&p.ttl>0?{code:p.code,until:Date.now()+Math.min(75000,p.ttl)}:null;paintPair()}if(state.data&&state.id!==lastId){receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
+      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(!joined&&!mobile){var p=state.confirmation;pairConfirmation=p&&/^\d{6}$/.test(p.code)&&p.ttl>0?{code:p.code,until:Date.now()+Math.min(75000,p.ttl)}:null;paintPair()}if(state.data&&state.id!==lastId){state.transitMs=Math.max(0,Date.now()-pollStarted);receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
       req.onerror=req.ontimeout=function(){setTimeout(poll,2500)};
       req.send();
     }

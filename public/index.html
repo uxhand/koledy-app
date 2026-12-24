@@ -358,7 +358,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 <div id="pilot"></div>
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
-<script src="/data/timeline.js?v=musicxml-2"></script>
+<script src="/data/timeline.js?v=musicxml-3"></script>
 <script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script><script src="/data/audio-cast.js?v=2"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
@@ -457,6 +457,10 @@ function measure(){
 let timeline={lines:[],boundaries:[],duration:0};
 function lineStart(i){return timeline.lines[Math.max(0,i)]?.start||0}
 function musicalLine(ahead=0){return timelineIndex(timeline,scoreBeats+ahead)}
+function currentLyricCue(){
+  const stopAt=interludeEnabled?timeline.boundaries.find(n=>n>scoreBeats+1e-7&&!interludeDone.has(n)):undefined;
+  return lyricCue(timeline,scoreBeats,bpm,beats,stopAt??Infinity);
+}
 function lyricWindow(){const index=musicalLine(),line=timeline.lines[index];if(!line)return -1;let start=index;while(start>0&&timeline.lines[start-1].block===line.block&&timeline.lines[start-1].pass===line.pass)start--;return start+Math.floor((index-start)/2)*2}
 function syncTimeline(song){timeline=buildScoreTimeline(song,(b,i)=>repeatCount({label:b.ref?"Refren":"Zwrotka"},i));}
 function beatLength(){const meter=Backing.playbackMeter(K.find(s=>s.id===cur));return meter[0]*4/meter[1]}
@@ -464,7 +468,9 @@ function showSyncedWindow(){
   const index=lyricWindow();if(index<0||!lines[index])return;
   const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)],top=tv.clientWidth*.025;
   y=Math.min(top-first.offsetTop,tv.clientHeight-top-lastLine.offsetTop-lastLine.offsetHeight);
-  const active=lines[musicalLine()];if(active)y=Math.max(y,top-active.offsetTop);
+  const cue=currentLyricCue(),active=lines[cue.current],highlight=lines[cue.active];
+  if(highlight&&highlight!==active)y=Math.min(y,tv.clientHeight-top-highlight.offsetTop-highlight.offsetHeight);
+  if(active)y=Math.max(y,top-active.offsetTop);
 }
 function showIntroPanel(){return connected&&!!cur&&!edit&&intro&&!playing&&!counting}
 function apply(){
@@ -475,7 +481,7 @@ function apply(){
   }else if(ov.__interludeView?.kind==="intro"&&ov.__interludeView.title.parentNode===ov){ov.className="ov";ov.textContent=""}
   if(showCountdown){const top=InterludeView.align(sc,lines,musicalLine(),tv,inIntro?1:0);if(top!==null)y=top}
   else InterludeView.clearLayout(sc);
-  const active=showCountdown?-1:playing?musicalLine():selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
+  const active=showCountdown?-1:playing?currentLyricCue().active:selectedStart;lines.forEach((line,i)=>line.classList.toggle("active-lyric",i===active));
   sc.style.transform="translateY("+y+"px)";
 }
 let selectedStart=-1,dragOrigin=0,dragMoved=false,dragLine=null;
@@ -1454,9 +1460,16 @@ function pushTV(force){
   const interlude=inInterlude?InterludeView.barsLeft(remainingBars,interludeTotalBars):0,countIn=inCount?InterludeView.barsLeft(remainingBars,2):0;
   const meter=displayedMeter(),overlayText=inIntro?"♫ Wstęp muzyczny aktywny":inCount?"♫ Nabicie "+meter+" · "+countIn+" / 2 takty":inInterlude?"♫ Przygrywka "+meter+" · "+interlude+" / "+interludeTotalBars+" takty":ov.textContent;
   const castId=tvCast?tvCast.requestId():"";
-  const m=JSON.stringify([castId,tvTextScale,position.measure,position.verse,yy,overlayText,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,inIntro,inIntro&&held,Math.floor(scoreBeats),playing?musicalLine():selectedStart,showCountdown?metroPulseAt:0,inCount?countInAnchor?.at:0]);
+  const cue=playing&&!showCountdown?currentLyricCue():null;
+  const activeLine=showCountdown?-1:cue?cue.active:selectedStart;
+  const layoutLine=showCountdown?-1:playing?musicalLine():selectedStart;
+  // Predict only the next visual change, at most 2.5 seconds ahead. TV
+  // polling can then paint it on time without changing the musical clock.
+  const cueDelay=cue&&cue.nextAt!==null?(cue.nextAt-scoreBeats)/cue.speed*1000:Infinity;
+  const nextCue=cue&&cue.next>=0&&cueDelay<=2500?{line:cue.next,afterMs:Math.max(0,Math.round(cueDelay))}:null;
+  const m=JSON.stringify([castId,tvTextScale,position.measure,position.verse,yy,overlayText,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,inIntro,inIntro&&held,Math.floor(scoreBeats),activeLine,layoutLine,nextCue?.line??-1,interludeEnabled,showCountdown?metroPulseAt:0,inCount?countInAnchor?.at:0]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={audioCast:castId,tvTextScale:sessionWithoutTV?1:tvTextScale,interlude,countIn,introActive:inIntro,introRunning:inIntro&&held&&metroPulseAt>0,meter,hideChords:hideTVChords,y:yy,o:overlayText,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:showCountdown?-1:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={audioCast:castId,tvTextScale:sessionWithoutTV?1:tvTextScale,interlude,countIn,introActive:inIntro,introRunning:inIntro&&held&&metroPulseAt>0,meter,hideChords:hideTVChords,y:yy,o:overlayText,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine,layoutLine,lyricCue:nextCue,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(showCountdown){
     msg.interludeNextLine=musicalLine();msg.interludeRemainingBars=remainingBars;msg.interludeTotalBars=inInterlude?interludeTotalBars:inCount?2:1;
     msg.interludeAt=inCount&&countInAnchor&&remainingBars>=2&&now<countInAnchor.at?countInAnchor.at:now;

@@ -147,7 +147,7 @@ module.exports=async(req,res)=>{
           if(pending)confirmation={code:confirmDigits(key,pending.challenge),ttl:Math.max(0,pending.until-Date.now())};
         }catch(e){/* Pairing failure must not block TV state. */}
       }
-      return res.status(200).json({id:latest?.id||null,data:latest?{...(full?{h:full.data.h}:{}),...latest.data}:null,confirmation});
+      return res.status(200).json({id:latest?.id||null,data:latest?{...(full?{h:full.data.h}:{}),...latest.data}:null,confirmation,publishedAt:latest?.timestamp||null,serverAt:Date.now()});
     }catch(error){return res.status(503).json({error:"State unavailable"});}
   }
   const now=Date.now();
