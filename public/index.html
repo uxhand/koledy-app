@@ -359,7 +359,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script><script src="/data/audio-cast.js?v=2"></script>
+<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script><script src="/data/audio-cast.js?v=3"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -1401,7 +1401,7 @@ function paintTVCast(){
   if(!ui.tvCastButton||!tvCast)return;
   const state=tvCast.state(),active=state==="active",pending=state==="pending";
   ui.tvCastButton.setAttribute("aria-pressed",String(active||pending));
-  ui.tvCastButton.querySelector("span").textContent=active?"Dźwięk na TV · wyłącz":pending?"Anuluj łączenie":"Dźwięk na TV";
+  ui.tvCastButton.querySelector("span").textContent=active?"Dźwięk na telefon":pending?"Anuluj łączenie":"Dźwięk na TV";
   ui.tvCastStatus.textContent=tvCast.message();
   ui.tvCastStatus.hidden=!tvCast.message();
 }
@@ -1578,6 +1578,8 @@ async function connect(code,withoutTV=false){
     setInterval(() => pushTV(true),5000);
 
     status.hidden = true;
+    // Pairing grants the signed TV session; local-only previews stay local.
+    if(!withoutTV&&tvCast&&tvCast.state()==="idle")tvCast.start();
 
   } catch(error){
 
