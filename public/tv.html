@@ -320,6 +320,8 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 
 
 html,body,.tv{background:#151f37}.sc.joining{height:100%;padding:0 3vw;display:flex;align-items:center;justify-content:center}.join{width:100%;position:relative}.join-pair{display:flex;align-items:center;justify-content:center}.tv-welcome-brand,.tv-qr-column,.join-pair>.room-code{box-sizing:border-box;width:33.333%;padding:1.6vw;margin:0;background:transparent;border:0;border-radius:0}.tv-welcome-brand,.tv-qr-column{border-right:1px solid #71809a}.tv-welcome-mark{color:#E6C97E;font:700 6vw/.85 Arial,sans-serif;letter-spacing:.7vw}.tv-welcome-brand h1.tv-brand{font:700 3.7vw/1.2 Arial,sans-serif;color:#E6C97E;letter-spacing:-.04em;margin:1vw 0}.tv-welcome-brand .brand-tagline{display:block;color:white;font:600 1.8vw Arial,sans-serif;margin:0}.tv-features{text-align:left;margin:2vw auto 0;width:85%;font:600 1.8vw/2 Arial,sans-serif}.tv-qr-column .qr{display:block;width:24vw;margin:auto;padding:.6vw;border-radius:1vw}.tv-qr-column #connection-status{color:white;font:600 1.8vw/1.3 Arial,sans-serif;margin:1vw 0}.join-pair>.room-code .room-label{color:white;font-size:2vw;letter-spacing:0}.join-pair>.room-code .room-digits{color:#E6C97E;border:2px solid #E6C97E;border-radius:1vw;font:700 4.4vw/1.5 Arial,sans-serif;letter-spacing:.04em}.join-pair>.room-code p{color:white;font-size:1.7vw}.join>[data-language-toggle]{position:absolute;right:0;top:-5vw}.sc.pair-confirming .tv-welcome-brand,.sc.pair-confirming .tv-qr-column{display:none}.sc.pair-confirming .join-pair>.room-code{width:100%;border:3px solid #E6C97E;padding:3%}.sc.pair-confirming .join-pair>.room-code .room-digits{font-size:11vw;border:0}.sc.pair-confirming .join-pair>.room-code .room-label{font-size:4vw}.sc.pair-confirming .join-pair>.room-code p{font-size:2.5vw}
+
+.tv-welcome-mark{box-sizing:border-box;width:12vw;height:12vw;margin:0 auto;border:1px solid #E6C97E;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:5vw;line-height:.9;letter-spacing:.5vw}
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
 <script src="/data/i18n.js?v=19"></script><script src="/data/interlude.js?v=4"></script>
@@ -437,7 +439,7 @@ function showJoin(msg){
   sc.innerHTML =
     '<div class="join">' +
     '<div class="join-pair">' +
-    '<div class="tv-welcome-brand"><div class="tv-welcome-mark">ee<br>o</div><h1 class="tv-brand">seeng.app</h1><span class="brand-tagline">Zobacz i śpiewaj</span><div class="tv-features"><div>♫ &nbsp; Tekst i akordy</div><div>♬ &nbsp; Nuty</div><div>♩ &nbsp; Click / metronom</div></div></div>' +
+    '<div class="tv-welcome-brand"><div class="tv-welcome-mark"><span>ee</span><span>o</span></div><h1 class="tv-brand">seeng.app</h1><span class="brand-tagline">Zobacz i śpiewaj</span><div class="tv-features"><div>♫ &nbsp; Tekst i akordy</div><div>♬ &nbsp; Nuty</div><div>♩ &nbsp; Click / metronom</div></div></div>' +
     '<div class="tv-qr-column">'+(qrSvg ? '<div class="qr">'+qrSvg+'</div>' : '')+'<p id="connection-status"></p></div>' +
     (ticket ? '<div class="room-code"><div class="room-label" id="pair-label">Kod pokoju</div><div class="room-digits" id="pair-digits" aria-live="polite"></div><p id="pair-hint">Wpisz kod w śpiewniku na telefonie.</p></div>' : '') +
     '</div>' +
