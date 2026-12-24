@@ -291,6 +291,7 @@ html.start-screen .start-heading{padding-top:0;justify-content:flex-start;align-
 
 html.start-screen:not(.pair-confirm-screen) .start-heading{margin-bottom:24px}html.start-screen:not(.pair-confirm-screen) main{box-sizing:border-box;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:20px}html.start-screen:not(.pair-confirm-screen) .start-connect{margin-top:auto;flex-shrink:0;padding:0;background:#151f37}html.start-screen:not(.pair-confirm-screen) .start-welcome{margin-bottom:16px}
 .pwa-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.pwa-dialog{position:relative;box-sizing:border-box;width:100%;max-width:380px;max-height:85vh;max-height:85dvh;overflow:auto;background:#151F37;color:white;border:1px solid #71809a;border-radius:20px;padding:24px;text-align:center}.pwa-dialog h2{color:#E6C97E;font-size:23px;margin:12px 0}.pwa-dialog p{margin:8px 0 16px}.pwa-dialog button{cursor:pointer}.pwa-close{position:absolute;top:8px;right:8px;background:transparent;color:white;border:0;font-size:26px}.pwa-install,.pwa-later{width:100%;min-height:48px;margin-top:12px;border-radius:12px}.pwa-install{background:#E6C97E;color:#151F37;border:0;font-weight:700}.pwa-later{background:transparent;color:white;border:1px solid #71809a}.pwa-action{font-size:15px;line-height:1.5}
+.start-heading .welcome-header-actions{position:absolute;right:0;top:0;display:flex;flex-direction:column;gap:6px;align-items:stretch}.start-heading .welcome-header-actions .language-toggle{position:static;width:100%}.welcome-install-small{min-height:40px;padding:4px 6px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px;color:#E6C97E;border:1px solid #71809a;background:transparent;border-radius:8px}.install-glyph{font-size:17px;line-height:1}.start-heading:has(.welcome-install-small){min-height:86px}html.start-screen .start-heading .start-brand{padding-right:82px}html.start-screen .start-heading .welcome-brand-copy .welcome-name{font-size:clamp(20px,6vw,32px)}@media(max-width:360px){.start-heading .welcome-logo-frame{width:62px;height:62px;flex-basis:62px}.start-heading .welcome-logo-frame .welcome-mark{font-size:24px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -304,8 +305,8 @@ var mobile=ios||/Android/i.test(navigator.userAgent);
 function standalone(){return navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;}
 function dismissed(){try{return Date.now()-Number(localStorage.getItem(key)||0)<7*86400000}catch(e){return false}}
 function close(remember){if(remember){try{localStorage.setItem(key,String(Date.now()))}catch(e){}}if(modal){modal.remove();modal=null}}
-function show(){
-if(!mobile||standalone()||dismissed()||modal||!document.documentElement.classList.contains('start-screen')||document.documentElement.classList.contains('pair-confirm-screen')||location.hash)return;
+function show(force){
+if(!mobile||standalone()||(!force&&dismissed())||modal||!document.documentElement.classList.contains('start-screen')||document.documentElement.classList.contains('pair-confirm-screen')||location.hash)return;
 modal=document.createElement('div');modal.className='pwa-overlay';
 modal.innerHTML='<section class="pwa-dialog" role="dialog" aria-modal="true" aria-labelledby="pwa-title"><button type="button" class="pwa-close" aria-label="Zamknij">×</button><img src="/pwa-icon.svg" alt="" width="80" height="80"><h2 id="pwa-title">Zainstaluj seeng.app</h2><p>Patrz i śpiewaj.</p><p>Dodaj aplikację do ekranu głównego i korzystaj z niej bez paska przeglądarki.</p><div class="pwa-action"></div><button type="button" class="pwa-later">Może później</button></section>';
 document.body.appendChild(modal);
@@ -315,7 +316,7 @@ if(deferred){var b=document.createElement('button');b.className='pwa-install';b.
 else{var b=document.createElement('button');b.type='button';b.className='pwa-install';b.textContent='Zainstaluj aplikację';action.appendChild(b);b.onclick=async function(){if(deferred){var prompt=deferred;deferred=null;try{await prompt.prompt();var choice=await prompt.userChoice;close(choice.outcome!=='accepted');return}catch(e){}}var hint=document.createElement('p');hint.textContent=ios?'W Safari naciśnij Udostępnij, wybierz „Do ekranu początkowego”, włącz „Otwórz jako aplikację internetową”, jeśli dostępne, i naciśnij „Dodaj”.':'Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Jeśli tej opcji nie ma, otwórz seeng.app w Chrome.';action.replaceChildren(hint)}}
 modal.querySelector('.pwa-close').focus();
 }
-function schedule(){clearTimeout(timer);timer=setTimeout(show,2000)}
+window.seengInstall=function(){show(true)};window.seengCanInstall=function(){return mobile&&!standalone()};function schedule(){clearTimeout(timer);timer=setTimeout(show,2000)}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;schedule()});
 window.addEventListener('appinstalled',function(){deferred=null;close(false)});
 document.addEventListener('keydown',function(e){if(modal&&e.key==='Escape')close(true)});
@@ -1021,7 +1022,7 @@ let hideTVChords=false,pairChallenge=null;
 // Set to the author's verified Ko-fi profile URL when the account is ready.
 const SUPPORT_URL="";
 function renderWelcome(){
-  const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","o"));logoTitle.append(el("span","welcome-name","seeng.app"));const brandCopy=el("div","welcome-brand-copy");brandCopy.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));brand.append(mark,brandCopy);heading.append(brand,languageButton());
+  const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","o"));logoTitle.append(el("span","welcome-name","seeng.app"));const brandCopy=el("div","welcome-brand-copy");brandCopy.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));brand.append(mark,brandCopy);const actions=el("div","welcome-header-actions");actions.append(languageButton());if(window.seengCanInstall&&window.seengCanInstall()){const install=btn(I18n.lang()==="pl"?"Instaluj":"Install","welcome-install-small",()=>window.seengInstall());install.type="button";const glyph=el("span","install-glyph","↓");glyph.setAttribute("aria-hidden","true");install.prepend(glyph);actions.append(install)}heading.append(brand,actions);
   if(pairChallenge){
     // Avoid the welcome area and the first-step instructions while the
     // pending connection waits for its second code.
