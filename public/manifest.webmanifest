@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "seeng.app",
+  "short_name": "seeng.app",
+  "description": "Patrz i śpiewaj",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#151F37",
+  "theme_color": "#151F37",
+  "icons": [
+    {
+      "src": "/seeng-logo.png",
+      "sizes": "1200x1200",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
