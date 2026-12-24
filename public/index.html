@@ -288,6 +288,8 @@ html.start-screen{--bg:#151f37;--card:#151f37;--fg:#fff;--muted:#c0c9db;--gold:#
 .start-heading{padding-top:44px}.start-heading .start-brand{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}.welcome-logo-frame{width:88px;height:88px;flex:0 0 88px;margin:0}.welcome-logo-frame .welcome-mark{font-size:34px;margin:4px auto;letter-spacing:4px;padding-left:4px}.welcome-brand-copy{min-width:0;text-align:left}.welcome-brand-copy .welcome-name{font-size:clamp(25px,8vw,38px);white-space:nowrap}.start-heading .welcome-brand-copy .brand-tagline{margin:4px 0 0;font-size:clamp(12px,3.8vw,17px)}.start-connect .welcome-connect{justify-content:center;text-align:center;position:relative}.start-connect .welcome-connect svg{position:absolute;left:18px}@media(max-width:350px){.start-heading .start-brand{gap:10px}.welcome-logo-frame{width:76px;height:76px;flex-basis:76px}.welcome-logo-frame .welcome-mark{font-size:29px}}
 
 html.start-screen .start-heading{padding-top:0;justify-content:flex-start;align-items:flex-start}html.start-screen .start-heading .start-brand{justify-content:flex-start;width:auto;max-width:100%;padding-right:44px;box-sizing:border-box}html.start-screen .start-heading .welcome-brand-copy .welcome-name{font-size:clamp(23px,7vw,34px)}
+
+html.start-screen:not(.pair-confirm-screen) .start-heading{margin-bottom:24px}html.start-screen:not(.pair-confirm-screen) main{box-sizing:border-box;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:20px}html.start-screen:not(.pair-confirm-screen) .start-connect{margin-top:auto;flex-shrink:0;padding:0;background:#151f37}html.start-screen:not(.pair-confirm-screen) .start-welcome{margin-bottom:16px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -1034,7 +1036,7 @@ function renderWelcome(){
   const open=btn("Połącz z TV","welcome-connect",()=>{panel.hidden=!panel.hidden;open.setAttribute("aria-expanded",String(!panel.hidden));});open.type="button";open.setAttribute("aria-expanded","false");open.prepend(svg("camera"));
   const features=el("div","start-features");[["♫","Tekst i akordy"],["♬","Nuty"],["♩","Click / metronom"]].forEach(([symbol,label])=>{const item=el("div");item.append(el("strong",null,symbol),el("span",null,label));features.append(item)});
   c.append(open,panel,local);
-  pi.append(heading,features,c,welcome);
+  pi.append(heading,features,welcome,c);
 }
 function renderPilot(){
   document.documentElement.classList.toggle("start-screen",!connected);
