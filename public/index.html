@@ -296,6 +296,7 @@ html.start-screen:not(.pair-confirm-screen) .start-heading{margin-bottom:24px}ht
 html.start-screen:not(.pair-confirm-screen) main{padding-top:24px}
 
 html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:20px;padding-right:20px}html.start-screen .welcome-logo-frame{box-shadow:none;filter:none}
+.key-card .key-meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:44px}.key-card .key-meter>.meter-info{justify-content:center;text-align:left}.key-card .key-meter .v4-key-toggle{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;padding:0;margin:0;display:grid;place-items:center;position:relative;justify-self:end;transform:none}.key-card .v4-key-toggle::after{content:"";display:block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);border-radius:1px}.key-card .v4-key-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}.key-card .v4-key-toggle:active{transform:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
@@ -1071,6 +1072,7 @@ function renderWelcome(){
   c.append(open,panel,local);
   pi.append(heading,features,welcome,c);
 }
+let v4KeyOpen=false;
 function renderPilot(){
   document.documentElement.classList.toggle("start-screen",!connected);
   document.documentElement.classList.toggle("pair-confirm-screen",!connected&&!!pairChallenge);
@@ -1141,7 +1143,7 @@ function renderPilot(){
   r1.append(btn("− Półton",null,()=>{pol=Math.max(-6,pol-1);renderTV();renderPilot()}),btn("+ Półton",null,()=>{pol=Math.min(6,pol+1);renderTV();renderPilot()}),bf);
   const rE=el("div","row eq");
   const hideBtn=btn(hideTVChords?"Pokaż akordy":"Ukryj akordy",null,()=>{hideTVChords=!hideTVChords;sc.classList.toggle("local-hide-chords",hideTVChords&&!document.querySelector(".preview-tools").hidden);renderPilot();pushTV(true)});hideBtn.setAttribute("aria-pressed",String(hideTVChords));rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)),hideBtn);
-  c3.append(h3,r1,rE);pi.append(c3,c2);
+  const toggle=btn("","v4-key-toggle",()=>{v4KeyOpen=!v4KeyOpen;renderPilot()});toggle.setAttribute("aria-label",v4KeyOpen?"Zwiń ustawienia tonacji":"Rozwiń ustawienia tonacji");toggle.setAttribute("aria-expanded",String(v4KeyOpen));h3.append(toggle);c3.append(h3);if(v4KeyOpen)c3.append(r1,rE);pi.append(c3,c2);
 }
 window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
 renderTV();renderPilot();
