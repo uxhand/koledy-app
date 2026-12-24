@@ -4,7 +4,7 @@
   "use strict";
   const names=["melody","chords","bass","arpeggio"],levels={melody:.34,chords:.18,bass:.30,arpeggio:.23};
   let bank=null,loading=null,state="idle",audioContext=null;
-  let plan=null,source=null,layout=null,plannedRhythm=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
+  let plan=null,source=null,layout=null,plannedRhythm=null,plannedBassPulse=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
   const voiceTracks=new WeakMap();
   function scoreFor(song){
     if(!song)return null;
@@ -54,7 +54,24 @@
     }
     return result;
   }
-  function planEvents(score,timeline,meter,subdivision="eighth"){
+  function bassPulseFor(meter,subdivision){
+    return subdivision==="eighth"?(meter?.[1]===8&&meter[0]===6?1.5:1):0;
+  }
+  function bassEvents(notes,pulse,gridOffset=0){
+    if(!Array.isArray(notes))return [];
+    if(!pulse)return notes;
+    const result=[];
+    // Repeat only existing bass notes on primary beats. Keep written
+    // chord changes and rests intact, even when they fall off the grid.
+    for(const [start,end,note] of notes){
+      for(let t=start;t<end-1e-7;){
+        const next=(Math.floor((t+gridOffset+1e-7)/pulse)+1)*pulse-gridOffset;
+        result.push([t,Math.min(end,next),note]);t=next;
+      }
+    }
+    return result;
+  }
+  function planEvents(score,timeline,meter,subdivision="quarter"){
     if(!score||!timeline)return [];
     const spans=[];
     for(const l of timeline.lines){
@@ -63,11 +80,11 @@
         last.end=l.end;last.sourceEnd=l.sourceEnd;
       }else spans.push({start:l.start,end:l.end,sourceStart:l.sourceStart,sourceEnd:l.sourceEnd,verse:l.verse});
     }
-    const rhythm=arpeggioRhythm(meter,subdivision),arp=arpeggioEvents(score.tracks.chords,meter,rhythm);
+    const rhythm=arpeggioRhythm(meter,subdivision),arp=arpeggioEvents(score.tracks.chords,meter,rhythm),bassPulse=bassPulseFor(meter,subdivision);
     const result=[];
     for(const span of spans){
       const offset=span.start-span.sourceStart;
-      const parts={...score.tracks,arpeggio:rhythm==="eighth"?arp:arpeggioEvents(score.tracks.chords,meter,rhythm,offset)};
+      const parts={...score.tracks,arpeggio:rhythm==="eighth"?arp:arpeggioEvents(score.tracks.chords,meter,rhythm,offset),bass:bassEvents(score.tracks.bass,bassPulse,offset)};
       for(const track of names)for(const [start,end,note] of parts[track]||[]){
         const from=Math.max(start,span.sourceStart),to=Math.min(end,span.sourceEnd);
         if(to-from>1e-7)result.push({track,note,start:span.start+from-span.sourceStart,end:span.start+to-span.sourceStart});
@@ -168,13 +185,13 @@
     };
     if(drain)setTimeout(dispose,1500);else dispose();
   }
-  function invalidate(){reset();source=layout=plan=plannedRhythm=null}
-  function resetArpeggio(){
-    for(const src of voices)if(voiceTracks.get(src)==="arpeggio"){
+  function invalidate(){reset();source=layout=plan=plannedRhythm=plannedBassPulse=null}
+  function resetTrack(trackId){
+    for(const src of voices)if(voiceTracks.get(src)===trackId){
       try{src.stop()}catch{}
       voices.delete(src);
     }
-    for(const key of scheduled)if(typeof key==="string"&&key.startsWith("arpeggio:"))scheduled.delete(key);
+    for(const key of scheduled)if(typeof key==="string"&&key.startsWith(trackId+":"))scheduled.delete(key);
   }
   function updateTrack(track){
     const gain=gains.get(track.id);
@@ -214,11 +231,13 @@
     const {context,song,timeline,tracks,output,position,limit,tempo,transpose,interlude,subdivision}=options;
     const score=scoreFor(song);
     if(!bank||state!=="ready"||audioContext!==context||!score||!output||!Number.isFinite(position)||tempo<=0)return;
-    const meter=playbackMeter(song),rhythm=arpeggioRhythm(meter,subdivision);
+    const meter=playbackMeter(song),rhythm=arpeggioRhythm(meter,subdivision),pulse=bassPulseFor(meter,subdivision);
     if(source!==score||layout!==timeline){
-      invalidate();source=score;layout=timeline;plannedRhythm=rhythm;plan=planEvents(score,timeline,meter,rhythm);
-    }else if(plannedRhythm!==rhythm){
-      resetArpeggio();plannedRhythm=rhythm;plan=planEvents(score,timeline,meter,rhythm);
+      invalidate();source=score;layout=timeline;plannedRhythm=rhythm;plannedBassPulse=pulse;plan=planEvents(score,timeline,meter,subdivision);
+    }else if(plannedRhythm!==rhythm||plannedBassPulse!==pulse){
+      if(plannedRhythm!==rhythm)resetTrack("arpeggio");
+      if(plannedBassPulse!==pulse)resetTrack("bass");
+      plannedRhythm=rhythm;plannedBassPulse=pulse;plan=planEvents(score,timeline,meter,subdivision);
     }
     if(route!==output){
       reset();route=output;
@@ -235,5 +254,5 @@
       scheduled.add(key);playNote(context,e,track,position,limit,tempo,transpose,time);
     }
   }
-  root.Backing={scoreFor,playbackMeter,arpeggioEvents,planEvents,interludeEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
+  root.Backing={scoreFor,playbackMeter,arpeggioEvents,planEvents,bassEvents,bassPulseFor,interludeEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
 })(typeof window==="undefined"?globalThis:window);

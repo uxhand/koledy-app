@@ -42,6 +42,14 @@ for(const rhythm of ["swing","triplet"]){
  assert(Math.abs(offbeat[1][0]-2/3)<1e-7,"next note rejoins the metronome grid");
 }
 assert.deepEqual(asArray(B.arpeggioEvents(waltz,[6,8],"triplet")),asArray(B.arpeggioEvents(waltz,[6,8])));
+assert.equal(B.bassPulseFor([4,4],"eighth"),1);
+assert.equal(B.bassPulseFor([3,4],"eighth"),1);
+assert.equal(B.bassPulseFor([6,8],"eighth"),1.5);
+assert.equal(B.bassPulseFor([4,4],"swing"),0);
+assert.deepEqual(asArray(B.bassEvents([[0,4,36]],1)),[[0,1,36],[1,2,36],[2,3,36],[3,4,36]]);
+assert.deepEqual(asArray(B.bassEvents([[0,3,36]],1.5)),[[0,1.5,36],[1.5,3,36]]);
+assert.deepEqual(asArray(B.bassEvents([[0,1.5,36],[2,3,43]],1)),[[0,1,36],[1,1.5,36],[2,3,43]]);
+
 
 const bank=JSON.parse(read("backing/instruments.json"));
 for(const name of ["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki"])assert(bank.patches[name]?.length,name+" patch missing");
@@ -62,6 +70,16 @@ for(const song of ctx.songs){
   assert.equal(new Set(arpeggio.map(e=>[e.start,e.end,e.note].join(":"))).size,arpeggio.length,"no doubled arpeggio events");
 
   for(const name of ["melody","chords","bass","arpeggio"])assert(plan.some(e=>e.track===name),song.id+" missing "+name);
+  const eighthBass=B.planEvents(score,t,B.playbackMeter(song),"eighth");
+  assert.deepEqual(asArray(eighthBass.filter(e=>e.track!=="bass")),asArray(plan.filter(e=>e.track!=="bass")));
+  const bassPulse=B.bassPulseFor(B.playbackMeter(song),"eighth");
+  for(const e of eighthBass.filter(e=>e.track==="bass")){
+    assert(e.end-e.start<=bassPulse+1e-7);
+    const l=t.lines.find(l=>e.start>=l.start-1e-7&&e.start<l.end-1e-7);
+    assert(l);
+    const start=l.sourceStart+e.start-l.start,end=start+e.end-e.start;
+    assert(score.tracks.bass.some(([a,b,n])=>n===e.note&&start>=a-1e-7&&end<=b+1e-7),"bass stays within existing written notes");
+  }
   for(const rhythm of ["swing","triplet"]){
     const changed=B.planEvents(score,t,B.playbackMeter(song),rhythm);
     assert.deepEqual(asArray(changed.filter(e=>e.track!=="arpeggio")),asArray(plan.filter(e=>e.track!=="arpeggio")),"other tracks and event keys unchanged");
@@ -153,7 +171,7 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  chordTrack.enabled=true;B.reset();
  // Live division changes clear and replace just arpeggio, not the notes
  // already scheduled by melody, chord and bass tracks.
- const live={...options,position:0,tempo:1,subdivision:"eighth"};
+ const live={...options,position:0,tempo:1,subdivision:"quarter"};
  const base=created.length;B.schedule(live);
  const initialVoices=created.slice(base),arpGain=arp.volume/100*.23;
  const arps=initialVoices.filter(v=>Math.abs(v.target.target.gain.value-arpGain)<1e-9);
@@ -165,6 +183,16 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  assert(created.slice(swingStart).length>0&&created.slice(swingStart).every(v=>Math.abs(v.target.target.gain.value-arpGain)<1e-9));
  const tripletStart=created.length;B.schedule({...live,subdivision:"triplet"});
  assert(created.slice(tripletStart).length>0&&created.slice(tripletStart).every(v=>Math.abs(v.target.target.gain.value-arpGain)<1e-9));
+ B.reset();
+ const bassStart=created.length;B.schedule(live);
+ const bassGain=tracks.find(t=>t.id==="bass").volume/100*.30;
+ const originalVoices=created.slice(bassStart),bassVoices=originalVoices.filter(v=>Math.abs(v.target.target.gain.value-bassGain)<1e-9);
+ const remaining=originalVoices.filter(v=>!bassVoices.includes(v));
+ assert(bassVoices.length>0&&remaining.length>0);
+ const eighthStart=created.length;B.schedule({...live,subdivision:"eighth"});
+ assert(bassVoices.every(v=>v.cancelled),"change to eighths reschedules bass only");
+ assert(remaining.every(v=>!v.cancelled),"other accompaniment continues");
+ assert(created.slice(eighthStart).length>0&&created.slice(eighthStart).every(v=>Math.abs(v.target.target.gain.value-bassGain)<1e-9));
  B.reset();
  console.log("Sample-bank decoding, scheduling, transposition, level and boundary checks passed.");
 })().catch(e=>{console.error(e);process.exit(1)});
