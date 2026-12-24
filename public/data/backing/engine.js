@@ -2,7 +2,7 @@
    Source positions and repeat structure come from the same timeline as lyrics. */
 (function(root){
   "use strict";
-  const names=["melody","chords","bass"],levels={melody:.34,chords:.18,bass:.30};
+  const names=["melody","chords","bass","guitarArp","harpArp"],levels={melody:.34,chords:.18,bass:.30,guitarArp:.23,harpArp:.23};
   let bank=null,loading=null,state="idle",audioContext=null;
   let plan=null,source=null,layout=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
   function scoreFor(song){
@@ -15,7 +15,29 @@
   function playbackMeter(song){
     return song?.score==="przybiezeli-do-betlejem.musicxml"&&scoreFor(song)?[4,4]:song?.meter||[4,4];
   }
-  function planEvents(score,timeline){
+  // Play the user's specified arpeggiation of each existing chord.
+  // Never invent a harmony or pitch: use only the chord's root, third
+  // and fifth, and stop at its original end (including any silence).
+  function arpeggioEvents(chords,meter){
+    if(!Array.isArray(chords)||!meter||meter[1]!==4||![3,4].includes(meter[0]))return [];
+    const groups=new Map();
+    for(const [start,end,note] of chords){
+      if(end<=start)continue;
+      const key=start+":"+end;
+      if(!groups.has(key))groups.set(key,{start,end,notes:[]});
+      groups.get(key).notes.push(note);
+    }
+    const step=meter[0]===3?1:.5,order=meter[0]===3?[0,1,2]:[0,1,2,1],result=[];
+    for(const {start,end,notes} of groups.values()){
+      const triad=[...new Set(notes)].sort((a,b)=>a-b).slice(0,3);
+      if(triad.length!==3)continue;
+      for(let i=0,t=start;t<end-1e-7;i++,t=start+i*step){
+        result.push([t,Math.min(end,t+step),triad[order[i%order.length]]]);
+      }
+    }
+    return result;
+  }
+  function planEvents(score,timeline,meter){
     if(!score||!timeline)return [];
     const spans=[];
     for(const l of timeline.lines){
@@ -24,8 +46,10 @@
         last.end=l.end;last.sourceEnd=l.sourceEnd;
       }else spans.push({start:l.start,end:l.end,sourceStart:l.sourceStart,sourceEnd:l.sourceEnd,verse:l.verse});
     }
+    const arp=arpeggioEvents(score.tracks.chords,meter);
+    const parts={...score.tracks,guitarArp:arp,harpArp:arp};
     const result=[];
-    for(const span of spans)for(const track of names)for(const [start,end,note] of score.tracks[track]||[]){
+    for(const span of spans)for(const track of names)for(const [start,end,note] of parts[track]||[]){
       const from=Math.max(start,span.sourceStart),to=Math.min(end,span.sourceEnd);
       if(to-from>1e-7)result.push({track,note,start:span.start+from-span.sourceStart,end:span.start+to-span.sourceStart});
     }
@@ -36,7 +60,7 @@
     if(bank&&audioContext===context)return Promise.resolve();
     if(loading&&audioContext===context)return loading;
     audioContext=context;state="loading";
-    loading=fetch("/data/backing/instruments.json?v=1",{credentials:"same-origin"})
+    loading=fetch("/data/backing/instruments.json?v=2",{credentials:"same-origin"})
       .then(r=>{if(!r.ok)throw Error("Sample bank unavailable");return r.json()})
       .then(data=>{
         if(audioContext!==context)return;
@@ -90,7 +114,7 @@
     // Apply level envelope to the existing sample; no pitches or rhythms are generated.
     const short=Math.min(.012,duration/3),tail=Math.min(.09,duration/3);
     env.gain.setValueAtTime(0,now);env.gain.linearRampToValueAtTime(1,now+short);
-    const plucked=["Fortepian","Rhodes","Gitara","Gitara basowa","Kontrabas"].includes(track.instrument);
+    const plucked=["Fortepian","Rhodes","Gitara","Harfa","Gitara basowa","Kontrabas"].includes(track.instrument);
     env.gain.linearRampToValueAtTime(plucked?.35:.85,now+Math.max(short,duration-tail));
     env.gain.linearRampToValueAtTime(0,now+duration);
     src.connect(env);env.connect(gains.get(event.track));
@@ -102,7 +126,7 @@
     const {context,song,timeline,tracks,output,position,limit,tempo,transpose}=options;
     const score=scoreFor(song);
     if(!bank||state!=="ready"||audioContext!==context||!score||!output||!Number.isFinite(position)||tempo<=0)return;
-    if(source!==score||layout!==timeline){invalidate();source=score;layout=timeline;plan=planEvents(score,timeline)}
+    if(source!==score||layout!==timeline){invalidate();source=score;layout=timeline;plan=planEvents(score,timeline,playbackMeter(song))}
     if(route!==output){
       reset();route=output;
       for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);gain.connect(output);gains.set(track.id,gain)}
@@ -112,9 +136,9 @@
       const e=plan[i];if(e.start>=horizon)break;
       if(e.end<=position||e.start>=limit||scheduled.has(i))continue;
       const track=tracks.find(t=>t.id===e.track);
-      if(!track||!gains.has(e.track))continue;
+      if(!track||!gains.has(e.track)||!track.enabled)continue;
       scheduled.add(i);playNote(context,e,track,position,limit,tempo,transpose,time);
     }
   }
-  root.Backing={scoreFor,playbackMeter,planEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
+  root.Backing={scoreFor,playbackMeter,arpeggioEvents,planEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
 })(typeof window==="undefined"?globalThis:window);

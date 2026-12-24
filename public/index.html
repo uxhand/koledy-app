@@ -307,6 +307,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 .v4-click-settings .v4-track-row>span{font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
 .v4-click-mute[hidden]{display:none}
 .v4-click-settings .chips{margin:0}
+.v4-arp-caption{margin-left:auto;text-align:right}
 .v4-mode-panel[hidden]{display:none}
 .v4-mode-panel{display:grid;gap:10px;border-top:1px solid var(--cardl);padding-top:12px}
 .v4-key-toggle{min-width:40px;min-height:36px;font-size:24px;line-height:1}.v4-mixer{display:grid;gap:10px;margin-bottom:12px}.v4-track{border:1px solid var(--btnl);border-radius:8px;padding:8px;display:grid;gap:8px}.v4-track-row{display:flex;align-items:center;gap:8px}.v4-track-row select{margin-left:auto;max-width:48%;min-width:0;background:var(--btn);color:var(--fg);padding:6px;border-radius:6px}.v4-track-row input{flex:1;min-width:0;accent-color:#E6C97E}.v4-track-row button{min-width:36px;padding:4px}.v4-note{font-size:12px;color:var(--muted);margin:0}
@@ -314,7 +315,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=23"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=24"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -354,7 +355,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-2"></script>
-<script src="/data/backing/scores.js?v=1"></script><script src="/data/backing/engine.js?v=1"></script>
+<script src="/data/backing/scores.js?v=1"></script><script src="/data/backing/engine.js?v=2"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -1195,7 +1196,14 @@ function renderWelcome(){
   c.append(open,panel,local);
   pi.append(heading,features,welcome,c);
 }
-let v4KeyOpen=false,v4Tab="click";const v4Tracks=[["melody","Melodia",["Fortepian","Flet","Skrzypce","Obój"],80],["chords","Akordy",["Rhodes","Fortepian","Gitara","Organy"],65],["bass","Bas",["Gitara basowa","Kontrabas","Synth Bass"],75]].map(([id,name,options,volume])=>({id,name,options,volume,instrument:options[0],enabled:true}));
+let v4KeyOpen=false,v4Tab="click";
+const v4Tracks=[
+  ["melody","Melodia",["Flet","Fortepian","Skrzypce","Obój"],80,true],
+  ["chords","Akordy",["Rhodes","Fortepian","Gitara","Organy","Smyczki"],65,true],
+  ["bass","Bas",["Kontrabas","Gitara basowa","Synth Bass"],75,true],
+  ["guitarArp","Gitara",["Gitara"],55,false],
+  ["harpArp","Harfa",["Harfa"],55,false]
+].map(([id,name,options,volume,enabled])=>({id,name,options,volume,instrument:options[0],enabled,arpeggio:id==="guitarArp"||id==="harpArp"}));
 function addPlaybackModes(card){
   const tabs=el("div","v4-tabs"),buttons=new Map(),panels=new Map();
   tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Tryb odtwarzania");
@@ -1223,20 +1231,25 @@ function addPlaybackModes(card){
   const score=Backing.scoreFor(songNow());
   for(const track of v4Tracks){
     const item=el("div","v4-track"),row=el("div","v4-track-row");
-    if(!score?.tracks[track.id]?.length){
+    if(!score?.tracks[track.arpeggio?"chords":track.id]?.length){
       item.classList.add("v4-track-unavailable");row.append(el("strong",null,track.name),el("span","v4-note","Brak partii"));item.append(row);mixer.append(item);continue;
     }
-    const mute=btn("",null,()=>{track.enabled=!track.enabled;paintTrack();Backing.updateTrack(track)}),select=el("select");
-    for(const name of track.options){const option=el("option",null,name);option.value=name;select.append(option)}
-    select.value=track.instrument;select.setAttribute("aria-label",track.name);select.onchange=()=>{track.instrument=select.value;if(v4Tab==="backing")resetBackingRoute()};
-    row.append(mute,el("strong",null,track.name),select);
+    const mute=btn("",null,()=>{track.enabled=!track.enabled;paintTrack();Backing.updateTrack(track)});
+    row.append(mute,el("strong",null,track.name));
+    let select=null;
+    if(track.options.length>1){
+      select=el("select");
+      for(const name of track.options){const option=el("option",null,name);option.value=name;select.append(option)}
+      select.value=track.instrument;select.setAttribute("aria-label",track.name);select.onchange=()=>{track.instrument=select.value;if(v4Tab==="backing")resetBackingRoute()};
+      row.append(select);
+    }else if(track.arpeggio)row.append(el("span","v4-note v4-arp-caption",beats===3?"Arpeggio · ćwierćnuty":"Arpeggio · ósemki"));
     const level=el("div","v4-track-row"),range=el("input"),value=el("span",null,track.volume+"%");
     range.type="range";range.min=0;range.max=100;range.value=track.volume;range.setAttribute("aria-label","Głośność: "+track.name);
     range.oninput=()=>{track.volume=Number(range.value);value.textContent=track.volume+"%";Backing.updateTrack(track)};
     function paintTrack(){
       mute.textContent=track.enabled?"🔊":"🔇";
       mute.setAttribute("aria-label","Włącz lub wycisz: "+track.name);mute.setAttribute("aria-pressed",String(track.enabled));
-      select.disabled=range.disabled=!track.enabled;
+      range.disabled=!track.enabled;if(select)select.disabled=!track.enabled;
     }
     paintTrack();level.append(range,value);item.append(row,level);mixer.append(item);
   }

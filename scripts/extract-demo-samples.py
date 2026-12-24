@@ -32,6 +32,7 @@ programs={
     "Gitara":(24,[48,60,72]),"Kontrabas":(32,[36,48]),"Gitara basowa":(33,[36,48]),
     "Synth Bass":(38,[36,48]),"Skrzypce":(40,[60,72,84]),"Obój":(68,[60,72,84]),
     "Flet":(73,[60,72,84]),
+    "Harfa":(46,[48,60,72]),"Smyczki":(48,[48,60,72]),
 }
 samples={};patches={}
 for name,(program,keys) in programs.items():
