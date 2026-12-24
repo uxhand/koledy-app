@@ -9,7 +9,7 @@ source=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '.hq-source')
 dest=pathlib.Path('public/data/backing/hq')
 dest.mkdir(parents=True,exist_ok=True)
 plan=json.loads((source/'plan.json').read_text())
-names={'flute':'Flet','rhodes':'Rhodes','contrabass':'Kontrabas','strings':'Smyczki','guitar':'Gitara','harp':'Harfa','piano':'Fortepian','organ':'Organy','glockenspiel':'Dzwonki'}
+names={'flute':'Flet','rhodes':'Rhodes','contrabass':'Kontrabas','strings':'Smyczki','guitar':'Gitara','harp':'Harfa','piano':'Fortepian','organ':'Organy','glockenspiel':'Dzwonki','electricbass':'Gitara basowa'}
 # Allow incremental additions without re-encoding unrelated instrument banks.
 manifest_path=dest/'manifest.json'
 sources_path=dest/'sources.json'
@@ -59,7 +59,7 @@ for key,name in names.items():
         # Match near-peak RMS, retaining the natural envelope and tone.
         rms_block=np.sqrt(np.mean(a[:min(len(a),rate*2)].reshape(-1,ch)**2,axis=1))
         power=np.sqrt(np.convolve(rms_block**2,np.ones(rate//10)/(rate//10),mode='valid'))
-        target={'flute':.12,'strings':.11,'contrabass':.12,'rhodes':.13,'guitar':.12,'harp':.12,'piano':.13,'organ':.115,'glockenspiel':.09}[key]
+        target={'flute':.12,'strings':.11,'contrabass':.12,'rhodes':.13,'guitar':.12,'harp':.12,'piano':.13,'organ':.115,'glockenspiel':.09,'electricbass':.13}[key]
         factor=min(target/max(float(np.max(power)),1e-8),.78/max(float(np.max(np.abs(a))),1e-8))
         a*=factor
         a[:min(len(a),rate//200)]*=np.linspace(0,1,min(len(a),rate//200))[:,None]
@@ -72,7 +72,7 @@ for key,name in names.items():
             a[l1-fade:l1]=a[l1-fade:l1]*(1-w)+a[l0-fade:l0]*w
             loop0=l0/rate; loop1=l1/rate
         fade=min(len(a),int(rate*.10)); a[-fade:]*=np.linspace(1,0,fade)[:,None]
-        mp3=subprocess.check_output(['ffmpeg','-v','error','-f','f32le','-ar',str(rate),'-ac',str(ch),'-i','-','-c:a','libmp3lame','-b:a','160k' if key in ['piano','glockenspiel'] else '112k' if ch==2 else '80k','-f','mp3','-'],input=a.astype('<f4').tobytes())
+        mp3=subprocess.check_output(['ffmpeg','-v','error','-f','f32le','-ar',str(rate),'-ac',str(ch),'-i','-','-c:a','libmp3lame','-b:a','160k' if key in ['piano','glockenspiel'] else '112k' if ch==2 else '96k' if key=='electricbass' else '80k','-f','mp3','-'],input=a.astype('<f4').tobytes())
         # Test that each encoded recording decodes before packaging.
         decoded=subprocess.check_output(['ffmpeg','-v','error','-i','pipe:0','-f','f32le','-'],input=mp3)
         assert len(decoded)>0 and len(mp3)>1000

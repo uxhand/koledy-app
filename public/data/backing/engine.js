@@ -99,11 +99,11 @@
   // V5: sample banks for selected instruments only. A complete
   // patch is replaced atomically; an unsupported codec or failed download
   // leaves the original TimGM patch available.
-  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy"];
+  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy","Gitara basowa"];
   async function loadHQ(context,completed){
     if(typeof context.decodeAudioData!=="function")return [];
     const base="/data/backing/hq/";
-    const response=await fetch(base+"manifest.json?v=3",{credentials:"same-origin"});
+    const response=await fetch(base+"manifest.json?v=4",{credentials:"same-origin"});
     if(!response.ok)throw Error("HQ manifest unavailable");
     const manifest=await response.json();
     if(manifest.version!==1||!manifest.instruments)return [];

@@ -13,9 +13,10 @@ https://creativecommons.org/licenses/by/4.0/
 Changes: selected isolated notes, trimmed, resampled, adjusted gain, encoded as MP3,
 and mapped to playback pitch with small tuning corrections.
 
-Gitara nylonowa:
+Gitara nylonowa oraz gitara basowa (Fender Jazz Bass, fingerstyle):
 Meta Open Sound — Meta and contributors; CC0 1.0 for instrument recordings.
 https://github.com/facebookincubator/Meta-open-sound
+https://github.com/facebookincubator/Meta-open-sound/tree/main/systems/instruments/meta-electric-bass
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Fortepian — Salamander Grand Piano v3 (Yamaha C5):
