@@ -158,8 +158,8 @@
   function playNote(context,event,track,position,limit,tempo,transpose,time){
     const patch=bank.patches[track.instrument];
     if(!patch?.length)return;
-    // The user-selected register for glockenspiel and organ is one octave higher.
-    const note=event.note+transpose+(["Dzwonki","Organy"].includes(track.instrument)?12:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
+    // Glockenspiel uses its high register; organ stays one octave above the score.
+    const note=event.note+transpose+(track.instrument==="Dzwonki"?24:track.instrument==="Organy"?12:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
     if(!s)return;
     const start=Math.max(event.start,position),end=Math.min(event.end,limit);
     const duration=(end-start)/tempo;

@@ -34,9 +34,9 @@ async function test(fail){
   assert.equal(made.length,before+1);
   assert.equal(!!made.at(-1).buffer.hq,name!=="Obój"&&name!==failed);
   if(name==="Dzwonki"||name==="Organy"){
-   const note=69+12,zones=failed===name?old.patches[name]:manifest.instruments[name].zones;
+   const note=69+(name==="Dzwonki"?24:12),zones=failed===name?old.patches[name]:manifest.instruments[name].zones;
    const zone=zones.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a);
-   assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"glockenspiel and organ sound one octave higher with the same pitch class");
+   assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"glockenspiel sounds two octaves and organ one octave above the score");
   }
   B.reset();
  }
