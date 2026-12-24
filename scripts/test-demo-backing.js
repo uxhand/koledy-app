@@ -20,6 +20,29 @@ assert.deepEqual(asArray(B.arpeggioEvents(waltz,[6,8])),[[0,.5,48],[.5,1,52],[1,
 const shortAndGap=[[0,1.25,48],[0,1.25,52],[0,1.25,55],[2,3,53],[2,3,57],[2,3,60]];
 assert.deepEqual(asArray(B.arpeggioEvents(shortAndGap,[4,4])),[[0,.5,48],[.5,1,52],[1,1.25,55],[2,2.5,53],[2.5,3,57]]);
 assert.deepEqual(asArray(B.arpeggioEvents([[0,1,48],[0,1,52]],[4,4])),[]);
+// The selected click subdivision retimes the existing arpeggio sequence.
+for(const [meter,source,beats] of [[[2,4],[[0,2,48],[0,2,52],[0,2,55]],2],[[3,4],waltz,3],[[4,4],chord,4]]){
+ for(const [rhythm,offsets] of [["swing",[0,2/3]],["triplet",[0,1/3,2/3]]]){
+  const events=asArray(B.arpeggioEvents(source,meter,rhythm));
+  assert.equal(events.length,beats*offsets.length);
+  events.forEach((e,i)=>{
+    const beat=Math.floor(i/offsets.length),expected=beat+offsets[i%offsets.length];
+    assert(Math.abs(e[0]-expected)<1e-7);
+    const order=meter[0]===3?[48,52,55]:[48,52,55,52];
+    assert.equal(e[2],order[i%order.length]);
+    assert(e[1]<=beats+1e-7);
+  });
+ }
+}
+for(const rhythm of ["swing","triplet"]){
+ const events=asArray(B.arpeggioEvents(shortAndGap,[4,4],rhythm));
+ assert(events.every(e=>e[1]<=1.25+1e-7||e[0]>=2-1e-7),"written rests remain silent");
+ const offbeat=asArray(B.arpeggioEvents([[.5,2,48],[.5,2,52],[.5,2,55]],[4,4],rhythm));
+ assert.equal(offbeat[0][0],.5,"off-beat chord change stays at its written position");
+ assert(Math.abs(offbeat[1][0]-2/3)<1e-7,"next note rejoins the metronome grid");
+}
+assert.deepEqual(asArray(B.arpeggioEvents(waltz,[6,8],"triplet")),asArray(B.arpeggioEvents(waltz,[6,8])));
+
 const bank=JSON.parse(read("backing/instruments.json"));
 for(const name of ["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki"])assert(bank.patches[name]?.length,name+" patch missing");
 
@@ -39,6 +62,16 @@ for(const song of ctx.songs){
   assert.equal(new Set(arpeggio.map(e=>[e.start,e.end,e.note].join(":"))).size,arpeggio.length,"no doubled arpeggio events");
 
   for(const name of ["melody","chords","bass","arpeggio"])assert(plan.some(e=>e.track===name),song.id+" missing "+name);
+  for(const rhythm of ["swing","triplet"]){
+    const changed=B.planEvents(score,t,B.playbackMeter(song),rhythm);
+    assert.deepEqual(asArray(changed.filter(e=>e.track!=="arpeggio")),asArray(plan.filter(e=>e.track!=="arpeggio")),"other tracks and event keys unchanged");
+    for(const e of changed.filter(e=>e.track==="arpeggio")){
+      const l=t.lines.find(l=>e.start>=l.start-1e-7&&e.start<l.end-1e-7);
+      assert(l);
+      const start=l.sourceStart+e.start-l.start,end=start+e.end-e.start;
+      assert(score.tracks.chords.some(([a,b,n])=>n===e.note&&start>=a-1e-7&&end<=b+1e-7),"arpeggio stays within its written chord");
+    }
+  }
   // No event may extend across the boundaries of its written source material.
   const source={...score.tracks,arpeggio:B.arpeggioEvents(score.tracks.chords,B.playbackMeter(song))};
   for(const e of plan){
@@ -74,7 +107,7 @@ const created=[],gainNodes=[];
 const param=()=>({value:0,ramps:[],setValueAtTime(){},linearRampToValueAtTime(v,t){this.ramps.push([v,t])},cancelScheduledValues(){},setTargetAtTime(v){this.value=v}});
 const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getChannelData(){return new Float32Array(n)}}},
  createGain(){const g={gain:param(),connect(n){this.target=n},disconnect(){}};gainNodes.push(g);return g},
- createBufferSource(){let s={playbackRate:param(),connect(n){this.target=n},disconnect(){},start(t){this.startTime=t;created.push(this)},stop(t){this.stopTime=t}};return s}};
+ createBufferSource(){let s={playbackRate:param(),connect(n){this.target=n},disconnect(){},start(t){this.startTime=t;created.push(this)},stop(t){this.stopTime=t;if(t===undefined)this.cancelled=true}};return s}};
 (async()=>{
  await B.initBank(audio);assert.equal(B.state(),"ready");
  const html=fs.readFileSync(path.join(__dirname,"../public/index.html"),"utf8");
@@ -118,5 +151,20 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  B.reset(); chordTrack.enabled=false;const muted=created.length;
  B.schedule(introOptions);assert.equal(created.length,muted,"muted chord channel respected");
  chordTrack.enabled=true;B.reset();
+ // Live division changes clear and replace just arpeggio, not the notes
+ // already scheduled by melody, chord and bass tracks.
+ const live={...options,position:0,tempo:1,subdivision:"eighth"};
+ const base=created.length;B.schedule(live);
+ const initialVoices=created.slice(base),arpGain=arp.volume/100*.23;
+ const arps=initialVoices.filter(v=>Math.abs(v.target.target.gain.value-arpGain)<1e-9);
+ const other=initialVoices.filter(v=>!arps.includes(v));
+ assert(arps.length>0&&other.length>0);
+ const swingStart=created.length;B.schedule({...live,subdivision:"swing"});
+ assert(arps.every(v=>v.cancelled),"old rhythmic arpeggio voices cancelled");
+ assert(other.every(v=>!v.cancelled),"melody, bass and chord voices continue");
+ assert(created.slice(swingStart).length>0&&created.slice(swingStart).every(v=>Math.abs(v.target.target.gain.value-arpGain)<1e-9));
+ const tripletStart=created.length;B.schedule({...live,subdivision:"triplet"});
+ assert(created.slice(tripletStart).length>0&&created.slice(tripletStart).every(v=>Math.abs(v.target.target.gain.value-arpGain)<1e-9));
+ B.reset();
  console.log("Sample-bank decoding, scheduling, transposition, level and boundary checks passed.");
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -361,7 +361,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=10"></script><script src="/data/audio-cast.js?v=4"></script>
+<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=11"></script><script src="/data/audio-cast.js?v=4"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -861,7 +861,7 @@ function prepareBacking(){
 function scheduleBacking(){
   if(v4Tab!=="backing"||!audioEnabled||!playing||!transportAudio||!ctx||Backing.state()!=="ready")return;
   const speed=bpm/60*(beats===6?1.5:1),advance=Math.max(0,performance.now()-last)/1000*speed;
-  const options={context:ctx,song:songNow(),timeline,tracks:v4Tracks,output:transportAudio.input,tempo:speed,transpose:pol};
+  const options={context:ctx,song:songNow(),timeline,tracks:v4Tracks,output:transportAudio.input,tempo:speed,transpose:pol,subdivision};
   const barBeats=beatLength();
   function scheduleInterlude(boundary,totalBars,position){
     const limit=totalBars*barBeats;
