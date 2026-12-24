@@ -47,3 +47,26 @@ for(const meter of [3,4])for(const mode of ["click","backing"]){
  assert.equal(vm.runInContext("scoreBeats",pilot),meter);
 }
 console.log("2/4-bar mode-specific interlude timing, label, remote clock, count-in and mode-switch checks passed");
+
+// A wczora z wieczora starts with no interlude in either mode, without
+// changing the shared setting of other carols or removing manual control.
+Object.assign(pilot,{stopAll(){},chooseCatalog(){},catalogOf(){return "pl"},savedSongs:{},
+ Backing:{playbackMeter:s=>s.meter},renderTV(){},renderPilot(){},prepareBacking(){},window:{scrollTo(){}},
+ resetBackingRoute(){},cur:"",dbl:false,pol:0,libOpen:false,subdivision:"quarter",bpl:2});
+vm.runInContext(get("function goSong(","function stepSong("),pilot);
+const special={id:"a-wczora-z-wieczora",meter:[3,4],bpm:60},ordinary={id:"other",meter:[3,4],bpm:60};
+for(const mode of ["click","backing"]){
+ pilot.v4Tab=mode;pilot.playing=true;
+ pilot.goSong(special);pilot.last=0;pilot.timeline={boundaries:[3,40],duration:100};
+ vm.runInContext("scoreBeats=2;interludeRemaining=0;interludeDone.clear();paintInterludeButton();tick(1000)",pilot);
+ assert.equal(pilot.ui.interlude["aria-pressed"],"false");
+ assert.equal(vm.runInContext("interludeRemaining",pilot),0);
+ assert.equal(vm.runInContext("scoreBeats",pilot),3);
+ pilot.toggleSongInterlude();assert.equal(pilot.ui.interlude["aria-pressed"],"true");
+ pilot.goSong(ordinary);assert.equal(vm.runInContext("interludeEnabled",pilot),true);
+ pilot.toggleSongInterlude();assert.equal(vm.runInContext("interludeEnabled",pilot),false);
+ pilot.goSong(special);assert.equal(vm.runInContext("interludeEnabled",pilot),false);
+ pilot.goSong(ordinary);assert.equal(vm.runInContext("interludeEnabled",pilot),false);
+ pilot.toggleSongInterlude();
+}
+console.log("Song-specific interlude default and uninterrupted verse transitions verified in both modes");
