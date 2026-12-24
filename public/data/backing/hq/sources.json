@@ -1,0 +1,412 @@
+[
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C3_v1_1.wav",
+    "sha": "ac3b6e4b90480a5a64798c2c399f16ea95754015",
+    "id": "flute-60",
+    "pitch": 60,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2642490
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav",
+    "sha": "7a921854e39f8addf99a4dc8e4b3f27e187142c2",
+    "id": "flute-64",
+    "pitch": 64,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2874126
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav",
+    "sha": "b690a4d0006b73699176dd2fab82a9249966e33b",
+    "id": "flute-69",
+    "pitch": 69,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2706216
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C4_v1_1.wav",
+    "sha": "ea9cc7ff40975e8d3917c6e8fa13f67167e142f2",
+    "id": "flute-72",
+    "pitch": 72,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2722056
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav",
+    "sha": "3f351c4623be881464381ac8de2c3cfef99ac646",
+    "id": "flute-76",
+    "pitch": 76,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2591256
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav",
+    "sha": "3007213aa6264efe0619c7321bf2e8df7966b0a2",
+    "id": "flute-81",
+    "pitch": 81,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 3460842
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_C5_v1_1.wav",
+    "sha": "093129d6a876ce5f004279b2979894d0ed637a8d",
+    "id": "flute-84",
+    "pitch": 84,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2491416
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Woodwinds/Flute/susNV/LDFlute_susNV_E5_v1_1.wav",
+    "sha": "4017163d62316f9eb0a4a5d375de9f7d110dda64",
+    "id": "flute-88",
+    "pitch": 88,
+    "ext": "wav",
+    "instrument": "flute",
+    "size": 2956800
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav",
+    "sha": "8e025f9d9f072fd42a12ff27bad023f95016203f",
+    "id": "contrabass-28",
+    "pitch": 28,
+    "ext": "wav",
+    "instrument": "contrabass",
+    "size": 423964
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+    "sha": "6b42c2b752ac8aa098fa512b1c068229036f9d55",
+    "id": "contrabass-34",
+    "pitch": 34,
+    "ext": "wav",
+    "instrument": "contrabass",
+    "size": 344328
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",
+    "sha": "da8962289a777507e94094c6dde7131916ca1b64",
+    "id": "contrabass-40",
+    "pitch": 40,
+    "ext": "wav",
+    "instrument": "contrabass",
+    "size": 294356
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "sha": "311a5027a127715530f1e723a21f7927d280d493",
+    "id": "contrabass-45",
+    "pitch": 45,
+    "ext": "wav",
+    "instrument": "contrabass",
+    "size": 623260
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav",
+    "sha": "16b7ca596182a49fe693b81ed925df8d2fc1be59",
+    "id": "contrabass-49",
+    "pitch": 49,
+    "ext": "wav",
+    "instrument": "contrabass",
+    "size": 513824
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",
+    "sha": "ba882653db7ef6fcebc5dc0e373707cdca944e62",
+    "id": "contrabass-52",
+    "pitch": 52,
+    "ext": "wav",
+    "instrument": "contrabass",
+    "size": 438040
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+    "sha": "fcd27d29a8c0d520539cef6aad659bf9006ae730",
+    "id": "strings-40",
+    "pitch": 40,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 2468348
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+    "sha": "d6a4a2d1a688c6ccb4e1e1a56b878c9c93df468b",
+    "id": "strings-47",
+    "pitch": 47,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 2372492
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+    "sha": "78f52c49ddc8a357657d92b05cd89f15beb6c717",
+    "id": "strings-53",
+    "pitch": 53,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 2186012
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+    "sha": "73ccb5dc2cc2a07926a1c41aa3c5621b19f420bf",
+    "id": "strings-60",
+    "pitch": 60,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 2444174
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+    "sha": "996ca7e6b1d9541d2f2fd7f53ba88294693893e7",
+    "id": "strings-66",
+    "pitch": 66,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 1585612
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+    "sha": "6d81fcafba04ca992a8b85665a56e60337929ce0",
+    "id": "strings-72",
+    "pitch": 72,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 2063320
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+    "sha": "838b43d3c9e763898817869d411ab26463b7464f",
+    "id": "strings-76",
+    "pitch": 76,
+    "ext": "wav",
+    "instrument": "strings",
+    "size": 2315540
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Harp/KSHarp_A2_mf.wav",
+    "sha": "265383d75cb23b2882ca297e6c50908e3ec8247a",
+    "id": "harp-57",
+    "pitch": 45,
+    "ext": "wav",
+    "instrument": "harp",
+    "size": 2007670
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Harp/KSHarp_E3_mf.wav",
+    "sha": "5c6c7410ae0ff7800214931f9db9a7f52db5987e",
+    "id": "harp-64",
+    "pitch": 52,
+    "ext": "wav",
+    "instrument": "harp",
+    "size": 2461138
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Harp/KSHarp_B3_mf.wav",
+    "sha": "8d06cd55bc871d19f25a2bb1b56c7a567aabbc6b",
+    "id": "harp-71",
+    "pitch": 59,
+    "ext": "wav",
+    "instrument": "harp",
+    "size": 1981130
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Harp/KSHarp_F4_mf.wav",
+    "sha": "a1966639b165b623ac533270d616814cbc5389ef",
+    "id": "harp-77",
+    "pitch": 65,
+    "ext": "wav",
+    "instrument": "harp",
+    "size": 1913498
+  },
+  {
+    "repo": "facebookincubator/Meta-open-sound",
+    "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringLowE_Vel01Finger_Fs2_01.ogg",
+    "sha": "34de9c00413b5e1946b5d4b9f22ca41220c472b8",
+    "id": "guitar-42",
+    "pitch": 42,
+    "ext": "ogg",
+    "instrument": "guitar",
+    "size": 59690
+  },
+  {
+    "repo": "facebookincubator/Meta-open-sound",
+    "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_C3_01.ogg",
+    "sha": "5f5697179fbc6fc505182c7cfe5da38a099fcd90",
+    "id": "guitar-48",
+    "pitch": 48,
+    "ext": "ogg",
+    "instrument": "guitar",
+    "size": 79431
+  },
+  {
+    "repo": "facebookincubator/Meta-open-sound",
+    "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_G3_01.ogg",
+    "sha": "ead4460d52d595f36e7c9727fef95c0fb2d780bd",
+    "id": "guitar-55",
+    "pitch": 55,
+    "ext": "ogg",
+    "instrument": "guitar",
+    "size": 68607
+  },
+  {
+    "repo": "facebookincubator/Meta-open-sound",
+    "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_D4_01.ogg",
+    "sha": "62f0f73d115ea362f25f48ba817a24f9c95e1181",
+    "id": "guitar-62",
+    "pitch": 62,
+    "ext": "ogg",
+    "instrument": "guitar",
+    "size": 58449
+  },
+  {
+    "repo": "facebookincubator/Meta-open-sound",
+    "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringB_Vel01Finger_A4_01.ogg",
+    "sha": "60b424a24ba3b39d33e6187d6ac73f24ff27fba6",
+    "id": "guitar-69",
+    "pitch": 69,
+    "ext": "ogg",
+    "instrument": "guitar",
+    "size": 38902
+  },
+  {
+    "repo": "facebookincubator/Meta-open-sound",
+    "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringB_Vel01Finger_Ds5_01.ogg",
+    "sha": "68a8e7129dc0850c6f63a969affa93a455ca7958",
+    "id": "guitar-75",
+    "pitch": 75,
+    "ext": "ogg",
+    "instrument": "guitar",
+    "size": 20883
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_040__E2_3.flac",
+    "sha": "727fb1b7b0d29cb7511d8c52cb78f1e023b43204",
+    "id": "rhodes-40",
+    "pitch": 40,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 513504
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_045__A2_3.flac",
+    "sha": "c6470b5680b53816a95b45d1806f90759aba78af",
+    "id": "rhodes-45",
+    "pitch": 45,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 463274
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_050__D3_3.flac",
+    "sha": "8970fbc2e91f99ce117cf0b02a8cd0e50924d243",
+    "id": "rhodes-50",
+    "pitch": 50,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 453110
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_055__G3_3.flac",
+    "sha": "629763bf64811f781666ec2bdc4ba4a056209c0e",
+    "id": "rhodes-55",
+    "pitch": 55,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 487949
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_059__B3_3.flac",
+    "sha": "fb0565b2733d6debff40fd515719f10d0f40d56a",
+    "id": "rhodes-59",
+    "pitch": 59,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 312602
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_065__F4_3.flac",
+    "sha": "132712270ccef37d6d394113b80cab2987bc2087",
+    "id": "rhodes-65",
+    "pitch": 65,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 373553
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_071__B4_4.flac",
+    "sha": "e4afc1b9cc79c843295ccc75a5ed87b4b9cf7753",
+    "id": "rhodes-71",
+    "pitch": 71,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 336365
+  },
+  {
+    "repo": "sfzinstruments/jlearman.jRhodes3d",
+    "path": "jRhodes3d-mono/A_076__E5_4.flac",
+    "sha": "43aa20a4d2d65401be8da71caf53dd636f6b0376",
+    "id": "rhodes-76",
+    "pitch": 76,
+    "ext": "flac",
+    "instrument": "rhodes",
+    "size": 153623
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Harp/KSHarp_A4_mf.wav",
+    "sha": "acbece38a84e886cb5516e0f29d6ff5d38900fe1",
+    "id": "harp-69-high",
+    "pitch": 69,
+    "ext": "wav",
+    "instrument": "harp",
+    "size": 2143618
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Harp/KSHarp_E5_mf.wav",
+    "sha": "20675907d698db011d0c8bc72cf9af4e7a1ac971",
+    "id": "harp-76-high",
+    "pitch": 76,
+    "ext": "wav",
+    "instrument": "harp",
+    "size": 1171586
+  }
+]

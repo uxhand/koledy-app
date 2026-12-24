@@ -58,13 +58,50 @@
     result.sort((a,b)=>a.start-b.start||a.end-b.end);
     return result;
   }
+  // V5: official isolated recordings for six instruments only. A complete
+  // patch is replaced atomically; an unsupported codec or failed download
+  // leaves the original TimGM patch available.
+  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Harfa"];
+  async function loadHQ(context){
+    if(typeof context.decodeAudioData!=="function")return [];
+    const base="/data/backing/hq/";
+    const response=await fetch(base+"manifest.json?v=1",{credentials:"same-origin"});
+    if(!response.ok)throw Error("HQ manifest unavailable");
+    const manifest=await response.json();
+    if(manifest.version!==1||!manifest.instruments)return [];
+    return (await Promise.all(hqNames.map(async name=>{
+      try{
+        const patch=manifest.instruments[name];
+        if(!patch||!/^([a-z]+)\.bin$/.test(patch.file)||!patch.zones?.length)throw Error("Invalid patch");
+        const response=await fetch(base+patch.file+"?v=1",{credentials:"same-origin"});
+        if(!response.ok)throw Error("HQ sample unavailable");
+        const bytes=await response.arrayBuffer(),buffers={};
+        for(const z of patch.zones){
+          if(!Number.isInteger(z.offset)||!Number.isInteger(z.length)||z.offset<0||z.length<1||z.offset+z.length>bytes.byteLength)throw Error("Invalid HQ sample");
+          const b=await new Promise((resolve,reject)=>{
+            // Both Promise and callback variants of Web Audio are supported.
+            const result=context.decodeAudioData(bytes.slice(z.offset,z.offset+z.length),resolve,reject);
+            if(result?.then)result.then(resolve,reject);
+          });
+          buffers[z.sample]={buffer:b,loop0:z.loop0,loop1:z.loop1};
+        }
+        return {name,zones:patch.zones,buffers};
+      }catch(e){return null}
+    }))).filter(Boolean);
+  }
+  async function loadHQBounded(context){
+    let timeout;
+    try{return await Promise.race([loadHQ(context),new Promise(resolve=>{timeout=setTimeout(()=>resolve([]),12000)})])}
+    catch(e){return []}
+    finally{if(typeof clearTimeout==="function")clearTimeout(timeout)}
+  }
   function initBank(context){
     if(bank&&audioContext===context)return Promise.resolve();
     if(loading&&audioContext===context)return loading;
-    audioContext=context;state="loading";
+    audioContext=context;bank=null;state="loading";
     loading=fetch("/data/backing/instruments.json?v=2",{credentials:"same-origin"})
       .then(r=>{if(!r.ok)throw Error("Sample bank unavailable");return r.json()})
-      .then(data=>{
+      .then(async data=>{
         if(audioContext!==context)return;
         const buffers={};
         for(const [id,s] of Object.entries(data.samples)){
@@ -77,7 +114,11 @@
           }
           buffers[id]={buffer:b,loop0:s.loop0/s.rate,loop1:s.loop1/s.rate};
         }
-        bank={buffers,patches:data.patches};state="ready";
+        const patches={...data.patches};
+        const hq=await loadHQBounded(context);
+        if(audioContext!==context)return;
+        for(const patch of hq){patches[patch.name]=patch.zones;Object.assign(buffers,patch.buffers)}
+        bank={buffers,patches};state="ready";
       }).catch(e=>{if(audioContext===context){state="error";bank=null}throw e})
         .finally(()=>{if(audioContext===context)loading=null});
     return loading;
@@ -114,10 +155,11 @@
       src.loop=true;src.loopStart=s.loop0;src.loopEnd=s.loop1;
     }
     // Apply level envelope to the existing sample; no pitches or rhythms are generated.
-    const short=Math.min(.012,duration/3),tail=Math.min(.09,duration/3);
+    const short=Math.min(zone.recorded?.005:.012,duration/3),tail=Math.min(.09,duration/3);
     env.gain.setValueAtTime(0,now);env.gain.linearRampToValueAtTime(1,now+short);
     const plucked=["Fortepian","Rhodes","Gitara","Harfa","Gitara basowa","Kontrabas"].includes(track.instrument);
-    env.gain.linearRampToValueAtTime(plucked?.35:.85,now+Math.max(short,duration-tail));
+    // The new recordings already contain the natural decay/attack dynamics.
+    env.gain.linearRampToValueAtTime(zone.recorded?1:plucked?.35:.85,now+Math.max(short,duration-tail));
     env.gain.linearRampToValueAtTime(0,now+duration);
     src.connect(env);env.connect(gains.get(event.track));
     const set=voices;set.add(src);

@@ -359,7 +359,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script><script src="/data/audio-cast.js?v=4"></script>
+<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=5"></script><script src="/data/audio-cast.js?v=4"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -554,7 +554,13 @@ function makeTransportAudio(kind="backing"){
   const input=ctx.createGain(),delay=ctx.createDelay(1.2),output=ctx.createGain();
   delay.delayTime.value=currentClickDelay();
   output.gain.value=kind==="backing"?1:clickVolume/100;
-  input.connect(delay);delay.connect(output);if(window.AudioCast)AudioCast.route(ctx,output);else output.connect(ctx.destination);
+  input.connect(delay);delay.connect(output);
+  // One subtle room send for the instrument sum; the click and count-in
+  // keep their own unchanged, independent sound settings.
+  if(kind==="backing"&&typeof ctx.createConvolver==="function"){
+    try{delay.connect(reverbIn(output,.13))}catch(e){}
+  }
+  if(window.AudioCast)AudioCast.route(ctx,output);else output.connect(ctx.destination);
   return {input,delay,output,kind};
 }
 function setClickVolume(value){
@@ -596,7 +602,7 @@ function tone(t,freq,dur,gain,type,end){
   g.gain.exponentialRampToValueAtTime(.001,t+dur);
   o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.01);
 }
-function reverbIn(output){
+function reverbIn(output,wet=.28){
   if(verbRoutes.has(output))return verbRoutes.get(output);
   if(!verbImpulse){
     const len=Math.floor(ctx.sampleRate*.9),ir=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -604,7 +610,7 @@ function reverbIn(output){
     verbImpulse=ir;
   }
   const convolver=ctx.createConvolver();convolver.buffer=verbImpulse;
-  const w=ctx.createGain();w.gain.value=.28;
+  const w=ctx.createGain();w.gain.value=wet;
   convolver.connect(w);w.connect(output);
   verbRoutes.set(output,convolver);
   return convolver;
@@ -1278,6 +1284,7 @@ function addPlaybackModes(card){
     }
     paintTrack();level.append(range,value);item.append(row,level);mixer.append(item);
   }
+  const credits=el("a","v4-note","Źródła brzmień");credits.href="/data/backing/hq/CREDITS.txt";credits.target="_blank";credits.rel="noopener";mixer.append(credits);
   backingPanel.append(mixer);
   panels.set("click",clickPanel);panels.set("backing",backingPanel);
   function paint(){
@@ -1366,10 +1373,14 @@ function renderPilot(){
   tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const interludeBtn=btn("","interlude-btn",toggleSongInterlude);ui.interlude=interludeBtn;paintInterludeButton();c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
-  if(!sessionWithoutTV&&tvCast){
-    const output=el("div","tv-audio-output"),castButton=ibtn("tvAudio","Dźwięk na TV","tv-audio-button",()=>tvCast.start()),castStatus=el("p","v4-note");
-    castStatus.setAttribute("role","status");ui.tvCastButton=castButton;ui.tvCastStatus=castStatus;
-    output.append(castButton,castStatus);c2.append(output);paintTVCast();
+  {
+    const output=el("div","tv-audio-output"),localButton=ibtn("vol","Telefon / Bluetooth","tv-audio-button",restoreLocalAudio),castStatus=el("p","v4-note");
+    castStatus.setAttribute("role","status");ui.tvCastStatus=castStatus;ui.localAudioButton=localButton;
+    if(!sessionWithoutTV&&tvCast){
+      const castButton=ibtn("tvAudio","Dźwięk na TV","tv-audio-button",()=>{localAudioMessage="";tvCast.start();paintTVCast()});
+      ui.tvCastButton=castButton;output.append(castButton);
+    }
+    output.append(localButton,castStatus);c2.append(output);paintTVCast();
   }
   addPlaybackModes(c2);
 
@@ -1403,13 +1414,40 @@ const tvCast=window.AudioCast?AudioCast.createSender({
   onState:()=>paintTVCast(),
   onRequest:()=>pushTV(true)
 }):null;
+let localAudioMessage="";
+async function restoreLocalAudio(){
+  // A TV that confirmed playback intentionally muted local audio. Cancel
+  // that route explicitly before requesting the operating system output.
+  if(tvCast)tvCast.stop();
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const resume=ctx.resume();
+    if(typeof ctx.setSinkId==="function"){
+      // Firefox/Chrome availability varies; only invoke a supported chooser.
+      if(typeof navigator.mediaDevices?.selectAudioOutput==="function"){
+        try{
+          const device=await navigator.mediaDevices.selectAudioOutput();
+          await ctx.setSinkId(device.deviceId);
+        }catch(e){await ctx.setSinkId("").catch(()=>{})}
+      }else await ctx.setSinkId("").catch(()=>{});
+    }
+    await resume;
+    localAudioMessage="Wyjście lokalne aktywne. Wybierz słuchawki Bluetooth w ustawieniach dźwięku urządzenia.";
+  }catch(e){localAudioMessage="Nie udało się uruchomić dźwięku. Sprawdź ustawienia Bluetooth i dotknij Start."}
+  paintTVCast();
+}
 function paintTVCast(){
-  if(!ui.tvCastButton||!tvCast)return;
-  const state=tvCast.state(),active=state==="active",pending=state==="pending";
-  ui.tvCastButton.setAttribute("aria-pressed",String(active||pending));
-  ui.tvCastButton.querySelector("span").textContent=active?"Dźwięk na telefon":pending?"Anuluj łączenie":"Dźwięk na TV";
-  ui.tvCastStatus.textContent=tvCast.message();
-  ui.tvCastStatus.hidden=!tvCast.message();
+  if(!ui.tvCastStatus)return;
+  const state=tvCast?.state()||"idle",active=state==="active",pending=state==="pending";
+  if(ui.tvCastButton){
+    ui.tvCastButton.setAttribute("aria-pressed",String(active||pending));
+    ui.tvCastButton.querySelector("span").textContent=active?"Dźwięk na TV":pending?"Anuluj łączenie":"Dźwięk na TV";
+    ui.tvCastButton.disabled=active;
+  }
+  if(ui.localAudioButton)ui.localAudioButton.setAttribute("aria-pressed",String(!active&&!pending));
+  const message=tvCast?.message()||localAudioMessage;
+  ui.tvCastStatus.textContent=message;
+  ui.tvCastStatus.hidden=!message;
 }
 window.addEventListener("pagehide",()=>{if(tvCast)tvCast.stop()});
 function showInvite(){

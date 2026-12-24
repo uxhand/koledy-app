@@ -1,0 +1,27 @@
+SEENG V5 — źródła nagrań instrumentów
+
+Flet, kontrabas pizzicato, smyczki (sekcje wiolonczel i skrzypiec), harfa:
+VSCO 2 Community Edition — Versilian Studios and contributors.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+https://github.com/sgossner/VSCO-2-CE
+
+Rhodes:
+jRhodes3d — Jeffrey Learman.
+The source LICENSE permits redistribution of the samples under CC BY 4.0.
+https://github.com/sfzinstruments/jlearman.jRhodes3d
+https://creativecommons.org/licenses/by/4.0/
+Changes: selected isolated notes, trimmed, resampled, adjusted gain, encoded as MP3,
+and mapped to playback pitch with small tuning corrections.
+
+Gitara nylonowa:
+Meta Open Sound — Meta and contributors; CC0 1.0 for instrument recordings.
+https://github.com/facebookincubator/Meta-open-sound
+https://creativecommons.org/publicdomain/zero/1.0/
+
+All new recordings: trimmed, gain-adjusted, resampled and encoded.
+Sustained recordings include a crossfade between two parts of the same recording.
+Original source filenames and Git blob hashes: sources.json.
+No new musical arrangement or song material is included.
+
+Remaining original instruments and fallback: TimGM6mb.
+See ../NOTICE.txt and ../LICENSE-TimGM6mb.txt.
