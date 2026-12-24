@@ -1337,7 +1337,7 @@ function renderPilot(){
 
   const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
-  const m=ibtn("metronome","Dźwięk","sound-toggle",toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
+  const m=ibtn("metronome","On/Off","sound-toggle",toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
   const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – bez uruchamiania tekstu i nut");
   
   const bd=btn("REF x2",null,()=>{
