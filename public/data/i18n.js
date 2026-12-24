@@ -39,7 +39,7 @@
     "Dźwięk jest niedostępny w tej przeglądarce.":"Audio is unavailable in this browser.",
     "Podkład testowy · melodia, akordy i bas z zapisu.":"Demo backing · melody, chords and bass from the score.",
     "Brak partii":"No part",
-    "Włącz lub wycisz: Click":"Enable or mute click","Głośność: Click":"Click volume",
+    "Metronom":"Click","Włącz lub wycisz: Metronom":"Enable or mute click","Głośność: Metronom":"Click volume",
     "Harfa":"Harp","Smyczki":"Strings","Arpeggio · ćwierćnuty":"Arpeggio · quarter notes","Arpeggio · ósemki":"Arpeggio · eighth notes",
     "Podkład":"Backing track","Metronom / podkład":"Metronome / backing","Tryb odtwarzania":"Playback mode","Dźwięk":"Sound",
     "Brak podkładu audio. Nabicie i tekst działają; mikser jest w przygotowaniu.":"No backing audio yet. Count-in and lyrics are available; the mixer is in development.",

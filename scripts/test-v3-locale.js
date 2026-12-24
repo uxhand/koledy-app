@@ -27,4 +27,7 @@ assert.equal(en.text('Metrum'),'Meter');
 assert.equal(pl.text('Meter'),'Metrum');
 assert.equal(en.text('Zmień piosenkę'),'Change song');
 assert.equal(pl.text('Change song'),'Zmień piosenkę');
+assert.equal(en.text('Metronom'),'Click');assert.equal(pl.text('Click'),'Metronom');
+assert.equal(en.text('Głośność: Metronom'),'Click volume');assert.equal(pl.text('Click volume'),'Głośność: Metronom');
+assert.equal(en.text('Rytm · 4/4'),'Rhythm · 4/4');assert.equal(pl.text('Rhythm · 4/4'),'Rytm · 4/4');
 console.log('V3 locale and IP endpoint checks passed');

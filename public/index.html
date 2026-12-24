@@ -319,7 +319,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=27"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=28"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -1242,9 +1242,9 @@ function addPlaybackModes(card){
   // Move one shared settings panel between the tabs. There is only
   // one sound selector, one reverb setting and one click volume.
   const clickSettings=el("div","v4-click-settings");
-  const clickHead=el("div","v4-track-row"),clickLabel=el("strong",null,"Click");
+  const clickHead=el("div","v4-track-row"),clickLabel=el("strong",null,"Metronom");
   const clickMute=btn("","v4-click-mute v4-speaker",()=>{toggleBackingClick();paintClickMute()});
-  clickMute.setAttribute("aria-label","Włącz lub wycisz: Click");
+  clickMute.setAttribute("aria-label","Włącz lub wycisz: Metronom");
   function paintClickMute(){
     clickMute.replaceChildren(svg(backingClickEnabled?"vol":"volOff"));
     clickMute.setAttribute("aria-pressed",String(backingClickEnabled));
@@ -1252,7 +1252,7 @@ function addPlaybackModes(card){
   paintClickMute();clickHead.append(clickMute,clickLabel);
   const clickLevel=el("div","v4-track-row"),clickRange=el("input"),clickValue=el("span",null,clickVolume+"%");
   clickRange.type="range";clickRange.min=0;clickRange.max=100;clickRange.value=clickVolume;
-  clickRange.setAttribute("aria-label","Głośność: Click");
+  clickRange.setAttribute("aria-label","Głośność: Metronom");
   clickRange.oninput=()=>{setClickVolume(clickRange.value);clickValue.textContent=clickVolume+"%"};
   clickLevel.append(clickRange,clickValue);
   clickSettings.append(clickHead,clickLevel,soundBox());
@@ -1290,14 +1290,14 @@ function addPlaybackModes(card){
   function paint(){
     const backing=v4Tab==="backing";
     clickSettings.className=backing?"v4-track v4-click-settings":"v4-click-settings";
-    clickLabel.textContent=backing?"Click":"Dźwięk metronomu";
+    clickLabel.textContent=backing?"Metronom":"Dźwięk metronomu";
     clickMute.hidden=!backing;
     if(backing)status.after(clickSettings);else clickPanel.append(clickSettings);
     for(const [id,b] of buttons){
       const on=id===v4Tab;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;panels.get(id).hidden=!on;
     }
   }
-  const modes=[["click","Click","metronome"],["backing","Podkład","music"]];
+  const modes=[["click","Metronom","metronome"],["backing","Podkład","music"]];
   for(const [id,label,icon] of modes){
     const b=ibtn(icon,label,null,()=>{setPlaybackMode(id);paint()});
     const panel=panels.get(id);
@@ -1335,7 +1335,7 @@ function renderPilot(){
 
   const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
-  const m=ibtn("vol","Dźwięk",null,toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
+  const m=ibtn("metronome","Dźwięk",null,toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
   const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – bez uruchamiania tekstu i nut");
   
   const bd=btn("REF x2",null,()=>{
