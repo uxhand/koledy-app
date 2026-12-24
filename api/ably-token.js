@@ -19,7 +19,8 @@ function verify(key, token, role) {
   const remaining=Number(p[2])-Date.now();
   return remaining>0 && remaining<=SESSION_MS ? {room:p[0],remaining} : null;
 }
-// Six decimal digits are deliberately restricted to the same public network.
+// A six-digit code is sufficient only in the same public network.
+// Different networks require a second short-lived, TV-only confirmation.
 // IPv6 privacy addresses within the same /64 use the same network scope.
 // No clear IP or pilot ticket is stored in the pairing channels.
 const PAIR_MS=90000;
@@ -36,8 +37,8 @@ function networkScope(req,key){
   }
   return crypto.createHmac("sha256",key).update("koledy-pair-network:"+ip).digest("hex");
 }
-function pairChannel(key,scope,code){
-  return "koledy:pair:"+crypto.createHmac("sha256",key).update(scope+":"+code).digest("hex");
+function pairChannel(key,code){
+  return "koledy:pair:"+crypto.createHmac("sha256",key).update("global:"+code).digest("hex");
 }
 function activePairs(page,now){
   return page.items.filter(m=>m.name==="pair"&&m.data&&m.data.until>now&&m.data.exp>now&&m.data.exp<=now+SESSION_MS&&/^[a-f0-9]{32}$/.test(m.data.room));
@@ -45,14 +46,35 @@ function activePairs(page,now){
 async function createPair(ably,key,scope,session,exp,now){
   for(let i=0;i<5;i++){
     const code=String(crypto.randomInt(0,1000000)).padStart(6,"0");
-    const channel=ably.channels.get(pairChannel(key,scope,code));
+    const channel=ably.channels.get(pairChannel(key,code));
     const page=await channel.history({limit:20,direction:"backwards"});
     if(activePairs(page,now).length)continue;
     const until=Math.min(now+PAIR_MS,exp);
-    await channel.publish("pair",{room:session.room,exp,until});
+    await channel.publish("pair",{room:session.room,exp,until,scope});
     return {code,until,ttl:until-now};
   }
   return null;
+}
+function confirmChannel(key,room){
+  return "koledy:pair-confirm:"+crypto.createHmac("sha256",key).update(room).digest("hex");
+}
+function confirmDigits(key,challenge){
+  return String(crypto.createHmac("sha256",key).update("pair-confirm:"+challenge).digest().readUInt32BE(0)%1000000).padStart(6,"0");
+}
+async function pendingConfirmation(ably,key,room,now){
+  const page=await ably.channels.get(confirmChannel(key,room)).history({limit:40,direction:"backwards"});
+  // Ignore finished or expired challenges.
+  const complete=new Set(page.items.filter(m=>m.name==="confirmed").map(m=>m.data?.challenge));
+  return page.items.find(m=>m.name==="challenge"&&m.data?.until>now&&m.data.sessionExp>now&&!complete.has(m.data.challenge))?.data||null;
+}
+async function challengeFor(ably,key,data,now){
+  const pending=await pendingConfirmation(ably,key,data.room,now);
+  if(pending)return pending;
+  const until=Math.min(now+75000,data.exp);
+  const challenge=issue(key,data.room,"pairconfirm",until);
+  const payload={challenge,until,sessionExp:data.exp};
+  await ably.channels.get(confirmChannel(key,data.room)).publish("challenge",payload);
+  return payload;
 }
 module.exports=async(req,res)=>{
   res.setHeader("Cache-Control","no-store");
@@ -69,7 +91,14 @@ module.exports=async(req,res)=>{
       const page=await ably.channels.get("koledy:"+session.room).history({limit:60,direction:"backwards"});
       const messages=page.items.filter(m=>m.name==="tv");
       const latest=messages[0],full=messages.find(m=>Array.isArray(m.data?.h));
-      return res.status(200).json({id:latest?.id||null,data:latest?{...(full?{h:full.data.h}:{}),...latest.data}:null});
+      let confirmation=null;
+      if(req.query.pairing==="1"&&!latest){
+        try{
+          const pending=await pendingConfirmation(ably,key,session.room,Date.now());
+          if(pending)confirmation={code:confirmDigits(key,pending.challenge),ttl:Math.max(0,pending.until-Date.now())};
+        }catch(e){/* Pairing failure must not block TV state. */}
+      }
+      return res.status(200).json({id:latest?.id||null,data:latest?{...(full?{h:full.data.h}:{}),...latest.data}:null,confirmation});
     }catch(error){return res.status(503).json({error:"State unavailable"});}
   }
   const now=Date.now();
@@ -80,9 +109,10 @@ module.exports=async(req,res)=>{
   limits.set(ip,bucket);
   if(++bucket.count>30){res.setHeader("Retry-After","60");return res.status(429).json({error:"Try later"});}
   try{
-    if(req.query.action==="pair-refresh"||req.query.action==="pair-lookup"){
+    if(["pair-refresh","pair-lookup","pair-confirm"].includes(req.query.action)){
       const scope=networkScope(req,key);
-      if(!scope)return res.status(403).json({error:"Pairing requires a known network"});
+      // Unknown network never grants the direct single-code shortcut.
+      const rateScope=scope||"unknown";
       const ably=createHttpClient({key});
       if(req.query.action==="pair-refresh"){
         const session=verify(key,req.query.ticket,"tv");
@@ -94,19 +124,37 @@ module.exports=async(req,res)=>{
       if(!/^\d{6}$/.test(code))return res.status(400).json({error:"Invalid code"});
       // Shared across serverless instances using Ably's short message history.
       // Count all pairing attempts, not just failed attempts.
-      const attempts=ably.channels.get("koledy:pair-attempt:"+scope);
+      const attempts=ably.channels.get("koledy:pair-attempt:"+rateScope);
       const recent=await attempts.history({limit:20,direction:"backwards"});
       if(recent.items.filter(m=>m.name==="attempt"&&Number(m.timestamp)>now-60000).length>=8){
         res.setHeader("Retry-After","60");return res.status(429).json({error:"Try later"});
       }
       await attempts.publish("attempt",{});
-      const page=await ably.channels.get(pairChannel(key,scope,code)).history({limit:20,direction:"backwards"});
+      if(req.query.action==="pair-confirm"){
+        const challenge=req.query.challenge;
+        const session=verify(key,challenge,"pairconfirm");
+        if(!session)return res.status(410).json({error:"Confirmation expired"});
+        const pending=await pendingConfirmation(ably,key,session.room,now);
+        if(!pending||pending.challenge!==challenge)return res.status(410).json({error:"Confirmation expired"});
+        const tries=ably.channels.get("koledy:pair-try:"+crypto.createHmac("sha256",key).update(challenge).digest("hex"));
+        const history=await tries.history({limit:10,direction:"backwards"});
+        if(history.items.filter(m=>m.name==="attempt").length>=5)return res.status(429).json({error:"Try later"});
+        await tries.publish("attempt",{});
+        if(!crypto.timingSafeEqual(Buffer.from(confirmDigits(key,challenge)),Buffer.from(code)))return res.status(403).json({error:"Invalid confirmation"});
+        await ably.channels.get(confirmChannel(key,session.room)).publish("confirmed",{challenge});
+        return res.status(200).json({pilot:issue(key,session.room,"pilot",pending.sessionExp)});
+      }
+      const page=await ably.channels.get(pairChannel(key,code)).history({limit:20,direction:"backwards"});
       const active=activePairs(page,now);
       const rooms=new Set(active.map(m=>m.data.room));
       // Fail closed on concurrent collision rather than connecting the wrong TV.
       if(rooms.size!==1)return res.status(404).json({error:"Invalid or expired code"});
       const data=active[0].data;
-      return res.status(200).json({pilot:issue(key,data.room,"pilot",data.exp)});
+      if(scope&&scope===data.scope)return res.status(200).json({pilot:issue(key,data.room,"pilot",data.exp)});
+      // A matching global room code is not enough to control a TV on another
+      // network. The second code is exposed only through authenticated TV state.
+      const pending=await challengeFor(ably,key,data,now);
+      return res.status(200).json({challenge:pending.challenge,ttl:Math.max(0,pending.until-now)});
     }
     if(req.query.action==="session"){
       const room=crypto.randomBytes(16).toString("hex"),exp=now+SESSION_MS;

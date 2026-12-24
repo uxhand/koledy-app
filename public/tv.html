@@ -307,7 +307,7 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=16"></script><script src="/data/interlude.js?v=4"></script>
+<script src="/data/i18n.js?v=17"></script><script src="/data/interlude.js?v=4"></script>
 </head>
 
 <body>
@@ -324,7 +324,7 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 
 <script>
 
-var code="",ticket="",pairCode="",pairTimer=null,pairUntil=0,pairError=false;
+var code="",ticket="",pairCode="",pairTimer=null,pairUntil=0,pairError=false,pairConfirmation=null;
 var match=location.hash.match(/(?:^#|&)pokoj=([^&]+)/);var invite=match?decodeURIComponent(match[1]):null;
 var mobile=!!invite;
 function fitTV(){var el=document.getElementById("tv");var w=mobile?window.innerWidth:Math.min(window.innerWidth,window.innerHeight*16/9);el.style.width=w+"px";el.style.height=(mobile?window.innerHeight:w*9/16)+"px";if(lastLayoutData)layoutScreen(lastLayoutData);}fitTV();window.addEventListener("resize",fitTV);
@@ -424,7 +424,7 @@ function showJoin(msg){
     '<h1>Kolędy</h1>' +
     '<div class="join-pair">' +
     (qrSvg ? '<div class="qr">'+qrSvg+'</div>' : '') +
-    (ticket ? '<div class="room-code"><div class="room-label">Kod pokoju</div><div class="room-digits" id="pair-digits" aria-live="polite"></div><p id="pair-hint">Wpisz kod w śpiewniku na telefonie połączonym z tą samą siecią Wi-Fi.</p></div>' : '') +
+    (ticket ? '<div class="room-code"><div class="room-label" id="pair-label">Kod pokoju</div><div class="room-digits" id="pair-digits" aria-live="polite"></div><p id="pair-hint">Wpisz kod w śpiewniku na telefonie.</p></div>' : '') +
     '</div>' +
     '<p id="connection-status"></p><button type="button" data-language-toggle style="font:inherit;font-size:16px;background:#202d48;color:white;border:1px solid #53617b;border-radius:5px;padding:8px 12px">'+(I18n.lang()==='pl'?'PL / EN':'EN / PL')+'</button>' +
     (ticket && !qrSvg ? '<p>Nie udało się wygenerować QR. Odśwież stronę.</p>' : '') +
@@ -438,9 +438,15 @@ function showJoin(msg){
 function paintPair(){
   var digits=document.getElementById("pair-digits"),hint=document.getElementById("pair-hint");
   if(!digits)return;
-  var valid=pairCode&&Date.now()<pairUntil;
-  digits.textContent=valid?pairCode.slice(0,3)+" "+pairCode.slice(3):"– – – – – –";
-  if(hint)hint.textContent=pairError&&!valid?"Kod chwilowo niedostępny. Użyj QR.":"Wpisz kod w śpiewniku na telefonie połączonym z tą samą siecią Wi-Fi.";
+  var label=document.getElementById("pair-label");
+  var confirm=pairConfirmation&&Date.now()<pairConfirmation.until;
+  var valid=pairCode&&Date.now()<pairUntil,showCode=confirm?pairConfirmation.code:(valid?pairCode:"");
+  var labelText=confirm?"Kod potwierdzenia":"Kod pokoju";
+  if(label&&label.textContent!==I18n.text(labelText))label.textContent=I18n.text(labelText);
+  var shown=showCode?showCode.slice(0,3)+" "+showCode.slice(3):"– – – – – –";
+  if(digits.textContent!==shown)digits.textContent=shown;
+  var hintText=confirm?"Wpisz ten drugi kod na telefonie, aby potwierdzić połączenie.":pairError&&!valid?"Kod chwilowo niedostępny. Użyj QR.":"Wpisz kod w śpiewniku na telefonie.";
+  if(hint&&hint.textContent!==I18n.text(hintText))hint.textContent=I18n.text(hintText);
 }
 function refreshPair(tvTicket){
   if(joined||mobile)return;
@@ -530,9 +536,9 @@ function start(){
     }
     function poll(){
       var req=new XMLHttpRequest();
-      req.open("GET","/api/ably-token?action=state&ticket="+encodeURIComponent(session.tv),true);
+      req.open("GET","/api/ably-token?action=state&ticket="+encodeURIComponent(session.tv)+(!joined&&!mobile?"&pairing=1":""),true);
       req.timeout=10000;
-      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(state.data&&state.id!==lastId){receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
+      req.onload=function(){var delay=joined?700:1500;try{if(req.status===403){showError(new Error("Sesja wygasła"));return}if(req.status!==200)throw new Error("HTTP "+req.status);var state=JSON.parse(req.responseText);if(!joined&&!mobile){var p=state.confirmation;pairConfirmation=p&&/^\d{6}$/.test(p.code)&&p.ttl>0?{code:p.code,until:Date.now()+Math.min(75000,p.ttl)}:null;paintPair()}if(state.data&&state.id!==lastId){receive(state);lastId=state.id}}catch(e){if(!joined)showError(e);delay=2500}setTimeout(poll,delay)};
       req.onerror=req.ontimeout=function(){setTimeout(poll,2500)};
       req.send();
     }
