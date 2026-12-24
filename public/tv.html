@@ -304,10 +304,14 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 .room-code .room-label{font-size:1.75vw;font-size:1.75cqw;color:#e6c97e;font-weight:600;letter-spacing:.06em}
 .room-code .room-digits{font:700 4.9vw/1.3 monospace;font:700 4.9cqw/1.3 monospace;color:#f1f2f6;letter-spacing:.045em;font-variant-numeric:tabular-nums;margin:.3em 0;white-space:nowrap}
 .room-code p{font-size:1.5vw;font-size:1.5cqw;line-height:1.4;margin:.7em 0 0}
+.room-code.confirming{border:3px solid #e6c97e;background:#292536}
+.room-code.confirming .room-label{font-size:2.5vw;font-size:2.5cqw;line-height:1.2;font-weight:700;letter-spacing:normal;color:#e6c97e}
+.room-code.confirming .room-digits{color:#e6c97e;font-size:5.4vw;font-size:5.4cqw}
+.room-code.confirming p{color:#f1f2f6;font-weight:600;font-size:1.65vw;font-size:1.65cqw}
 
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=17"></script><script src="/data/interlude.js?v=4"></script>
+<script src="/data/i18n.js?v=18"></script><script src="/data/interlude.js?v=4"></script>
 </head>
 
 <body>
@@ -441,11 +445,12 @@ function paintPair(){
   var label=document.getElementById("pair-label");
   var confirm=pairConfirmation&&Date.now()<pairConfirmation.until;
   var valid=pairCode&&Date.now()<pairUntil,showCode=confirm?pairConfirmation.code:(valid?pairCode:"");
-  var labelText=confirm?"Kod potwierdzenia":"Kod pokoju";
+  var labelText=confirm?"Teraz przepisz nowy kod":"Kod pokoju";
+  digits.parentNode.classList.toggle("confirming",!!confirm);
   if(label&&label.textContent!==I18n.text(labelText))label.textContent=I18n.text(labelText);
   var shown=showCode?showCode.slice(0,3)+" "+showCode.slice(3):"– – – – – –";
   if(digits.textContent!==shown)digits.textContent=shown;
-  var hintText=confirm?"Wpisz ten drugi kod na telefonie, aby potwierdzić połączenie.":pairError&&!valid?"Kod chwilowo niedostępny. Użyj QR.":"Wpisz kod w śpiewniku na telefonie.";
+  var hintText=confirm?"Wpisz go na telefonie, aby potwierdzić połączenie.":pairError&&!valid?"Kod chwilowo niedostępny. Użyj QR.":"Wpisz kod w śpiewniku na telefonie.";
   if(hint&&hint.textContent!==I18n.text(hintText))hint.textContent=I18n.text(hintText);
 }
 function refreshPair(tvTicket){
