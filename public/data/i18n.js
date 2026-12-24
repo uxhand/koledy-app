@@ -33,6 +33,12 @@
     "Wstęp muzyczny – metronom bez uruchamiania tekstu i nut":"Musical intro – metronome only, lyrics and music wait",
     "Wstęp muzyczny: po naciśnięciu Start działa metronom, a tekst i nuty czekają. Ponownie naciśnij Wstęp, aby rozpocząć śpiew.":"Musical intro: Start runs the metronome while lyrics and music wait. Press Intro again to begin singing.",
     "Podział miary":"Beat subdivision","Ósemki":"Eighth notes","Ćwierćnuty z kropką":"Dotted quarters","Ćwierćnuta":"Quarter note","Triola":"Triplet",
+    "Podkład":"Backing track","Tryb odtwarzania":"Playback mode","Dźwięk":"Sound",
+    "Brak podkładu audio. Nabicie i tekst działają; mikser jest w przygotowaniu.":"No backing audio yet. Count-in and lyrics are available; the mixer is in development.",
+    "Wstęp muzyczny: bez uruchamiania tekstu i nut":"Musical intro: lyrics and music wait",
+    "Wstęp muzyczny – bez uruchamiania tekstu i nut":"Musical intro – lyrics and music wait",
+    "Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.":"Musical intro: Start runs in the selected mode while lyrics and music wait. Press Intro again to begin singing.",
+    "Melodia":"Melody","Akordy":"Chords","Bas":"Bass","Perkusja":"Drums","Fortepian":"Piano","Flet":"Flute","Skrzypce":"Violin","Obój":"Oboe","Gitara":"Guitar","Organy":"Organ","Gitara basowa":"Bass guitar","Kontrabas":"Double bass","Ballada":"Ballad","Akustyczny":"Acoustic",
     "Dźwięk metronomu":"Metronome sound","Janczary":"Sleigh bells","Klasyczny metronom":"Classic metronome","Klasyczny":"Classic",
     "Pogłos: wł.":"Reverb: on","Pogłos: wył.":"Reverb: off","Opóźnienie dźwięku":"Audio delay","Prędkość przewijania":"Scroll speed","Wolno":"Slow","Średnio":"Medium","Szybko":"Fast",
     "Ustaw tempo":"Set tempo","Tempo w uderzeniach na minutę":"Tempo in beats per minute","Dotknij, żeby ustawić tempo ręcznie":"Tap to set tempo manually","Zwolnij tempo":"Decrease tempo","Przyspiesz tempo":"Increase tempo","Wystukaj tempo":"Tap tempo",
@@ -159,3 +165,4 @@
   }
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
 })(window,document);
+
