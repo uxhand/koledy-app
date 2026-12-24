@@ -319,7 +319,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=24"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=25"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -1161,8 +1161,8 @@ function openTempo(trigger){
   w.scrollTop=(bpm-20)*44;paint();w.focus();
 }
 let hideTVChords=false,pairChallenge=null;
-// Set to the author's verified Ko-fi profile URL when the account is ready.
-const SUPPORT_URL="";
+// The author's support page.
+const SUPPORT_URL="https://suppi.pl/seengapp";
 function renderWelcome(){
   const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","o"));logoTitle.append(el("span","welcome-name","seeng.app"));const brandCopy=el("div","welcome-brand-copy");brandCopy.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));brand.append(mark,brandCopy);const actions=el("div","welcome-header-actions");actions.append(languageButton());if(window.seengCanInstall&&window.seengCanInstall()){const install=btn(I18n.lang()==="pl"?"Instaluj":"Install","welcome-install-small",()=>window.seengInstall());install.type="button";const glyph=el("span","install-glyph","↓");glyph.setAttribute("aria-hidden","true");install.prepend(glyph);actions.append(install)}heading.append(brand,actions);
   if(pairChallenge){
@@ -1180,10 +1180,9 @@ function renderWelcome(){
   const welcome=el("section","start-welcome");
   welcome.append(el("p",null,"Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu."),el("p","support-copy","Śpiewnik jest darmowy. Jeśli umilił Ci święta, możesz postawić mi kawę ☕, pomagając pokryć koszty serwera i usług niezbędnych do jego działania."));
   const support=el("div","start-support");
-  const coffee=el(SUPPORT_URL?"a":"button","coffee-btn");coffee.append(svg("coffee"),el("span",null,"Postaw mi kawę"));
-  if(SUPPORT_URL){coffee.href=SUPPORT_URL;coffee.target="_blank";coffee.rel="noopener noreferrer";coffee.setAttribute("aria-label","Postaw mi kawę na Ko-fi")}
-  else{coffee.type="button";coffee.disabled=true;coffee.setAttribute("aria-describedby","coffeePending");const note=el("span","coffee-note","Ko-fi wkrótce");note.id="coffeePending";support.append(coffee,note)}
-  if(SUPPORT_URL)support.append(coffee);
+  const coffee=el("a","coffee-btn");coffee.append(svg("coffee"),el("span",null,"Postaw mi kawę"));
+  coffee.href=SUPPORT_URL;coffee.target="_blank";coffee.rel="noopener noreferrer";coffee.setAttribute("aria-label","Postaw mi kawę na Suppi");
+  support.append(coffee);
   welcome.append(support);
   const c=el("section","card start-connect");c.setAttribute("aria-labelledby","startConnectTitle");
   const title=el("h2","ttl2","Rozpocznij sesję");title.id="startConnectTitle";
