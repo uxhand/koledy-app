@@ -4,7 +4,9 @@ const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await wait(30)}throw Error("Timed out")}
 const sdp="v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=candidate:1 1 UDP 2122260223 host.local 12345 typ host\r\n";
-const records=new Map();
+const records=new Map(),peerConfigs=[];
+const relayEntry={urls:["turns:turn.cloudflare.com:443?transport=tcp"],username:"temporary-user",credential:"temporary-password"};
+let enableRelay=false;
 class XHR{
  open(method,url){this.method=method;this.url=new URL(url,"https://beta.seeng.app")}
  setRequestHeader(){}
@@ -12,13 +14,14 @@ class XHR{
   const payload=body?JSON.parse(body):null,id=payload?.id||this.url.searchParams.get("id"),ticket=payload?.ticket||this.url.searchParams.get("ticket");
   const entry=records.get(id)||{};records.set(id,entry);
   let result;
-  if(payload){entry[payload.type]=payload.sdp||payload.reason||true;result={ok:true}}
+  if(payload?.type==="ice"){result={iceServers:enableRelay?[relayEntry]:[]}}
+  else if(payload){entry[payload.type]=payload.sdp||payload.reason||true;result={ok:true}}
   else result=ticket==="screen"?{offer:entry.offer||null}:{answer:entry.answer||null,status:entry.error?"error":entry.ready?"ready":null,reason:entry.error,progress:entry.progress};
   this.status=200;this.responseText=JSON.stringify(result);queueMicrotask(()=>this.onload());
  }
 }
 class Peer{
- constructor(config){assert(config.iceServers.some(s=>s.urls.startsWith("stun:")));this.iceGatheringState="complete";this.iceConnectionState="new";this.connectionState="new";this.localDescription=null}
+ constructor(config){peerConfigs.push(config);assert(config.iceServers.some(s=>s.urls==="stun:stun.cloudflare.com:443"));assert.equal(config.iceTransportPolicy,"all");this.iceGatheringState="complete";this.iceConnectionState="new";this.connectionState="new";this.localDescription=null}
  addTrack(){}
  createOffer(){return Promise.resolve({type:"offer",sdp})}
  createAnswer(){return Promise.resolve({type:"answer",sdp})}
@@ -57,8 +60,9 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  await until(()=>state==="active");assert.equal(local.gain.value,0);assert.equal(audio.paused,false);assert.equal(button.style.display,"none");
  sender.start();assert.equal(state,"idle");assert.equal(castId,"");assert.equal(local.gain.value,1,"turning off TV restores phone immediately");
  receiver.observe("");assert.equal(audio.srcObject,null);
- // Simulate Firefox blocking the initial asynchronous play attempt.
- sender.start();await until(()=>castId);
+ // Simulate Firefox blocking the initial asynchronous play attempt. Verify
+ // TURN credentials (when configured) are provided to both peers.
+ enableRelay=true;sender.start();await until(()=>castId);
  let blockedOnce=true;
  audio.play=function(){if(blockedOnce){blockedOnce=false;return Promise.reject(Error("NotAllowedError"))}this.paused=false;this.handlers.playing();return Promise.resolve()};
  receiver.observe(castId);
@@ -66,6 +70,7 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  await until(()=>message.includes("blokuje automatyczne"));
  assert.equal(local.gain.value,1,"no mute during autoplay block");
  button.onclick();await until(()=>state==="active");assert.equal(local.gain.value,0);
+ assert(peerConfigs.slice(-2).every(p=>p.iceServers.some(s=>Array.isArray(s.urls)&&s.urls.includes(relayEntry.urls[0])&&s.credential===relayEntry.credential)));enableRelay=false;
  sender.stop();receiver.observe("");assert(silence.every(n=>n.stopped));
  // Reject missing candidates rather than send an unusable offer.
  class NoCandidates extends Peer{createOffer(){return Promise.resolve({type:"offer",sdp:"v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"})}}
@@ -104,7 +109,12 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
    const list=channels.get(name);
    return {history:async()=>({items:list.slice().reverse()}),publish:async(name,data)=>{list.push({name,data})}}
  }}});
- const apiCode=vm.createContext({module:{exports:{}},require:n=>n==="@ably/pubsub-server"?{createHttpClient}:require(n),process:{env:{ABLY_API_KEY:"test-key"}},Buffer,console});
+ const env={ABLY_API_KEY:"test-key"};let relayRequests=0;
+ const apiCode=vm.createContext({module:{exports:{}},require:n=>n==="@ably/pubsub-server"?{createHttpClient}:require(n),process:{env},Buffer,console,AbortSignal,
+   fetch:async(url,opts)=>{relayRequests++;assert.equal(url,"https://rtc.live.cloudflare.com/v1/turn/keys/key-id/credentials/generate-ice-servers");assert.equal(opts.headers.Authorization,"Bearer server-only-secret");assert(JSON.parse(opts.body).ttl<=7200);
+     return {ok:true,json:async()=>({iceServers:[relayEntry,{urls:["turn:untrusted.example:443"],username:"x",credential:"y"}]})};
+   }});
+
  vm.runInContext(read("api/ably-token.js"),apiCode);
  const api=apiCode.module.exports;
  async function call(query,body,headers={}){
@@ -117,6 +127,18 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  const id="a".repeat(32),action="audio-signal";
  const post=(ticket,type,extra={})=>call({action},{ticket,id,type,...extra});
  const get=ticket=>call({action,ticket,id});
+ const noRelay=await post(session.pilot,"ice");assert.equal(noRelay.code,200);assert.equal(noRelay.result.iceServers.length,0);assert.equal(relayRequests,0);
+ env.CF_TURN_KEY_ID="key-id";env.CF_TURN_KEY_API_TOKEN="server-only-secret";
+ assert.equal((await post(viewer.tv,"ice")).code,403);
+ assert.equal((await post("invalid","ice")).code,403);
+ const relayPilot=await post(session.pilot,"ice"),relayTV=await post(session.audio,"ice");
+ for(const response of [relayPilot,relayTV]){
+   assert.equal(response.code,200);assert.equal(response.result.iceServers.length,1);
+   assert.equal(response.result.iceServers[0].credential,relayEntry.credential);
+   assert(!JSON.stringify(response.result).includes("server-only-secret"));
+ }
+ assert.equal(relayRequests,2);
+ delete env.CF_TURN_KEY_ID;delete env.CF_TURN_KEY_API_TOKEN;
  assert.equal((await post(session.pilot,"answer",{sdp})).code,403);
  assert.equal((await post(viewer.tv,"answer",{sdp})).code,403);
  assert.equal((await post(session.audio,"offer",{sdp})).code,403);

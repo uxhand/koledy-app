@@ -87,6 +87,40 @@ function audioLimit(room,role,method,now){
   audioLimits.set(k,bucket);
   return ++bucket.count<=(method==="GET"?70:12);
 }
+// Optional Cloudflare TURN. Long-term service credentials stay in server
+// environment variables. Only short-lived relay credentials reach the two
+// audio roles. The in-memory caps are per warm instance; provider-level
+// limits should also be configured before enabling on a public service.
+const turnLimits=new Map();
+function limitTurn(key,cap,now){
+  for(const [k,v] of turnLimits)if(v.until<=now)turnLimits.delete(k);
+  if(turnLimits.size>=10000&&!turnLimits.has(key))return false;
+  const item=turnLimits.get(key)||{count:0,until:now+60000};turnLimits.set(key,item);
+  return ++item.count<=cap;
+}
+async function audioIce(req,res,key,session,role,now){
+  const turnId=process.env.CF_TURN_KEY_ID?.trim(),turnToken=process.env.CF_TURN_KEY_API_TOKEN?.trim();
+  if(!turnId||!turnToken||!(/^[A-Za-z0-9_-]{1,128}$/).test(turnId))return res.status(200).json({iceServers:[]});
+  if(!limitTurn("room:"+session.room+":"+role,5,now)||!limitTurn("network:"+(networkScope(req,key)||"unknown"),30,now)||!limitTurn("global",120,now))
+    return res.status(429).json({error:"Try later"});
+  if(session.remaining<60000)return res.status(403).json({error:"Session expired"});
+  try{
+    const ttl=Math.min(7200,Math.floor(session.remaining/1000));
+    const response=await fetch("https://rtc.live.cloudflare.com/v1/turn/keys/"+encodeURIComponent(turnId)+"/credentials/generate-ice-servers",{
+      method:"POST",headers:{Authorization:"Bearer "+turnToken,"Content-Type":"application/json"},
+      body:JSON.stringify({ttl}),signal:AbortSignal.timeout(4500)
+    });
+    if(!response.ok)throw Error("Relay unavailable");
+    const result=await response.json();
+    const iceServers=[];
+    for(const entry of Array.isArray(result.iceServers)?result.iceServers:[]){
+      if(typeof entry?.username!=="string"||typeof entry?.credential!=="string")continue;
+      const urls=(Array.isArray(entry.urls)?entry.urls:[entry.urls]).filter(u=>typeof u==="string"&&/^turns?:turn\.cloudflare\.com:(?:80|443|3478|5349)\?transport=(?:tcp|udp)$/.test(u));
+      if(urls.length)iceServers.push({urls,username:entry.username,credential:entry.credential});
+    }
+    return res.status(200).json({iceServers});
+  }catch(e){return res.status(200).json({iceServers:[]})}
+}
 async function audioSignal(req,res,key){
   if(!["GET","POST"].includes(req.method))return res.status(405).json({error:"Method not allowed"});
   let data=req.query;
@@ -99,6 +133,7 @@ async function audioSignal(req,res,key){
   if(!session)return res.status(403).json({error:"Invalid or expired session"});
   const now=Date.now();
   if(!audioLimit(session.room,role,req.method,now))return res.status(429).json({error:"Try later"});
+  if(req.method==="POST"&&data.type==="ice")return audioIce(req,res,key,session,role,now);
   const channelName="koledy:audio:"+crypto.createHmac("sha256",key).update(session.room+":"+data.id).digest("hex");
   try{
     const channel=createHttpClient({key}).channels.get(channelName);
