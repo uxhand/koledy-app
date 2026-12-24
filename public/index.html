@@ -224,7 +224,7 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 .key-card .key-meter>div{display:flex;align-items:baseline;gap:6px}
 .key-card .key-meter .lbl{white-space:nowrap}
 .key-card .key-meter .ttl{font-size:15px;margin-top:0;white-space:nowrap}
-/* Welcome screen only: reserve a video slot and keep session actions at the bottom. */
+/* Welcome screen only: keep session actions at the bottom. */
 html.start-screen main{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;padding-top:16px;padding-bottom:18px}
 html.start-screen .tvwrap{display:none}
 html.start-screen #pilot{flex:1;display:flex;flex-direction:column;gap:18px}
@@ -234,8 +234,6 @@ html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-
 .start-heading h1{font:800 clamp(32px,9vw,44px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.055em;text-transform:none;color:var(--goldt);margin:0}
 .start-heading .brand-tagline{font-size:clamp(15px,4vw,17px);font-weight:600;line-height:1.35;color:var(--fg);margin:6px 0 0}
 .start-heading .language-toggle{margin:0;min-height:40px}
-.start-ad{width:100%;aspect-ratio:16/9;border:1px dashed var(--btnl);border-radius:8px;background:var(--inner);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:12px}
-.start-ad svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .start-welcome{display:flex;flex-direction:column;gap:11px;padding:0 2px}
 .start-welcome p{margin:0;font-size:15px;line-height:1.5;color:var(--fg)}
 .start-welcome p.support-copy{color:var(--muted)}
@@ -982,7 +980,7 @@ const SUPPORT_URL="";
 function renderWelcome(){
   const heading=el("div","start-heading"),brand=el("div","start-brand");brand.append(el("h1",null,"seeng.app"),el("p","brand-tagline","Zobacz i śpiewaj"));heading.append(brand,languageButton());
   if(pairChallenge){
-    // Avoid the welcome/ad area and the first-step instructions while the
+    // Avoid the welcome area and the first-step instructions while the
     // pending connection waits for its second code.
     const card=el("section","card pair-confirm-card");card.setAttribute("aria-labelledby","confirm-heading");
     const title=el("h2",null,"Teraz przepisz nowy kod z TV");title.id="confirm-heading";
@@ -993,7 +991,6 @@ function renderWelcome(){
     const cancel=btn("Wróć do pierwszego kodu",null,()=>{pairChallenge=null;renderPilot();document.getElementById("status").hidden=true});cancel.type="button";
     card.append(title,hint,form,cancel);pi.append(heading,card);return;
   }
-  const ad=el("div","start-ad");ad.append(svg("film"),el("span",null,"Miejsce na reklamę wideo"));
   const welcome=el("section","start-welcome");
   welcome.append(el("p",null,"Stworzyłem tę aplikację z myślą o wspólnym śpiewaniu i graniu."),el("p","support-copy","Śpiewnik jest darmowy. Jeśli umilił Ci święta, możesz postawić mi kawę ☕, pomagając pokryć koszty serwera i usług niezbędnych do jego działania."));
   const support=el("div","start-support");
@@ -1021,7 +1018,7 @@ function renderWelcome(){
   });
   local.type="button";
   c.append(title,el("p",null,"Aby korzystać z dużego ekranu, otwórz w przeglądarce telewizora adres:"),tvLink,el("p",null,"Zeskanuj QR lub wpisz kod pokoju z TV:"),form,local);
-  pi.append(ad,heading,welcome,c);
+  pi.append(heading,welcome,c);
 }
 function renderPilot(){
   document.documentElement.classList.toggle("start-screen",!connected);
