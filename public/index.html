@@ -301,6 +301,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 .v4-tabs button[aria-selected="true"]{color:var(--goldt);border-bottom-color:var(--gold);background:transparent}
 .v4-tabs button:active{transform:none}
 .v4-tabs button svg{width:18px;height:18px}
+.v4-track-unavailable .v4-track-row{justify-content:space-between;color:var(--muted)}
 .v4-mode-panel[hidden]{display:none}
 .v4-mode-panel{display:grid;gap:10px;border-top:1px solid var(--cardl);padding-top:12px}
 .v4-key-toggle{min-width:40px;min-height:36px;font-size:24px;line-height:1}.v4-mixer{display:grid;gap:10px;margin-bottom:12px}.v4-track{border:1px solid var(--btnl);border-radius:8px;padding:8px;display:grid;gap:8px}.v4-track-row{display:flex;align-items:center;gap:8px}.v4-track-row select{margin-left:auto;max-width:48%;min-width:0;background:var(--btn);color:var(--fg);padding:6px;border-radius:6px}.v4-track-row input{flex:1;min-width:0;accent-color:#E6C97E}.v4-track-row button{min-width:36px;padding:4px}.v4-note{font-size:12px;color:var(--muted);margin:0}
@@ -308,7 +309,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=20"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=2"></script>
+<script src="/data/i18n.js?v=21"></script><script src="/data/interlude.js?v=4"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -348,6 +349,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-2"></script>
+<script src="/data/backing/scores.js?v=1"></script><script src="/data/backing/engine.js?v=1"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -447,7 +449,7 @@ function lineStart(i){return timeline.lines[Math.max(0,i)]?.start||0}
 function musicalLine(ahead=0){return timelineIndex(timeline,scoreBeats+ahead)}
 function lyricWindow(){const index=musicalLine(),line=timeline.lines[index];if(!line)return -1;let start=index;while(start>0&&timeline.lines[start-1].block===line.block&&timeline.lines[start-1].pass===line.pass)start--;return start+Math.floor((index-start)/2)*2}
 function syncTimeline(song){timeline=buildScoreTimeline(song,(b,i)=>repeatCount({label:b.ref?"Refren":"Zwrotka"},i));}
-function beatLength(){const song=K.find(s=>s.id===cur);return song?song.meter[0]*4/song.meter[1]:beats}
+function beatLength(){const meter=Backing.playbackMeter(K.find(s=>s.id===cur));return meter[0]*4/meter[1]}
 function showSyncedWindow(){
   const index=lyricWindow();if(index<0||!lines[index])return;
   const first=lines[index],lastLine=lines[Math.min(index+3,lines.length-1)],top=tv.clientWidth*.025;
@@ -610,7 +612,7 @@ function clickJanczary(t){
   k.connect(kg);kg.connect(dest);k.start(t);k.stop(t+.16);
 }
 let metroPulseAt=0,metroPulsePeriod=0,metroFirstPulseAt=0,countInAnchor=null;
-function displayedMeter(){return K.find(s=>s.id===cur)?.meter.join("/")||(beats===6?"6/8":beats+"/4")}
+function displayedMeter(){return Backing.playbackMeter(K.find(s=>s.id===cur)).join("/")}
 function primaryBeats(){return beats===6?2:beats}
 function barDurationMs(){return 60000*beatLength()/(bpm*(beats===6?1.5:1))}
 function countInRemaining(now=Date.now()){
@@ -634,6 +636,7 @@ function flash(k,g){
 const retiringAudio=new Set();
 function disconnectAudio(bus){bus.output.disconnect();bus.delay.disconnect();bus.input.disconnect();retiringAudio.delete(bus)}
 function stopClicks(drain=false){
+  Backing.reset(drain);
   clearInterval(timer);timer=null;gen++;metroPulseAt=0;metroPulsePeriod=0;metroFirstPulseAt=0;
   if(!drain)for(const bus of retiringAudio)disconnectAudio(bus);
   const buses=[transportAudio,countInAudio];transportAudio=countInAudio=null;
@@ -662,10 +665,15 @@ function startClicks(total,after,fn){
       next+=60/bpm*((pattern[ph+1]??1)-pattern[ph]);
       if(++ph>=pattern.length){ph=0;bt+=compound?3:1;if(bt===after)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000))}
     }
+    scheduleBacking();
     if(bt>=total){clearInterval(timer);timer=null}
   },25);
 }
-function setBpm(v){bpm=Math.min(200,Math.max(20,Math.round(v)));if(ui.bpm)ui.bpm.textContent=bpm;saveSong()}
+function setBpm(v){
+  const next=Math.min(200,Math.max(20,Math.round(v)));
+  if(next!==bpm&&playing&&v4Tab==="backing"){bpm=next;resetClickRoute()}else bpm=next;
+  if(ui.bpm)ui.bpm.textContent=bpm;saveSong();
+}
 function tap(){
   const t=performance.now();
   if(taps.length&&t-taps[taps.length-1]>2000)taps=[];
@@ -711,7 +719,7 @@ function tick(ts){
 function startScroll(resume=false){
   if(!lines.length)return;
   if(y<=endY)y=y0;
-  if(!resume)scoreBeats=lineStart(selectedStart);playing=true;showSyncedWindow();apply();last=performance.now();raf=requestAnimationFrame(tick);
+  if(!resume)scoreBeats=lineStart(selectedStart);playing=true;showSyncedWindow();apply();last=performance.now();scheduleBacking();raf=requestAnimationFrame(tick);
 }
 let keepScreen=false,wakeLock=null,wakePending=false;
 async function requestScreenWake(){
@@ -732,13 +740,52 @@ function releaseScreenWake(){
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")requestScreenWake()});
 function stopAll(reset){
+  cancelBackingStart();
   releaseScreenWake();
   scoreBeats=0;selectedStart=-1;repeatHistory.clear();interludeRemaining=0;interludeDone.clear();
   playing=false;counting=false;countInAnchor=null;held=false;ov.className="ov";cancelAnimationFrame(raf);stopClicks();
   ov.textContent="";dots.forEach(d=>d.classList.remove("on"));
   if(reset){renderTV(true)}
 }
+let backingStartNonce=0,backingStartPending=false;
+function cancelBackingStart(){backingStartNonce++;backingStartPending=false}
+function paintBackingStatus(){
+  if(!ui.backingStatus)return;
+  const score=Backing.scoreFor(songNow()),state=Backing.state();
+  ui.backingStatus.textContent=!score?"Brak podkładu dla tej kolędy.":state==="loading"?"Ładowanie dźwięków instrumentów…":state==="error"?"Nie udało się załadować dźwięków. Dotknij Start, aby spróbować ponownie.":state==="ready"?"Podkład testowy · melodia, akordy i bas z zapisu.":"Podkład testowy · melodia, akordy i bas z zapisu.";
+}
+function prepareBacking(){
+  if(!Backing.scoreFor(songNow()))return Promise.resolve(false);
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    ctx.resume().catch(()=>{});
+    const pending=Backing.initBank(ctx);paintBackingStatus();
+    return pending.then(()=>{paintBackingStatus();return Backing.state()==="ready"}).catch(()=>{paintBackingStatus();return false});
+  }catch(e){if(ui.backingStatus)ui.backingStatus.textContent="Dźwięk jest niedostępny w tej przeglądarce.";return Promise.resolve(false)}
+}
+function scheduleBacking(){
+  if(v4Tab!=="backing"||!audioEnabled||!playing||interludeRemaining>0||!transportAudio||!ctx||Backing.state()!=="ready")return;
+  const speed=bpm/60*(beats===6?1.5:1);
+  const position=Math.min(timeline.duration,scoreBeats+Math.max(0,performance.now()-last)/1000*speed);
+  const nextBoundary=interludeEnabled?timeline.boundaries.find(n=>!interludeDone.has(n)&&n>scoreBeats+1e-7):undefined;
+  const limit=nextBoundary??timeline.duration;
+  if(position>=limit)return;
+  Backing.schedule({context:ctx,song:songNow(),timeline,tracks:v4Tracks,output:transportAudio.input,position,limit,tempo:speed,transpose:pol});
+}
 function start(){
+  if(playing||counting||held||backingStartPending)return;
+  if(v4Tab==="backing"&&Backing.scoreFor(songNow())&&Backing.state()!=="ready"){
+    const nonce=++backingStartNonce;backingStartPending=true;
+    prepareBacking().then(ok=>{
+      if(nonce!==backingStartNonce)return;
+      backingStartPending=false;
+      if(ok&&v4Tab==="backing")startTransport();
+    });
+    return;
+  }
+  startTransport();
+}
+function startTransport(){
   if(playing||counting||held)return;
   const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=lineStart(chosen);y=readY-lines[chosen].offsetTop;apply()}
   keepScreen=true;requestScreenWake();
@@ -754,12 +801,14 @@ function shouldPlayClick(mode,enabled,countIn){
 // Clear clicks already scheduled or buffered by the sound delay without
 // touching the beat counter, visual clock, count-in or playback position.
 function resetClickRoute(){
+  Backing.reset();
   for(const bus of retiringAudio)disconnectAudio(bus);
   if(transportAudio){disconnectAudio(transportAudio);transportAudio=makeTransportAudio()}
 }
 function setPlaybackMode(mode){
   if(mode===v4Tab||!["click","backing"].includes(mode))return;
-  v4Tab=mode;
+  v4Tab=mode;cancelBackingStart();
+  if(mode==="backing")prepareBacking();
   // The separate count-in bus lets us cancel regular clicks immediately
   // even when a user changes tabs during the count-in.
   resetClickRoute();
@@ -785,6 +834,7 @@ function toggleIntro(){
     held=false;cancelAnimationFrame(raf);ov.className="ov";ov.textContent="";
     startScroll(true);
   }else if(intro&&(playing||counting)){
+    if(v4Tab==="backing")resetClickRoute();
     const wasCounting=counting;
     held=true;playing=false;counting=false;countInAnchor=null;cancelAnimationFrame(raf);interludeRemaining=0;
     if(wasCounting||timer===null)startClicks(Infinity,-1,null);
@@ -905,7 +955,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>catalogSongs().sort((a,b)=>a.t.localeCompare(b.t,activeCatalog==="pl"?"pl":"en"));
-function goSong(s){stopAll(true);chooseCatalog(catalogOf(s),false);cur=s.id;dbl=s.defaultRepeat;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=s.meter[0];subdivision=(beats===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]).includes(v.subdivision)?v.subdivision:(beats===6?"eighth":"quarter");bpl=2;renderTV(true);renderPilot();window.scrollTo(0,0)}
+function goSong(s){stopAll(true);chooseCatalog(catalogOf(s),false);cur=s.id;dbl=s.defaultRepeat;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=Backing.playbackMeter(s)[0];subdivision=(beats===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]).includes(v.subdivision)?v.subdivision:(beats===6?"eighth":"quarter");bpl=2;renderTV(true);renderPilot();if(v4Tab==="backing")prepareBacking();window.scrollTo(0,0)}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);
@@ -1106,23 +1156,28 @@ function renderWelcome(){
   c.append(open,panel,local);
   pi.append(heading,features,welcome,c);
 }
-let v4KeyOpen=false,v4Tab="click";const v4Tracks=[["Melodia",["Fortepian","Flet","Skrzypce","Obój"],80],["Akordy",["Rhodes","Fortepian","Gitara","Organy"],65],["Bas",["Gitara basowa","Kontrabas","Synth Bass"],75],["Perkusja",["Pop","Ballada","Swing","Akustyczny"],60]].map(([name,options,volume])=>({name,options,volume,instrument:options[0],enabled:true}));
+let v4KeyOpen=false,v4Tab="click";const v4Tracks=[["melody","Melodia",["Fortepian","Flet","Skrzypce","Obój"],80],["chords","Akordy",["Rhodes","Fortepian","Gitara","Organy"],65],["bass","Bas",["Gitara basowa","Kontrabas","Synth Bass"],75],["drums","Perkusja",[],60]].map(([id,name,options,volume])=>({id,name,options,volume,instrument:options[0],enabled:true}));
 function addPlaybackModes(card){
   const tabs=el("div","v4-tabs"),buttons=new Map(),panels=new Map();
   tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Tryb odtwarzania");
   const clickPanel=el("div","v4-mode-panel"),backingPanel=el("div","v4-mode-panel");
   clickPanel.append(el("span","lbl","Dźwięk metronomu"),soundBox());
   const mixer=el("div","v4-mixer");
-  const status=el("p","v4-note","Brak podkładu audio. Nabicie i tekst działają; mikser jest w przygotowaniu.");
-  status.setAttribute("role","status");mixer.append(status);
+  const status=el("p","v4-note");ui.backingStatus=status;
+  status.setAttribute("role","status");mixer.append(status);paintBackingStatus();
+  const score=Backing.scoreFor(songNow());
   for(const track of v4Tracks){
-    const item=el("div","v4-track"),row=el("div","v4-track-row"),mute=btn("",null,()=>{track.enabled=!track.enabled;paintTrack()}),select=el("select");
+    const item=el("div","v4-track"),row=el("div","v4-track-row");
+    if(!score?.tracks[track.id]?.length){
+      item.classList.add("v4-track-unavailable");row.append(el("strong",null,track.name),el("span","v4-note","Brak partii"));item.append(row);mixer.append(item);continue;
+    }
+    const mute=btn("",null,()=>{track.enabled=!track.enabled;paintTrack();Backing.updateTrack(track)}),select=el("select");
     for(const name of track.options){const option=el("option",null,name);option.value=name;select.append(option)}
-    select.value=track.instrument;select.setAttribute("aria-label",track.name);select.onchange=()=>{track.instrument=select.value};
+    select.value=track.instrument;select.setAttribute("aria-label",track.name);select.onchange=()=>{track.instrument=select.value;if(v4Tab==="backing")resetClickRoute()};
     row.append(mute,el("strong",null,track.name),select);
     const level=el("div","v4-track-row"),range=el("input"),value=el("span",null,track.volume+"%");
     range.type="range";range.min=0;range.max=100;range.value=track.volume;range.setAttribute("aria-label","Głośność: "+track.name);
-    range.oninput=()=>{track.volume=Number(range.value);value.textContent=track.volume+"%"};
+    range.oninput=()=>{track.volume=Number(range.value);value.textContent=track.volume+"%";Backing.updateTrack(track)};
     function paintTrack(){
       mute.textContent=track.enabled?"🔊":"🔇";
       mute.setAttribute("aria-label","Włącz lub wycisz: "+track.name);mute.setAttribute("aria-pressed",String(track.enabled));
@@ -1195,6 +1250,7 @@ function renderPilot(){
     let target=after.indexOf(key);
     if(target<0&&key)target=after.indexOf(key.replace(/:1:/,":0:"));
     if(target>=0&&lines[target]){scoreBeats=Math.min(timeline.lines[target].end-.000001,lineStart(target)+beatOffset);if(!playing)selectedStart=target;y=offset-lines[target].offsetTop;apply()}
+    if(playing&&v4Tab==="backing")resetClickRoute();
     renderPilot();
   });
   bd.setAttribute("aria-pressed",String(dbl));bd.setAttribute("aria-label","Podwójny refren");bd.title="Podwójny refren";
@@ -1211,18 +1267,19 @@ function renderPilot(){
   pm.append(mi,pl);st.append(bv,pm);
   tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
-  const interludeBtn=btn("Przygrywka między zwrotkami · 4 takty","interlude-btn",()=>{interludeEnabled=!interludeEnabled;interludeBtn.setAttribute("aria-pressed",String(interludeEnabled))});interludeBtn.setAttribute("aria-pressed",String(interludeEnabled));c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
+  const interludeBtn=btn("Przygrywka między zwrotkami · 4 takty","interlude-btn",()=>{interludeEnabled=!interludeEnabled;if(playing&&v4Tab==="backing")resetClickRoute();interludeBtn.setAttribute("aria-pressed",String(interludeEnabled))});interludeBtn.setAttribute("aria-pressed",String(interludeEnabled));c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
   addPlaybackModes(c2);
 
   const c3=el("div","card key-card"),h3=el("div","hd key-meter"),kv=el("div","key-info"),mv=el("div","meter-info");
   kv.append(el("span","lbl","Tonacja"),el("div","ttl",displayChord(tr(song.k,pol),song)+(pol?" ("+(pol>0?"+":"")+pol+")":"")));
-  mv.append(el("span","lbl","Metrum"),el("div","ttl",song.meter.join("/")));
+  mv.append(el("span","lbl","Metrum"),el("div","ttl",displayedMeter()));
+  if(displayedMeter()!==song.meter.join("/"))mv.append(el("span","v4-note","Nuty: "+song.meter.join("/")));
   h3.append(kv,mv);
   const r1=el("div","row eq");
   const bf=btn(flats?"♭ Bemole":"♯ Krzyżyki",null,()=>{flats=!flats;renderTV();renderPilot()});
   bf.setAttribute("aria-pressed",String(flats));
   bf.setAttribute("aria-label","Zapis akordów: "+(flats?"bemole":"krzyżyki")+". Dotknij, żeby zmienić.");
-  r1.append(btn("− Półton",null,()=>{pol=Math.max(-6,pol-1);renderTV();renderPilot()}),btn("+ Półton",null,()=>{pol=Math.min(6,pol+1);renderTV();renderPilot()}),bf);
+  r1.append(btn("− Półton",null,()=>{pol=Math.max(-6,pol-1);if(playing&&v4Tab==="backing")resetClickRoute();renderTV();renderPilot()}),btn("+ Półton",null,()=>{pol=Math.min(6,pol+1);if(playing&&v4Tab==="backing")resetClickRoute();renderTV();renderPilot()}),bf);
   const rE=el("div","row eq");
   const hideBtn=btn(hideTVChords?"Pokaż akordy":"Ukryj akordy",null,()=>{hideTVChords=!hideTVChords;sc.classList.toggle("local-hide-chords",hideTVChords&&!document.querySelector(".preview-tools").hidden);renderPilot();pushTV(true)});hideBtn.setAttribute("aria-pressed",String(hideTVChords));rE.append(btn("Edytuj akordy",null,()=>toggleEdit(true)),hideBtn);
   const toggle=btn("","v4-key-toggle",()=>{v4KeyOpen=!v4KeyOpen;renderPilot()});toggle.setAttribute("aria-label",v4KeyOpen?"Zwiń ustawienia tonacji":"Rozwiń ustawienia tonacji");toggle.setAttribute("aria-expanded",String(v4KeyOpen));h3.append(toggle);c3.append(h3);if(v4KeyOpen)c3.append(r1,rE);

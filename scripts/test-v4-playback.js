@@ -9,7 +9,7 @@ const ctx={
 const sandbox={
  ctx,transportAudio:null,countInAudio:null,retiringAudio:new Set(),v4Tab:"click",audioEnabled:true,beats:4,subdivision:"quarter",counting:false,bpm:120,gen:0,timer:null,ui:{},
  makeTransportAudio(){return {input:++nextBus}},disconnectAudio(bus){disconnected.push(bus.input);sandbox.retiringAudio.delete(bus)},
- setTimeout(){},setInterval(fn){beatTick=fn;return ++busy},clearInterval(){beatTick=null},
+ Backing:{reset(){},scoreFor(){return {tracks:{melody:[[0,1,60]]}}}},scheduleBacking(){},cancelBackingStart(){},prepareBacking(){},paintBackingStatus(){},songNow(){return {}},setTimeout(){},setInterval(fn){beatTick=fn;return ++busy},clearInterval(){beatTick=null},
  stopClicks(){sandbox.gen++;if(sandbox.transportAudio)sandbox.disconnectAudio(sandbox.transportAudio);if(sandbox.countInAudio)sandbox.disconnectAudio(sandbox.countInAudio);sandbox.transportAudio=sandbox.countInAudio=null},click(t,soft,input){clicks.push({t,soft,input})},flash(){}
 };
 vm.createContext(sandbox);
@@ -42,7 +42,7 @@ class Element{
 }
 const el=(type,cls,text)=>new Element(type,cls,text);
 const button=(text,cls,fn)=>Object.assign(el("button",cls,text),{onclick:fn});
-Object.assign(sandbox,{el,btn:button,ibtn:(icon,label,cls,fn)=>button(label,cls,fn),soundBox:()=>el("div","sound"),v4Tab:"click",v4Tracks:[{name:"Melodia",options:["Fortepian"],volume:80,instrument:"Fortepian",enabled:true}]});
+Object.assign(sandbox,{el,btn:button,ibtn:(icon,label,cls,fn)=>button(label,cls,fn),soundBox:()=>el("div","sound"),v4Tab:"click",v4Tracks:[{id:"melody",name:"Melodia",options:["Fortepian"],volume:80,instrument:"Fortepian",enabled:true}]});
 vm.runInContext(get("function addPlaybackModes(","function renderPilot("),sandbox);
 const card=el("div","card"),shared=el("div","transport");
 card.append(shared);sandbox.addPlaybackModes(card);
