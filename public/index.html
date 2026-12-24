@@ -260,13 +260,18 @@ html.start-screen #status:not([hidden]){position:sticky;top:env(safe-area-inset-
 @media(min-height:900px){html.start-screen #pilot{gap:24px}}
 @media(max-width:350px){.start-heading{gap:8px}.start-connect{padding:10px}.start-join-row{gap:6px}.start-join-row button{padding-inline:10px}}
 
-.pair-confirm-card{border:2px solid var(--gold);padding:22px 18px;display:flex;flex-direction:column;gap:14px;text-align:center}
-.pair-confirm-card h2{color:var(--goldt);font:700 clamp(25px,7vw,34px)/1.15 Georgia,serif;margin:0}
-.pair-confirm-card p{color:var(--fg);font-size:16px;line-height:1.45;margin:0}
-.pair-confirm-card .start-join-row{display:flex;flex-direction:column;gap:12px}
-.pair-confirm-card .start-join-row .search{font-size:28px;letter-spacing:.13em;text-align:center;font-weight:700;min-height:60px}
-.pair-confirm-card .start-join-row .go{min-height:52px;font-size:17px}
-.pair-confirm-card>button{min-height:44px;font-size:15px}
+/* Second-step pairing takes over the phone screen until it is confirmed. */
+html.pair-confirm-screen main{box-sizing:border-box}
+html.pair-confirm-screen #pilot{justify-content:center;flex:1;gap:0}
+html.pair-confirm-screen .start-heading{display:none}
+.pair-confirm-card{margin:auto 0;border:3px solid var(--gold);padding:clamp(22px,6vw,32px) 18px;display:flex;flex-direction:column;gap:20px;text-align:center}
+.pair-confirm-card h2{color:var(--goldt);font:700 clamp(32px,9.5vw,46px)/1.1 Georgia,serif;margin:0;text-wrap:balance}
+.pair-confirm-card p{color:var(--fg);font-size:18px;line-height:1.4;margin:0}
+.pair-confirm-card .start-join-row{display:flex;flex-direction:column;gap:12px;margin:0}
+.pair-confirm-card .start-join-row .search{font-size:34px;letter-spacing:.13em;text-align:center;font-weight:700;min-height:70px}
+.pair-confirm-card .start-join-row .go{min-height:56px;font-size:18px}
+.pair-confirm-card>button{min-height:44px;font-size:15px;margin:0}
+@media(max-height:500px){.pair-confirm-card{padding:16px;gap:12px}.pair-confirm-card h2{font-size:30px}.pair-confirm-card p{font-size:16px}.pair-confirm-card .start-join-row .search{min-height:54px}.pair-confirm-card .start-join-row .go{min-height:48px}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -1016,6 +1021,7 @@ function renderWelcome(){
 }
 function renderPilot(){
   document.documentElement.classList.toggle("start-screen",!connected);
+  document.documentElement.classList.toggle("pair-confirm-screen",!connected&&!!pairChallenge);
   syncLibraryView();pi.replaceChildren();ui={};dots=[];
   const floatingInvite=connected&&!!songNow()&&!libOpen&&!edit;
   document.getElementById("previewInvite").hidden=!floatingInvite;
