@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const dir=path.join(__dirname,"../public/data/backing"),read=f=>fs.readFileSync(path.join(dir,f)),manifest=JSON.parse(read("hq/manifest.json")),old=JSON.parse(read("instruments.json"));
-const names=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Harfa","Fortepian","Organy"];
+const names=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy"];
 assert.deepEqual(Object.keys(manifest.instruments).sort(),[...names].sort());
 let count=0;
 for(const name of names){
@@ -27,13 +27,18 @@ async function test(fail){
  vm.runInContext(read("engine.js").toString(),c);const B=c.window.Backing;
  c.window.BackingScores={'test':{sourceHash:'abc',measureStarts:[0],tracks:{melody:[[0,1,69]],chords:[[0,1,48],[0,1,52],[0,1,55]],bass:[[0,1,40]]}}};
  const song={score:'test',sourceHash:'abc',measureStarts:[0],meter:[4,4]},timeline={lines:[{start:0,end:1,sourceStart:0,sourceEnd:1,verse:0}]};
- await B.initBank(ctx);assert.equal(B.state(),"ready");assert.equal(decoded.length,58-(fail?manifest.instruments.Rhodes.zones.length:0));
+ await B.initBank(ctx);assert.equal(B.state(),"ready");const failed=names.find(n=>manifest.instruments[n].file===fail);assert.equal(decoded.length,58-(failed?manifest.instruments[failed].zones.length:0));
  for(const name of [...names,"Obój"]){
   const before=made.length;
   B.schedule({context:ctx,song,timeline,tracks:[{id:"melody",enabled:true,volume:80,instrument:name}],output:{},position:0,limit:1,tempo:1,transpose:0});
   assert.equal(made.length,before+1);
-  assert.equal(!!made.at(-1).buffer.hq,name!=="Obój"&&!(fail&&name==="Rhodes"));
+  assert.equal(!!made.at(-1).buffer.hq,name!=="Obój"&&name!==failed);
+  if(name==="Dzwonki"){
+   const note=69+24,zones=failed===name?old.patches[name]:manifest.instruments[name].zones;
+   const zone=zones.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a);
+   assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"glockenspiel sounds in its high register with the same pitch class");
+  }
   B.reset();
  }
 }
-(async()=>{await test();await test("rhodes.bin");console.log("58 HQ sample ranges, eight replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");console.log("58 HQ sample ranges, eight replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});

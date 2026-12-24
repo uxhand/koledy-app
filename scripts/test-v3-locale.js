@@ -33,4 +33,5 @@ assert.equal(en.text('Rytm · 4/4'),'Rhythm · 4/4');assert.equal(pl.text('Rhyth
 for(const [local,english] of [['Przygrywka 2 takty','2-bar interlude'],['Przygrywka 4 takty','4-bar interlude'],['Brak przygrywki','No interlude']]){
  assert.equal(en.text(local),english);assert.equal(pl.text(english),local);
 }
+assert.equal(en.text('Dzwonki'),'Glockenspiel');assert.equal(pl.text('Glockenspiel'),'Dzwonki');
 console.log('V3 locale and IP endpoint checks passed');

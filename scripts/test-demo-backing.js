@@ -21,7 +21,7 @@ const shortAndGap=[[0,1.25,48],[0,1.25,52],[0,1.25,55],[2,3,53],[2,3,57],[2,3,60
 assert.deepEqual(asArray(B.arpeggioEvents(shortAndGap,[4,4])),[[0,.5,48],[.5,1,52],[1,1.25,55],[2,2.5,53],[2.5,3,57]]);
 assert.deepEqual(asArray(B.arpeggioEvents([[0,1,48],[0,1,52]],[4,4])),[]);
 const bank=JSON.parse(read("backing/instruments.json"));
-for(const name of ["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Harfa"])assert(bank.patches[name]?.length,name+" patch missing");
+for(const name of ["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki"])assert(bank.patches[name]?.length,name+" patch missing");
 
 assert.equal(Object.keys(ctx.window.BackingScores).length,ctx.songs.length,"all catalog scores have backing");
 for(const song of ctx.songs){
@@ -81,14 +81,15 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  const tracks=vm.runInNewContext(html.match(/const v4Tracks=([\s\S]*?);/)[1]);
  assert.equal(tracks.length,4);
  const arp=tracks.find(t=>t.id==="arpeggio");
- assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Harfa"]);
+ assert(tracks.find(t=>t.id==="melody").options.includes("Dzwonki"));
+ assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Dzwonki"]);
  const timeline=ctx.buildScoreTimeline(g,b=>1),options={context:audio,song:g,timeline,tracks,output:{},position:0,limit:timeline.boundaries[0],tempo:g.bpm/60,transpose:0};
  B.schedule(options);const initial=created.length;assert(initial>0);
  B.schedule(options);assert.equal(created.length,initial,"no double-scheduling");
  const guitarSources=created.slice();
- arp.instrument="Harfa";B.reset();B.schedule(options);
+ arp.instrument="Dzwonki";B.reset();B.schedule(options);
  assert.equal(created.length,2*initial,"switching instrument keeps the same event count");
- assert(created.slice(initial).some((src,i)=>src.buffer!==guitarSources[i].buffer),"harp uses different samples");
+ assert(created.slice(initial).some((src,i)=>src.buffer!==guitarSources[i].buffer),"glockenspiel uses different samples");
  arp.enabled=false;B.reset();const beforeMute=created.length;B.schedule(options);
  assert(created.length-beforeMute<initial,"muting arpeggio removes its notes");
  arp.enabled=true;

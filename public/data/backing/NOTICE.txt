@@ -11,3 +11,9 @@ The source SoundFont is distributed separately as timgm6mb-soundfont.
 The extraction script is scripts/extract-demo-samples.py in the application repository.
 The extracts are unmodified PCM samples with original loop/root metadata;
 the demo selects a subset of instrument zones.
+
+The Dzwonki (glockenspiel) fallback uses edited isolated recordings from
+VSCO 2 Community Edition — Versilian Studios and contributors, CC0 1.0.
+https://github.com/sgossner/VSCO-2-CE
+https://creativecommons.org/publicdomain/zero/1.0/
+See hq/CREDITS.txt and hq/sources.json for provenance.

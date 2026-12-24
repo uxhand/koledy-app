@@ -210,46 +210,6 @@
     "size": 2315540
   },
   {
-    "repo": "sgossner/VSCO-2-CE",
-    "path": "Strings/Harp/KSHarp_A2_mf.wav",
-    "sha": "265383d75cb23b2882ca297e6c50908e3ec8247a",
-    "id": "harp-57",
-    "pitch": 45,
-    "ext": "wav",
-    "instrument": "harp",
-    "size": 2007670
-  },
-  {
-    "repo": "sgossner/VSCO-2-CE",
-    "path": "Strings/Harp/KSHarp_E3_mf.wav",
-    "sha": "5c6c7410ae0ff7800214931f9db9a7f52db5987e",
-    "id": "harp-64",
-    "pitch": 52,
-    "ext": "wav",
-    "instrument": "harp",
-    "size": 2461138
-  },
-  {
-    "repo": "sgossner/VSCO-2-CE",
-    "path": "Strings/Harp/KSHarp_B3_mf.wav",
-    "sha": "8d06cd55bc871d19f25a2bb1b56c7a567aabbc6b",
-    "id": "harp-71",
-    "pitch": 59,
-    "ext": "wav",
-    "instrument": "harp",
-    "size": 1981130
-  },
-  {
-    "repo": "sgossner/VSCO-2-CE",
-    "path": "Strings/Harp/KSHarp_F4_mf.wav",
-    "sha": "a1966639b165b623ac533270d616814cbc5389ef",
-    "id": "harp-77",
-    "pitch": 65,
-    "ext": "wav",
-    "instrument": "harp",
-    "size": 1913498
-  },
-  {
     "repo": "facebookincubator/Meta-open-sound",
     "path": "systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringLowE_Vel01Finger_Fs2_01.ogg",
     "sha": "34de9c00413b5e1946b5d4b9f22ca41220c472b8",
@@ -388,26 +348,6 @@
     "ext": "flac",
     "instrument": "rhodes",
     "size": 153623
-  },
-  {
-    "repo": "sgossner/VSCO-2-CE",
-    "path": "Strings/Harp/KSHarp_A4_mf.wav",
-    "sha": "acbece38a84e886cb5516e0f29d6ff5d38900fe1",
-    "id": "harp-69-high",
-    "pitch": 69,
-    "ext": "wav",
-    "instrument": "harp",
-    "size": 2143618
-  },
-  {
-    "repo": "sgossner/VSCO-2-CE",
-    "path": "Strings/Harp/KSHarp_E5_mf.wav",
-    "sha": "20675907d698db011d0c8bc72cf9af4e7a1ac971",
-    "id": "harp-76-high",
-    "pitch": 76,
-    "ext": "wav",
-    "instrument": "harp",
-    "size": 1171586
   },
   {
     "repo": "sfzinstruments/SalamanderGrandPiano",
@@ -578,5 +518,65 @@
     "ext": "wav",
     "instrument": "organ",
     "size": 390672
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Percussion/Glock/glock_medium_G4.wav",
+    "sha": "a7d9ca6c68e4c56327d83f0653ee3e16e4810265",
+    "id": "glockenspiel-G4",
+    "pitch": 79,
+    "ext": "wav",
+    "instrument": "glockenspiel",
+    "size": 1271310
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Percussion/Glock/glock_medium_C5.wav",
+    "sha": "db079c70946137f543820b6a6ac023d0afaac47c",
+    "id": "glockenspiel-C5",
+    "pitch": 84,
+    "ext": "wav",
+    "instrument": "glockenspiel",
+    "size": 1271310
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Percussion/Glock/glock_medium_G5.wav",
+    "sha": "dbaf80bc3975016095de3a611a202b581931311c",
+    "id": "glockenspiel-G5",
+    "pitch": 91,
+    "ext": "wav",
+    "instrument": "glockenspiel",
+    "size": 1226714
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Percussion/Glock/glock_medium_C6.wav",
+    "sha": "c02ff721d10eb3551372806653368f45ea5dc367",
+    "id": "glockenspiel-C6",
+    "pitch": 96,
+    "ext": "wav",
+    "instrument": "glockenspiel",
+    "size": 1271310
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Percussion/Glock/glock_medium_G6.wav",
+    "sha": "e95738492bdc207b11ad32891a9a1ea090b6719e",
+    "id": "glockenspiel-G6",
+    "pitch": 103,
+    "ext": "wav",
+    "instrument": "glockenspiel",
+    "size": 843122
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Percussion/Glock/glock_medium_C7.wav",
+    "sha": "a0f4aff9ef7d73e49a16f4054ead1369a78572b0",
+    "id": "glockenspiel-C7",
+    "pitch": 108,
+    "ext": "wav",
+    "instrument": "glockenspiel",
+    "size": 492418
   }
 ]

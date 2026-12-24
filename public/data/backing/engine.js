@@ -61,11 +61,11 @@
   // V5: sample banks for selected instruments only. A complete
   // patch is replaced atomically; an unsupported codec or failed download
   // leaves the original TimGM patch available.
-  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Harfa","Fortepian","Organy"];
+  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy"];
   async function loadHQ(context,completed){
     if(typeof context.decodeAudioData!=="function")return [];
     const base="/data/backing/hq/";
-    const response=await fetch(base+"manifest.json?v=2",{credentials:"same-origin"});
+    const response=await fetch(base+"manifest.json?v=3",{credentials:"same-origin"});
     if(!response.ok)throw Error("HQ manifest unavailable");
     const manifest=await response.json();
     if(manifest.version!==1||!manifest.instruments)return [];
@@ -113,7 +113,7 @@
     if(bank&&audioContext===context)return Promise.resolve();
     if(loading&&audioContext===context)return loading;
     audioContext=context;bank=null;state="loading";
-    loading=fetch("/data/backing/instruments.json?v=2",{credentials:"same-origin"})
+    loading=fetch("/data/backing/instruments.json?v=3",{credentials:"same-origin"})
       .then(r=>{if(!r.ok)throw Error("Sample bank unavailable");return r.json()})
       .then(async data=>{
         if(audioContext!==context)return;
@@ -158,7 +158,8 @@
   function playNote(context,event,track,position,limit,tempo,transpose,time){
     const patch=bank.patches[track.instrument];
     if(!patch?.length)return;
-    const note=event.note+transpose,zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
+    // Glockenspiel sounds two octaves above written pitch; the score is unchanged.
+    const note=event.note+transpose+(track.instrument==="Dzwonki"?24:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
     if(!s)return;
     const start=Math.max(event.start,position),end=Math.min(event.end,limit);
     const duration=(end-start)/tempo;
@@ -172,7 +173,7 @@
     const short=Math.min(zone.recorded?.005:.012,duration/3),tail=Math.min(.09,duration/3);
     const level=event.level??1;
     env.gain.setValueAtTime(0,now);env.gain.linearRampToValueAtTime(level,now+short);
-    const plucked=["Fortepian","Rhodes","Gitara","Harfa","Gitara basowa","Kontrabas"].includes(track.instrument);
+    const plucked=["Fortepian","Rhodes","Gitara","Dzwonki","Harfa","Gitara basowa","Kontrabas"].includes(track.instrument);
     // The new recordings already contain the natural decay/attack dynamics.
     env.gain.linearRampToValueAtTime(level*(zone.recorded?1:plucked?.35:.85),now+Math.max(short,duration-tail));
     env.gain.linearRampToValueAtTime(0,now+duration);
