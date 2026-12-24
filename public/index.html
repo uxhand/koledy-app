@@ -209,6 +209,8 @@ html[lang=en] .grid3>button,html[lang=en] .row.eq>button{white-space:normal;line
 @media(max-height:500px){.catalog-tabs>button[role=tab]{min-height:44px;padding-bottom:12px}}
 /* Compact phone controls; keep Start, Stop and Intro at their full height. */
 .selected-song-card>.row.eq>button,.key-card>.row.eq>button,.playback-card>.playback-options>button{height:auto;min-height:48px;padding-block:4px;gap:2px;white-space:normal}
+.playback-card>.playback-options>button.sound-toggle{flex-direction:row;gap:5px;align-items:center;justify-content:center;white-space:nowrap}
+.playback-card>.playback-options>button.sound-toggle svg{flex-shrink:0}
 .playback-card .row.eq.subdivisions>button{height:auto;min-height:60px;padding-block:5px;gap:3px}
 .playback-card .tempo>*{height:auto;min-height:100px}
 .playback-card .stepper{gap:4px}
@@ -1335,7 +1337,7 @@ function renderPilot(){
 
   const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
-  const m=ibtn("metronome","Dźwięk",null,toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
+  const m=ibtn("metronome","Dźwięk","sound-toggle",toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
   const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – bez uruchamiania tekstu i nut");
   
   const bd=btn("REF x2",null,()=>{
