@@ -309,6 +309,7 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 .v4-track-row .v4-speaker{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;flex:none;padding:0;color:var(--goldt)}
 .v4-track-row .v4-speaker[aria-pressed="false"]{color:var(--muted)}
 .v4-speaker svg{width:24px;height:24px}
+.tv-audio-output{display:grid;gap:6px}.tv-audio-button{width:100%;min-height:44px}.tv-audio-output p{margin:0;text-align:center}.tv-audio-output p[hidden]{display:none}
 .v4-click-settings .chips{margin:0}
 .v4-arp-caption{margin-left:auto;text-align:right}
 .v4-mode-panel[hidden]{display:none}
@@ -358,7 +359,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v3-5"></script>
 <script src="/data/timeline.js?v=musicxml-2"></script>
-<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script>
+<script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=4"></script><script src="/data/audio-cast.js?v=1"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -547,7 +548,7 @@ function makeTransportAudio(kind="backing"){
   const input=ctx.createGain(),delay=ctx.createDelay(1.2),output=ctx.createGain();
   delay.delayTime.value=currentClickDelay();
   output.gain.value=kind==="backing"?1:clickVolume/100;
-  input.connect(delay);delay.connect(output);output.connect(ctx.destination);
+  input.connect(delay);delay.connect(output);if(window.AudioCast)AudioCast.route(ctx,output);else output.connect(ctx.destination);
   return {input,delay,output,kind};
 }
 function setClickVolume(value){
@@ -1018,6 +1019,7 @@ const ICON={
   stop:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
   pause:'<path d="M9 4v16M15 4v16"/>',
   vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+  tvAudio:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 10h2l3-3v7l-3-2H7zM15 8a3 3 0 0 1 0 6"/>',
   volOff:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m16 9 6 6m0-6-6 6"/>'
 };
 function svg(n){
@@ -1086,7 +1088,7 @@ function subdivisionBox(){
 }
 function preview(){
   ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
-  if(!previewClickGain){previewClickGain=ctx.createGain();previewClickGain.connect(ctx.destination)}
+  if(!previewClickGain){previewClickGain=ctx.createGain();if(window.AudioCast)AudioCast.route(ctx,previewClickGain);else previewClickGain.connect(ctx.destination)}
   previewClickGain.gain.value=clickVolume/100;
   click(ctx.currentTime+.02,undefined,previewClickGain);
 }
@@ -1345,6 +1347,11 @@ function renderPilot(){
   tb.append(st,btn("Wystukaj tempo","tap",tap));
   const d=el("div","dots");for(let i=0;i<beats;i++){const x=el("span");dots.push(x);d.append(x)}
   const interludeBtn=btn("","interlude-btn",()=>{interludeEnabled=!interludeEnabled;if(playing&&v4Tab==="backing")resetBackingRoute();paintInterludeButton()});ui.interlude=interludeBtn;paintInterludeButton();c2.append(r5,r4,interludeBtn,tb,el("span","lbl","Podział miary · "+(beats===6?"6/8":beats+"/4")),subdivisionBox(),d);if(!sessionWithoutTV)c2.append(clickDelayBox());
+  if(!sessionWithoutTV&&tvCast){
+    const output=el("div","tv-audio-output"),castButton=ibtn("tvAudio","Dźwięk na TV","tv-audio-button",()=>tvCast.start()),castStatus=el("p","v4-note");
+    castStatus.setAttribute("role","status");ui.tvCastButton=castButton;ui.tvCastStatus=castStatus;
+    output.append(castButton,castStatus);c2.append(output);paintTVCast();
+  }
   addPlaybackModes(c2);
 
   const c3=el("div","card key-card"),h3=el("div","hd key-meter"),kv=el("div","key-info"),mv=el("div","meter-info");
@@ -1371,6 +1378,21 @@ I18n.onchange(()=>{if(!catalogChosen&&!cur)activeCatalog=I18n.lang()==="pl"?"pl"
 // reloads the document during startup the original invitation is still usable.
 const room=parsePilotTicket(location.href);
 let ch=null,lastH="",lastM="",activeTicket="";
+const tvCast=window.AudioCast?AudioCast.createSender({
+  getContext:()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)()),
+  getTicket:()=>activeTicket,
+  onState:()=>paintTVCast(),
+  onRequest:()=>pushTV(true)
+}):null;
+function paintTVCast(){
+  if(!ui.tvCastButton||!tvCast)return;
+  const state=tvCast.state(),active=state==="active",pending=state==="pending";
+  ui.tvCastButton.setAttribute("aria-pressed",String(active||pending));
+  ui.tvCastButton.querySelector("span").textContent=active?"Dźwięk na TV · wyłącz":pending?"Anuluj łączenie":"Dźwięk na TV";
+  ui.tvCastStatus.textContent=tvCast.message();
+  ui.tvCastStatus.hidden=!tvCast.message();
+}
+window.addEventListener("pagehide",()=>{if(tvCast)tvCast.stop()});
 function showInvite(){
   if(!activeTicket)return;
   const url=location.origin+"/join#pokoj="+encodeURIComponent(activeTicket);
@@ -1431,9 +1453,10 @@ function pushTV(force){
   const remainingBars=inCount?countInRemaining(now):inInterlude?interludeRemaining/beatLength():0;
   const interlude=inInterlude?InterludeView.barsLeft(remainingBars,interludeTotalBars):0,countIn=inCount?InterludeView.barsLeft(remainingBars,2):0;
   const meter=displayedMeter(),overlayText=inIntro?"♫ Wstęp muzyczny aktywny":inCount?"♫ Nabicie "+meter+" · "+countIn+" / 2 takty":inInterlude?"♫ Przygrywka "+meter+" · "+interlude+" / "+interludeTotalBars+" takty":ov.textContent;
-  const m=JSON.stringify([tvTextScale,position.measure,position.verse,yy,overlayText,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,inIntro,inIntro&&held,Math.floor(scoreBeats),playing?musicalLine():selectedStart,showCountdown?metroPulseAt:0,inCount?countInAnchor?.at:0]);
+  const castId=tvCast?tvCast.requestId():"";
+  const m=JSON.stringify([castId,tvTextScale,position.measure,position.verse,yy,overlayText,ov.className,cur,pol,flats,dbl,playing,bpm,beats,bpl,hideTVChords,inIntro,inIntro&&held,Math.floor(scoreBeats),playing?musicalLine():selectedStart,showCountdown?metroPulseAt:0,inCount?countInAnchor?.at:0]);
   if(!force&&h===lastH&&m===lastM)return;
-  const msg={tvTextScale:sessionWithoutTV?1:tvTextScale,interlude,countIn,introActive:inIntro,introRunning:inIntro&&held&&metroPulseAt>0,meter,hideChords:hideTVChords,y:yy,o:overlayText,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:showCountdown?-1:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
+  const msg={audioCast:castId,tvTextScale:sessionWithoutTV?1:tvTextScale,interlude,countIn,introActive:inIntro,introRunning:inIntro&&held&&metroPulseAt>0,meter,hideChords:hideTVChords,y:yy,o:overlayText,oc:ov.className,song:cur,scoreMeasure:position.measure,scoreVerse:position.verse,transpose:pol,flats,repeatRef:dbl,playing,bpm,beats,bpl,scoreBeats,windowLine:playing?lyricWindow():-1,activeLine:showCountdown?-1:playing?musicalLine():selectedStart,progress:Math.max(0,Math.min(1,(y0-y)/Math.max(1,y0-endY)))};
   if(showCountdown){
     msg.interludeNextLine=musicalLine();msg.interludeRemainingBars=remainingBars;msg.interludeTotalBars=inInterlude?interludeTotalBars:inCount?2:1;
     msg.interludeAt=inCount&&countInAnchor&&remainingBars>=2&&now<countInAnchor.at?countInAnchor.at:now;

@@ -322,9 +322,10 @@ body{display:flex;align-items:center;justify-content:center}.tv{width:100vw;heig
 html,body,.tv{background:#151f37}.sc.joining{height:100%;padding:0 3vw;display:flex;align-items:center;justify-content:center}.join{width:100%;position:relative}.join-pair{display:flex;align-items:center;justify-content:center}.tv-welcome-brand,.tv-qr-column,.join-pair>.room-code{box-sizing:border-box;width:33.333%;padding:1.6vw;margin:0;background:transparent;border:0;border-radius:0}.tv-welcome-brand,.tv-qr-column{border-right:1px solid #71809a}.tv-welcome-mark{color:#E6C97E;font:700 6vw/.85 Arial,sans-serif;letter-spacing:.7vw}.tv-welcome-brand h1.tv-brand{font:700 3.7vw/1.2 Arial,sans-serif;color:#E6C97E;letter-spacing:-.04em;margin:1vw 0}.tv-welcome-brand .brand-tagline{display:block;color:white;font:600 1.8vw Arial,sans-serif;margin:0}.tv-features{text-align:left;margin:2vw auto 0;width:85%;font:600 1.8vw/2 Arial,sans-serif}.tv-qr-column .qr{display:block;width:24vw;margin:auto;padding:.6vw;border-radius:1vw}.tv-qr-column #connection-status{color:white;font:600 1.8vw/1.3 Arial,sans-serif;margin:1vw 0}.join-pair>.room-code .room-label{color:white;font-size:2vw;letter-spacing:0}.join-pair>.room-code .room-digits{color:#E6C97E;border:2px solid #E6C97E;border-radius:1vw;font:700 4.4vw/1.5 Arial,sans-serif;letter-spacing:.04em}.join-pair>.room-code p{color:white;font-size:1.7vw}.join>[data-language-toggle]{position:absolute;right:0;top:-5vw}.sc.pair-confirming .tv-welcome-brand,.sc.pair-confirming .tv-qr-column{display:none}.sc.pair-confirming .join-pair>.room-code{width:100%;border:3px solid #E6C97E;padding:3%}.sc.pair-confirming .join-pair>.room-code .room-digits{font-size:11vw;border:0}.sc.pair-confirming .join-pair>.room-code .room-label{font-size:4vw}.sc.pair-confirming .join-pair>.room-code p{font-size:2.5vw}
 
 .tv-welcome-mark{box-sizing:border-box;width:12vw;height:12vw;margin:0 auto;border:1px solid #E6C97E;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:5vw;line-height:.9;letter-spacing:.5vw}
+#tvAudioButton{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;padding:14px 22px;background:#e6c97e;color:#151f37;border:2px solid #e6c97e;border-radius:9px;font:700 20px system-ui,sans-serif;cursor:pointer;max-width:90vw}#tvAudioButton:focus{outline:3px solid white;outline-offset:3px}#tvAudioButton:disabled{background:#242d44;color:#e6c97e}
 </style>
 <link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=23"></script><script src="/data/interlude.js?v=5"></script>
+<script src="/data/i18n.js?v=23"></script><script src="/data/interlude.js?v=5"></script><script src="/data/audio-cast.js?v=1"></script>
 </head>
 
 <body>
@@ -338,6 +339,7 @@ html,body,.tv{background:#151f37}.sc.joining{height:100%;padding:0 3vw;display:f
   </div>
   <div class="ov" id="ov"></div>
 </div>
+<button type="button" id="tvAudioButton" style="display:none">Włącz dźwięk TV</button><audio id="tvAudioStream" style="display:none" playsinline></audio>
 
 <script>
 
@@ -517,6 +519,8 @@ function start(){
     var link=document.createElement("button");link.id="inviteLink";link.textContent="Zaproś";link.onclick=function(){var u=location.origin+"/join#pokoj="+encodeURIComponent(ticket);if(navigator.share)navigator.share({url:u}).catch(function(){});else prompt(I18n.text("Link do sesji"),u)};document.body.appendChild(link);
     if(!mobile){showJoin("Zeskanuj kod telefonem");refreshPair(session.tv)}else sc.textContent="Oczekiwanie na prowadzącego...";
     var lastId=null,lastTree="";
+    var receiver=!mobile&&session.audio&&window.AudioCast?AudioCast.createReceiver({ticket:session.audio,button:document.getElementById("tvAudioButton"),audio:document.getElementById("tvAudioStream")}):null;
+    if(receiver)window.addEventListener("pagehide",function(){receiver.stop()});
     function receive(m){
       var d = m.data;
 
@@ -538,6 +542,7 @@ function start(){
       }
 
       if(!joined) return;
+      if(receiver)receiver.observe(d.audioCast);
       sc.classList.toggle("hide-chords",!invite&&d.hideChords===true);
       sc.classList.toggle("block-view",!!d.song);
       Array.prototype.forEach.call(sc.querySelectorAll(".l"),function(line,i){line.classList.toggle("active-lyric",i===d.activeLine)});

@@ -76,13 +76,61 @@ async function challengeFor(ably,key,data,now){
   await ably.channels.get(confirmChannel(key,data.room)).publish("challenge",payload);
   return payload;
 }
+// Only the original TV session receives the screen-audio ticket. Viewers
+// remain receive-only and cannot inject a WebRTC answer or audio status.
+const audioLimits=new Map(), AUDIO_SIGNAL_MS=65000;
+function audioLimit(room,role,method,now){
+  for(const [k,v] of audioLimits)if(v.until<=now)audioLimits.delete(k);
+  const k=room+":"+role+":"+method;
+  if(audioLimits.size>=10000&&!audioLimits.has(k))return false;
+  const bucket=audioLimits.get(k)||{count:0,until:now+60000};
+  audioLimits.set(k,bucket);
+  return ++bucket.count<=(method==="GET"?70:12);
+}
+async function audioSignal(req,res,key){
+  if(!["GET","POST"].includes(req.method))return res.status(405).json({error:"Method not allowed"});
+  let data=req.query;
+  if(req.method==="POST"){
+    try{data=typeof req.body==="string"?JSON.parse(req.body):req.body}catch(e){return res.status(400).json({error:"Invalid signal"})}
+  }
+  if(!data||typeof data.id!=="string"||!/^[a-f0-9]{32}$/.test(data.id))return res.status(400).json({error:"Invalid signal"});
+  const role=verify(key,data.ticket,"pilot")?"pilot":verify(key,data.ticket,"screen-audio")?"screen-audio":null;
+  const session=role&&verify(key,data.ticket,role);
+  if(!session)return res.status(403).json({error:"Invalid or expired session"});
+  const now=Date.now();
+  if(!audioLimit(session.room,role,req.method,now))return res.status(429).json({error:"Try later"});
+  const channelName="koledy:audio:"+crypto.createHmac("sha256",key).update(session.room+":"+data.id).digest("hex");
+  try{
+    const channel=createHttpClient({key}).channels.get(channelName);
+    if(req.method==="POST"){
+      if(!(role==="pilot"?["offer"]:["answer","ready","error"]).includes(data.type))return res.status(403).json({error:"Forbidden signal"});
+      let payload={at:now};
+      if(data.type==="offer"||data.type==="answer"){
+        const sdp=data.sdp;
+        // Only a bounded audio-only SDP, never arbitrary media or messages.
+        if(typeof sdp!=="string"||sdp.length>12000||!/^v=0(?:\r?\n)/.test(sdp)||((sdp.match(/^m=/gm)||[]).length!==1)||!/^m=audio /m.test(sdp))return res.status(400).json({error:"Invalid audio SDP"});
+        payload.sdp=sdp;
+      }
+      if(data.type==="error")payload.reason=["unsupported","failed","blocked"].includes(data.reason)?data.reason:"failed";
+      await channel.publish(data.type,payload);
+      return res.status(200).json({ok:true});
+    }
+    const page=await channel.history({limit:8,direction:"backwards"});
+    const messages=page.items.filter(m=>m.data&&m.data.at<=now&&m.data.at>now-AUDIO_SIGNAL_MS);
+    const get=name=>messages.find(m=>m.name===name)?.data;
+    if(role==="screen-audio")return res.status(200).json({offer:get("offer")?.sdp||null});
+    const status=messages.find(m=>m.name==="ready"||m.name==="error");
+    return res.status(200).json({answer:get("answer")?.sdp||null,status:status?.name||null,reason:status?.data?.reason||null});
+  }catch(e){return res.status(503).json({error:"Audio signaling unavailable"});}
+}
 module.exports=async(req,res)=>{
   res.setHeader("Cache-Control","no-store");
   res.setHeader("Referrer-Policy","no-referrer");
-  if(req.method!=="GET") return res.status(405).json({error:"Method not allowed"});
   if(req.headers["sec-fetch-site"]==="cross-site") return res.status(403).json({error:"Forbidden"});
   const key=process.env.ABLY_API_KEY?.trim();
   if(!key) return res.status(503).json({error:"Service unavailable"});
+  if(req.query.action==="audio-signal")return audioSignal(req,res,key);
+  if(req.method!=="GET") return res.status(405).json({error:"Method not allowed"});
   if(req.query.action==="state"){
     const session=verify(key,req.query.ticket,"tv");
     if(!session)return res.status(403).json({error:"Invalid or expired session"});
@@ -158,7 +206,7 @@ module.exports=async(req,res)=>{
     }
     if(req.query.action==="session"){
       const room=crypto.randomBytes(16).toString("hex"),exp=now+SESSION_MS;
-      return res.status(200).json({room,pilot:issue(key,room,"pilot",exp),tv:issue(key,room,"tv",exp)});
+      return res.status(200).json({room,pilot:issue(key,room,"pilot",exp),tv:issue(key,room,"tv",exp),audio:issue(key,room,"screen-audio",exp)});
     }
     if(req.query.action==="viewer"){
       const session=verify(key,req.query.ticket,"pilot");
