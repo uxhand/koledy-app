@@ -729,7 +729,7 @@ function startClicks(total,after,fn){
       if(shouldPlayClick(v4Tab,audioEnabled,countInBeat)&&(ph===0||(!countInBeat&&(!compound||subdivision!=="dotted")))){
         // Alternate the two existing bongo hits on eighth notes, including
         // all six eighths of compound meter. Count-in still uses main beats.
-        const bongoHit=!countInBeat&&subdivision==="eighth"?((compound?k+ph:ph)%2===0?"high":"low"):undefined;
+        const bongoHit=!countInBeat&&subdivision==="eighth"?((compound?k+ph:ph)%2===0?"low":"high"):undefined;
         click(t,ph>0?.45:k%beats===0?1:.8,(countInBeat?countInAudio:clickAudio).input,bongoHit);
       }
       if(compound||ph===0)setTimeout(()=>flash(k+(compound?ph:0),g),Math.max(0,(t-ctx.currentTime)*1000));

@@ -58,7 +58,7 @@ for(const meter of [2,3,4,6])for(const sub of (meter===6?["eighth","dotted"]:["q
  assert(Math.abs(regular[1].t-boundary-nextOffset)<1e-7,"selected subdivision resumes");
  assert.equal(sandbox.subdivision,sub);
  assert(count.every(c=>c.bongoHit===undefined),"count-in uses meter beats, not eighth-note bongo alternation");
- if(sub==="eighth")assert(regular.every((c,i)=>c.bongoHit===(i%2===0?"high":"low")),"eighths alternate high and low bongo hits across the bar");
+ if(sub==="eighth")assert(regular.every((c,i)=>c.bongoHit===(i%2===0?"low":"high")),"eighths alternate low and high bongo hits across the bar");
  else assert(regular.every(c=>c.bongoHit===undefined));
 }
 sandbox.counting=false;
