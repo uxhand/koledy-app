@@ -40,12 +40,32 @@ assert(clicks.every(c=>c.input===countInBus));
 sandbox.counting=false;callbacks=[];let begins=0;sandbox.startClicks(Infinity,0,()=>begins++);
 assert.equal(begins,0);assert(callbacks.some(c=>Math.abs(c.delay-100)<.01));
 callbacks.find(c=>Math.abs(c.delay-100)<.01).fn();assert.equal(begins,1);
+// Every rhythmic subdivision must count in two bars on primary meter beats,
+ // then resume the selected subdivision at the exact next downbeat.
+for(const meter of [2,3,4,6])for(const sub of (meter===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]))for(const mode of ["click","backing"]){
+ Object.assign(sandbox,{beats:meter,subdivision:sub,v4Tab:mode,counting:true,audioEnabled:true,backingClickEnabled:true});
+ ctx.currentTime=20;clicks=[];callbacks=[];
+ sandbox.startClicks(Infinity,meter*2,()=>{sandbox.counting=false});
+ const countBus=sandbox.countInAudio.input,regularBus=sandbox.clickAudio.input,pulses=meter===6?4:meter*2;
+ const first=20.1,boundary=first+pulses*.5;
+ for(let t=20;t<=boundary+.7;t+=.025)step(t);
+ const count=clicks.filter(c=>c.input===countBus),regular=clicks.filter(c=>c.input===regularBus);
+ assert.equal(count.length,pulses,meter+"/"+sub+"/"+mode);
+ assert(count.every((c,i)=>Math.abs(c.t-(first+i*.5))<1e-7));
+ assert.equal(count.filter(c=>c.soft===1).length,2,"two accented downbeats");
+ assert(Math.abs(regular[0].t-boundary)<1e-7,"regular click starts on next downbeat");
+ const nextOffset=sub==="eighth"?(meter===6?1/6:.25):sub==="triplet"?1/6:sub==="swing"?1/3:.5;
+ assert(Math.abs(regular[1].t-boundary-nextOffset)<1e-7,"selected subdivision resumes");
+ assert.equal(sandbox.subdivision,sub);
+}
+sandbox.counting=false;
 console.log("V4 click routing, independent mixer mute and volume, count-in, synchronized start and continuous clock checks passed");
 // The two tabs change only mode-specific controls, not the shared transport.
 class Element{
  constructor(type,cls,text){this.type=type;this.className=cls;this.textContent=text;this.children=[];this.attrs={};this.events={}}
  append(...items){for(const item of items){if(item.parent)item.parent.children=item.parent.children.filter(x=>x!==item);item.parent=this;this.children.push(item)}}
  after(item){if(item.parent)item.parent.children=item.parent.children.filter(x=>x!==item);item.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,item)}
+ replaceChildren(...items){this.children=[];this.append(...items)}
  prepend(...items){for(const item of items)item.parent=this;this.children.unshift(...items)}
  setAttribute(name,value){this.attrs[name]=String(value)}
  addEventListener(name,fn){this.events[name]=fn}
@@ -54,7 +74,8 @@ class Element{
 const el=(type,cls,text)=>new Element(type,cls,text);
 const button=(text,cls,fn)=>Object.assign(el("button",cls,text),{onclick:fn});
 Object.assign(sandbox,{el,btn:button,ibtn:(icon,label,cls,fn)=>button(label,cls,fn),soundBox:()=>el("div","sound"),v4Tab:"click",v4Tracks:[{id:"melody",name:"Melodia",options:["Fortepian"],volume:80,instrument:"Fortepian",enabled:true}]});
-vm.runInContext(get("function addPlaybackModes(","function renderPilot("),sandbox);
+sandbox.document={createElementNS:(ns,type)=>el(type)};
+vm.runInContext(get("const ICON={","function ibtn(")+get("function addPlaybackModes(","function renderPilot("),sandbox);
 const card=el("div","card"),shared=el("div","transport");
 card.append(shared);sandbox.addPlaybackModes(card);
 const [tabs,transport,clickPanel,backingPanel]=card.children;
@@ -63,6 +84,15 @@ assert.equal(transport,shared);assert.equal(clickTab.attrs["aria-selected"],"tru
 const settings=clickPanel.children[0];assert(settings.className.includes("v4-click-settings"));
 backingTab.onclick();
 assert.equal(backingTab.attrs["aria-selected"],"true");assert.equal(clickTab.attrs["aria-selected"],"false");assert(clickPanel.hidden);assert(!backingPanel.hidden);assert.equal(card.children[1],shared);assert.equal(backingPanel.children[0].children[1],settings);assert.equal(clickPanel.children.length,0);
+const clickMute=settings.children[0].children[0],melodyMute=backingPanel.children[0].children[2].children[0].children[0];
+assert(clickMute.className.includes("v4-speaker"));assert.equal(melodyMute.className,"v4-speaker");
+assert.equal(clickMute.children[0].type,"svg");assert.equal(melodyMute.children[0].attrs["aria-hidden"],"true");
+for(const mute of [clickMute,melodyMute]){
+ sandbox.Backing.updateTrack=()=>{};
+ const enabled=mute.attrs["aria-pressed"],icon=mute.children[0].innerHTML;
+ mute.onclick();assert.notEqual(mute.attrs["aria-pressed"],enabled);assert.notEqual(mute.children[0].innerHTML,icon);
+ mute.onclick();assert.equal(mute.attrs["aria-pressed"],enabled);assert.equal(mute.children[0].innerHTML,icon);
+}
 backingTab.events.keydown({key:"ArrowLeft",preventDefault(){}});
 assert.equal(clickTab.attrs["aria-selected"],"true");assert(clickTab.focused);assert.equal(card.children[1],shared);assert.equal(clickPanel.children[0],settings);
 console.log("V4 shared player and tab state checks passed");

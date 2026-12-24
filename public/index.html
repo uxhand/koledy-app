@@ -306,6 +306,9 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 .v4-click-settings .v4-track-row input{min-width:0}
 .v4-click-settings .v4-track-row>span{font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
 .v4-click-mute[hidden]{display:none}
+.v4-track-row .v4-speaker{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;flex:none;padding:0;color:var(--goldt)}
+.v4-track-row .v4-speaker[aria-pressed="false"]{color:var(--muted)}
+.v4-speaker svg{width:24px;height:24px}
 .v4-click-settings .chips{margin:0}
 .v4-arp-caption{margin-left:auto;text-align:right}
 .v4-mode-panel[hidden]{display:none}
@@ -677,11 +680,12 @@ function startClicks(total,after,fn){
   if(after===0&&fn)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000));
   timer=setInterval(()=>{
     while(bt<total&&next<ctx.currentTime+.2){
-      if(ph===0)pattern=beats===6?[0,1/3,2/3]:subdivision==="eighth"?[0,.5]:subdivision==="swing"?[0,2/3]:subdivision==="triplet"?[0,1/3,2/3]:[0];
-      const k=bt,t=next,compound=beats===6;
+      const k=bt,t=next,compound=beats===6,countInBeat=counting&&bt<after;
+      // Count-in always follows the main meter pulses, independent of the selected subdivision.
+      // Keep the 6/8 internal eighth-note clock so visual dots and bar duration remain correct.
+      if(ph===0)pattern=compound?[0,1/3,2/3]:countInBeat?[0]:subdivision==="eighth"?[0,.5]:subdivision==="swing"?[0,2/3]:subdivision==="triplet"?[0,1/3,2/3]:[0];
       // The metronome is an independent mixer channel in backing mode.
-      const countInBeat=counting&&bt<after;
-      if(shouldPlayClick(v4Tab,audioEnabled,countInBeat)&&(!compound||subdivision!=="dotted"||ph===0))
+      if(shouldPlayClick(v4Tab,audioEnabled,countInBeat)&&(ph===0||(!countInBeat&&(!compound||subdivision!=="dotted"))))
         click(t,ph>0?.45:k%beats===0?1:.8,(countInBeat?countInAudio:clickAudio).input);
       if(compound||ph===0)setTimeout(()=>flash(k+(compound?ph:0),g),Math.max(0,(t-ctx.currentTime)*1000));
       next+=60/bpm*((pattern[ph+1]??1)-pattern[ph]);
@@ -1013,7 +1017,8 @@ const ICON={
   play:'<polygon points="6 3 20 12 6 21 6 3"/>',
   stop:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
   pause:'<path d="M9 4v16M15 4v16"/>',
-  vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'
+  vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+  volOff:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m16 9 6 6m0-6-6 6"/>'
 };
 function svg(n){
   const e=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -1211,10 +1216,10 @@ function addPlaybackModes(card){
   // one sound selector, one reverb setting and one click volume.
   const clickSettings=el("div","v4-click-settings");
   const clickHead=el("div","v4-track-row"),clickLabel=el("strong",null,"Click");
-  const clickMute=btn("","v4-click-mute",()=>{toggleBackingClick();paintClickMute()});
+  const clickMute=btn("","v4-click-mute v4-speaker",()=>{toggleBackingClick();paintClickMute()});
   clickMute.setAttribute("aria-label","Włącz lub wycisz: Click");
   function paintClickMute(){
-    clickMute.textContent=backingClickEnabled?"🔊":"🔇";
+    clickMute.replaceChildren(svg(backingClickEnabled?"vol":"volOff"));
     clickMute.setAttribute("aria-pressed",String(backingClickEnabled));
   }
   paintClickMute();clickHead.append(clickMute,clickLabel);
@@ -1233,7 +1238,7 @@ function addPlaybackModes(card){
     if(!score?.tracks[track.arpeggio?"chords":track.id]?.length){
       item.classList.add("v4-track-unavailable");row.append(el("strong",null,track.name),el("span","v4-note","Brak partii"));item.append(row);mixer.append(item);continue;
     }
-    const mute=btn("",null,()=>{track.enabled=!track.enabled;paintTrack();Backing.updateTrack(track)});
+    const mute=btn("","v4-speaker",()=>{track.enabled=!track.enabled;paintTrack();Backing.updateTrack(track)});
     row.append(mute,el("strong",null,track.name));
     let select=null;
     if(track.options.length>1){
@@ -1246,7 +1251,7 @@ function addPlaybackModes(card){
     range.type="range";range.min=0;range.max=100;range.value=track.volume;range.setAttribute("aria-label","Głośność: "+track.name);
     range.oninput=()=>{track.volume=Number(range.value);value.textContent=track.volume+"%";Backing.updateTrack(track)};
     function paintTrack(){
-      mute.textContent=track.enabled?"🔊":"🔇";
+      mute.replaceChildren(svg(track.enabled?"vol":"volOff"));
       mute.setAttribute("aria-label","Włącz lub wycisz: "+track.name);mute.setAttribute("aria-pressed",String(track.enabled));
       range.disabled=!track.enabled;if(select)select.disabled=!track.enabled;
     }
