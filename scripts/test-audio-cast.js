@@ -53,7 +53,7 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  const output=node();A.route(ctx,output);
  assert.equal(output.outputs[0],gains[0]);const local=gains[1];assert.equal(local.gain.value,1);
  const master=gains[0],limiter=limiters[0],ceiling=ceilings[0];
- assert.equal(master.gain.value,1.2);assert.equal(master.outputs[0],limiter);assert.equal(limiter.outputs[0],ceiling);assert.equal(ceiling.outputs[0],local);
+ assert.equal(master.gain.value,1.56);assert(Math.abs(master.gain.value/1.2-1.30)<1e-10);assert.equal(master.outputs[0],limiter);assert.equal(limiter.outputs[0],ceiling);assert.equal(ceiling.outputs[0],local);
  assert.equal(limiter.threshold.value,-2);assert.equal(limiter.ratio.value,20);
  assert(Math.max(...ceiling.curve)<=.951&&Math.min(...ceiling.curve)>=-.951);
  for(let i=0;i<ceiling.curve.length;i++){const x=2*i/(ceiling.curve.length-1)-1;if(Math.abs(x)<.9)assert(Math.abs(ceiling.curve[i]-x)<1e-6);if(i)assert(ceiling.curve[i]>=ceiling.curve[i-1]);}
@@ -165,4 +165,8 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  assert.equal((await get(session.pilot)).result.answer,sdp);
  assert.equal((await call({action,ticket:session.pilot,id},null,{"sec-fetch-site":"cross-site"})).code,403);
  console.log("Audio signaling: signed screen-only role, cross-room isolation, SDP scope and cross-site checks passed");
+ // Older browser with neither protection node keeps unity rather than an unsafe boost.
+ const legacyGains=[],legacyAudio={destination:node(),createGain(){const g=node();legacyGains.push(g);return g}};
+ A.route(legacyAudio,node());assert.equal(legacyGains[0].gain.value,1);
+
 })().catch(e=>{console.error(e);process.exit(1)});

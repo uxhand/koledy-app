@@ -41,7 +41,7 @@
   function getMix(context){
     if(mix&&mix.context===context)return mix;
     var master=context.createGain(),local=context.createGain(),output=master;
-    // The metronome, instruments and reverb share a single 20% gain boost.
+    // The metronome, instruments and reverb share a single 56% gain boost (+30% relative to the prior 1.2 setting).
     // A fast peak limiter catches louder sums without changing track balances.
     if(typeof context.createDynamicsCompressor==="function"){
       try{
@@ -65,7 +65,7 @@
       }catch(e){}
     }
     // If an old browser lacks both protection nodes, keep its original level.
-    master.gain.value=output===master?1:1.2;
+    master.gain.value=output===master?1:1.56;
     output.connect(local);local.connect(context.destination);
     mix={context:context,master:master,output:output,local:local};
     return mix;
