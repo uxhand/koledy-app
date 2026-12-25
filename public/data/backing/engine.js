@@ -286,7 +286,7 @@
     }
     if(route!==output){
       reset();route=output;
-      for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);const mix=track.id==="melody"?.20:track.id==="arpeggio"&&track.instrument==="Dzwonki"?.24:0;if(mix)plateNodes.push(...connectPlate(context,gain,output,mix));else gain.connect(output);gains.set(track.id,gain)}
+      for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);const mix=track.id==="melody"?.20:track.id==="arpeggio"&&track.instrument==="Dzwonki"?.288:0;if(mix)plateNodes.push(...connectPlate(context,gain,output,mix));else gain.connect(output);gains.set(track.id,gain)}
     }
     const horizon=Math.min(limit,position+tempo*.13),time=context.currentTime+.012;
     const events=interlude?interludeEvents(score,interlude.barBeats,interlude.totalBars):plan;

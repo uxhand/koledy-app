@@ -38,13 +38,13 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  const before=nodes.length;B.schedule(config);assert.equal(nodes.length,before,"plate reused during playback");
  const plate=nodes.filter(n=>n.type==="delay"||n.type==="lowpass"||n.type==="highpass"||n.gain?.value===.2||n.gain?.value===.8);
  B.reset();assert(plate.every(n=>n.disconnected),"stop disposes the complete plate network");
- // Independent plate on bells: melody retains 20% and arpeggio uses 24%.
+ // Independent plate on bells: melody retains 20% and arpeggio uses 28.8%.
  tracks.find(t=>t.id==="arpeggio").instrument="Dzwonki";
  const bothStart=nodes.length;B.schedule(config);
  const both=nodes.slice(bothStart),arpeggio=both.filter(n=>n.type==="source").map(n=>n.links[0].links[0]).find(n=>Math.abs(n.gain.value-.55*.23)<1e-8);
  assert(arpeggio&&arpeggio.links.length===2);
- assert.equal(arpeggio.links.find(n=>n.type==="gain").gain.value,.76);
- const arpWet=both.find(n=>n.gain?.value===.24&&n.links.includes(output));assert(arpWet);
+ assert.equal(arpeggio.links.find(n=>n.type==="gain").gain.value,1-.288);
+ const arpWet=both.find(n=>n.gain?.value===.288&&n.links.includes(output));assert(arpWet);
  assert(both.some(n=>n.gain?.value===.20&&n.links.includes(output)));
  assert(pathDelay(arpeggio)<1.5);for(const n of both)visit(n);
  B.reset();assert(both.filter(n=>n.type==="delay").every(n=>n.disconnected));
@@ -58,5 +58,5 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  delete audio.createDelay;const start=nodes.length;B.schedule(config);
  const fallback=nodes.slice(start).filter(n=>n.type==="source").map(n=>n.links[0].links[0]);
  assert(fallback.length&&fallback.every(n=>n.links.length===1&&n.links[0]===output));B.reset();
- console.log("Melody 20% and arpeggio bells 24% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
+ console.log("Melody 20% and arpeggio bells 28.8% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
 })().catch(e=>{console.error(e);process.exit(1)});
