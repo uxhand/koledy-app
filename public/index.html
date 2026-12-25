@@ -362,6 +362,64 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 .v4-mode-panel{display:grid;gap:10px;border-top:1px solid var(--cardl);padding-top:12px}
 .v4-key-toggle{min-width:40px;min-height:36px;font-size:24px;line-height:1}.v4-mixer{display:grid;gap:10px;margin-bottom:12px}.v4-track{border:1px solid var(--btnl);border-radius:8px;padding:8px;display:grid;gap:8px}.v4-track-row{display:flex;align-items:center;gap:8px}.v4-track-row select{margin-left:auto;max-width:48%;min-width:0;background:var(--btn);color:var(--fg);padding:6px;border-radius:6px}.v4-track-row input{flex:1;min-width:0;accent-color:#E6C97E}.v4-track-row button{min-width:36px;padding:4px}.v4-note{font-size:12px;color:var(--muted);margin:0}
 .key-card .key-meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:44px}.key-card .key-meter>.meter-info{justify-content:center;text-align:left}.key-card .key-meter .v4-key-toggle{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;padding:0;margin:0;display:grid;place-items:center;position:relative;justify-self:end;transform:none}.key-card .v4-key-toggle::after{content:"";display:block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);border-radius:1px}.key-card .v4-key-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}.key-card .v4-key-toggle:active{transform:none}
+/* Responsive welcome layout; leave normal song, pairing and TV views unchanged. */
+html.start-screen:not(.pair-confirm-screen) main{
+  box-sizing:border-box;width:100%;min-height:100vh;min-height:var(--welcome-viewport,100vh);min-height:calc(var(--welcome-viewport,100vh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  padding:16px 16px 14px;padding-top:clamp(10px,3.3vh,32px);padding-bottom:clamp(10px,2vh,18px);
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))
+}
+@supports(height:100dvh){html.start-screen:not(.pair-confirm-screen) main{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-top:clamp(10px,3.3dvh,32px);padding-bottom:clamp(10px,2dvh,18px)}}
+html.start-screen:not(.pair-confirm-screen) #pilot{gap:12px;min-width:0}
+html.start-screen:not(.pair-confirm-screen) #pilot>.start-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:0;margin:0;padding:0}
+html.start-screen:not(.pair-confirm-screen) .start-heading .start-brand{width:100%;padding:0;gap:10px;align-items:center}
+html.start-screen:not(.pair-confirm-screen) .welcome-logo-frame{width:clamp(54px,17vw,80px);height:clamp(54px,17vw,80px);flex-basis:clamp(54px,17vw,80px)}
+html.start-screen:not(.pair-confirm-screen) .welcome-logo-frame .welcome-mark{font-size:clamp(22px,6.6vw,32px);margin:3px auto}
+html.start-screen:not(.pair-confirm-screen) .start-heading .welcome-brand-copy .welcome-name{font-size:clamp(20px,6vw,32px);line-height:1.15;letter-spacing:-.7px}
+html.start-screen:not(.pair-confirm-screen) .start-heading .brand-tagline{font-size:clamp(11px,3.3vw,16px);line-height:1.25;margin-top:3px}
+html.start-screen:not(.pair-confirm-screen) .welcome-header-actions{position:static;gap:4px;min-width:0}
+html.start-screen:not(.pair-confirm-screen) .welcome-header-actions button{box-sizing:border-box;min-height:40px;padding:4px 7px!important;white-space:nowrap;gap:3px}
+html.start-screen:not(.pair-confirm-screen) .start-features>div{padding:4px 3px;gap:4px}
+html.start-screen:not(.pair-confirm-screen) .start-features .feature-icons{height:28px}
+html.start-screen:not(.pair-confirm-screen) .start-features svg{width:26px;height:26px}
+html.start-screen:not(.pair-confirm-screen) .start-welcome{margin: auto 0 0;gap:8px;padding:0 2px}
+html.start-screen:not(.pair-confirm-screen) .start-welcome p{font-size:14px;line-height:1.4}
+html.start-screen:not(.pair-confirm-screen) .start-support .coffee-btn{box-sizing:border-box;min-height:44px;padding:6px 12px}
+html.start-screen:not(.pair-confirm-screen) .start-connect{gap:8px;margin:0}
+html.start-screen:not(.pair-confirm-screen) .start-connect .welcome-connect,
+html.start-screen:not(.pair-confirm-screen) .start-connect .start-no-tv{box-sizing:border-box;min-height:54px;padding:8px 12px;font-size:16px;line-height:1.25;border-radius:12px;white-space:normal}
+html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
+@media(max-height:720px),(max-width:360px){
+  html.start-screen:not(.pair-confirm-screen) #pilot{gap:9px}
+  html.start-screen:not(.pair-confirm-screen) .start-welcome{gap:6px}
+  html.start-screen:not(.pair-confirm-screen) .start-welcome p{font-size:13px;line-height:1.35}
+  html.start-screen:not(.pair-confirm-screen) .start-features{font-size:13px;line-height:1.25}
+  html.start-screen:not(.pair-confirm-screen) .start-connect .welcome-connect,
+  html.start-screen:not(.pair-confirm-screen) .start-connect .start-no-tv{min-height:48px;padding:6px 10px}
+}
+@media(max-height:560px){
+  html.start-screen:not(.pair-confirm-screen) main{padding-top:8px;padding-bottom:8px}
+  html.start-screen:not(.pair-confirm-screen) #pilot{gap:7px}
+  html.start-screen:not(.pair-confirm-screen) .start-features .feature-icons{height:24px}
+  html.start-screen:not(.pair-confirm-screen) .start-features svg{width:23px;height:23px}
+  html.start-screen:not(.pair-confirm-screen) .start-features>div{padding:2px 3px}
+  html.start-screen:not(.pair-confirm-screen) .start-welcome{gap:5px}
+  html.start-screen:not(.pair-confirm-screen) .start-connect{gap:6px}
+  html.start-screen:not(.pair-confirm-screen) .start-connect .welcome-connect,
+  html.start-screen:not(.pair-confirm-screen) .start-connect .start-no-tv{min-height:44px;padding:5px 8px;font-size:15px}
+}
+/* Short landscape screens keep the controls beside the description instead of below it. */
+@media(orientation:landscape) and (max-height:540px) and (min-width:500px){
+  html.start-screen:not(.pair-confirm-screen) main{max-width:880px}
+  html.start-screen:not(.pair-confirm-screen) #pilot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;column-gap:14px}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.start-heading{grid-column:1/-1}
+  html.start-screen:not(.pair-confirm-screen) .welcome-header-actions{flex-direction:row}
+  html.start-screen:not(.pair-confirm-screen) .welcome-header-actions button{min-width:72px;width:auto}
+  html.start-screen:not(.pair-confirm-screen) .welcome-logo-frame{width:54px;height:54px;flex-basis:54px}
+  html.start-screen:not(.pair-confirm-screen) .welcome-logo-frame .welcome-mark{font-size:22px}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.start-features{grid-column:1;grid-row:2}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.start-welcome{grid-column:1;grid-row:3;margin:0;align-self:start}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.start-connect{grid-column:2;grid-row:2/4;align-self:center}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <link rel="stylesheet" href="/data/interlude.css?v=2">
@@ -370,6 +428,11 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 <script>
 (function(){
 var deferred=null, modal=null, timer=null, key='seeng-install-dismissed';
+// Older mobile browsers may report 100vh with their toolbar hidden. Use the actual window height when dvh is unavailable.
+if(!window.CSS||!CSS.supports||!CSS.supports('height','100dvh')){
+  function fitWelcomeViewport(){var v=window.visualViewport;var h=v&&(!v.scale||Math.abs(v.scale-1)<0.02)?v.height:window.innerHeight;if(h>0)document.documentElement.style.setProperty('--welcome-viewport',h+'px');}
+  fitWelcomeViewport();window.addEventListener('resize',fitWelcomeViewport);window.addEventListener('orientationchange',fitWelcomeViewport);if(window.visualViewport)window.visualViewport.addEventListener('resize',fitWelcomeViewport);
+}
 var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var mobile=ios||/Android/i.test(navigator.userAgent);
 function standalone(){return navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;}
