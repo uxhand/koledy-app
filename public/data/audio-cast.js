@@ -40,9 +40,34 @@
   function errorText(code){return (errorMessages[code]||errorMessages.failed)+" Dźwięk pozostaje w telefonie."}
   function getMix(context){
     if(mix&&mix.context===context)return mix;
-    var master=context.createGain(),local=context.createGain();
-    master.connect(local);local.connect(context.destination);
-    mix={context:context,master:master,local:local};
+    var master=context.createGain(),local=context.createGain(),output=master;
+    // The metronome, instruments and reverb share a single 20% gain boost.
+    // A fast peak limiter catches louder sums without changing track balances.
+    if(typeof context.createDynamicsCompressor==="function"){
+      try{
+        var limiter=context.createDynamicsCompressor();
+        limiter.threshold.value=-2;limiter.knee.value=0;limiter.ratio.value=20;
+        limiter.attack.value=.001;limiter.release.value=.12;
+        output.connect(limiter);output=limiter;
+      }catch(e){}
+    }
+    // Transparent below 90% of full scale; a smooth safety ceiling catches
+    // exceptional transients that pass the compressor, including stereo sums.
+    if(typeof context.createWaveShaper==="function"){
+      try{
+        var ceiling=context.createWaveShaper(),curve=new Float32Array(4097);
+        for(var i=0;i<curve.length;i++){
+          var x=2*i/(curve.length-1)-1,a=Math.abs(x),z=Math.max(0,(a-.9)/.1);
+          curve[i]=(x<0?-1:1)*(a<=.9?a:.9+.1*(z-z*z/2));
+        }
+        ceiling.curve=curve;ceiling.oversample="none";
+        output.connect(ceiling);output=ceiling;
+      }catch(e){}
+    }
+    // If an old browser lacks both protection nodes, keep its original level.
+    master.gain.value=output===master?1:1.2;
+    output.connect(local);local.connect(context.destination);
+    mix={context:context,master:master,output:output,local:local};
     return mix;
   }
   function route(context,node){node.connect(getMix(context).master)}
@@ -95,7 +120,7 @@
     function restore(a){
       if(!a)return;
       clearTimeout(a.poll);clearTimeout(a.deadline);clearTimeout(a.disconnect);
-      if(a.mix){a.mix.local.gain.value=1;if(a.destination){try{a.mix.master.disconnect(a.destination)}catch(e){}}}
+      if(a.mix){a.mix.local.gain.value=1;if(a.destination){try{a.mix.output.disconnect(a.destination)}catch(e){}}}
       if(a.silence){try{a.silence.stop();a.silence.disconnect()}catch(e){}}
       if(a.destination){a.destination.stream.getTracks().forEach(function(t){t.stop()})}
       if(a.pc){watch(a.pc,null);try{a.pc.close()}catch(e){}}
@@ -135,7 +160,7 @@
       catch(e){paint("error","Nie można uruchomić przesyłania dźwięku na tym urządzeniu.");return}
       var a={id:randomId(),ticket:ticket,signalFailures:0};attempt=a;paint("pending","Wyszukiwanie połączenia z telewizorem…");
       try{
-        a.mix=getMix(context);a.destination=context.createMediaStreamDestination();a.mix.master.connect(a.destination);
+        a.mix=getMix(context);a.destination=context.createMediaStreamDestination();a.mix.output.connect(a.destination);
         // Keep the stream live even before Start is pressed. This source is
         // exactly zero and feeds only the stream, never the phone speakers.
         if(typeof context.createConstantSource==="function"){

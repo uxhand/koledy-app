@@ -40,25 +40,33 @@ const code=vm.createContext({window,XMLHttpRequest:XHR,Uint8Array,setTimeout,cle
 vm.runInContext(read("public/data/audio-cast.js"),code);
 const A=window.AudioCast;
 function node(){return {outputs:[],gain:{value:1},connect(n){this.outputs.push(n)},disconnect(n){this.outputs=this.outputs.filter(x=>x!==n)}}}
-const gains=[],silence=[],dest=node(),ctx={destination:dest,createGain(){const g=node();gains.push(g);return g},resume:()=>Promise.resolve(),createConstantSource(){
+const gains=[],silence=[],limiters=[],ceilings=[],castDestinations=[],dest=node(),ctx={destination:dest,createGain(){const g=node();gains.push(g);return g},resume:()=>Promise.resolve(),
+ createDynamicsCompressor(){const n=node();for(const k of ["threshold","knee","ratio","attack","release"])n[k]={value:0};limiters.push(n);return n},
+ createWaveShaper(){const n=node();ceilings.push(n);return n},createConstantSource(){
  const n=Object.assign(node(),{offset:{value:1},start(){this.started=true},stop(){this.stopped=true}});silence.push(n);return n;
 },createMediaStreamDestination(){
- const t={stop(){this.stopped=true}},d=node();d.stream={getTracks:()=>[t],getAudioTracks:()=>[t]};return d;
+ const t={stop(){this.stopped=true}},d=node();d.stream={getTracks:()=>[t],getAudioTracks:()=>[t]};castDestinations.push(d);return d;
 }};
 function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn){this.handlers[e]=fn}}}
 (async()=>{
  // The source is intentionally silent: test routing and handshakes, not music.
  const output=node();A.route(ctx,output);
  assert.equal(output.outputs[0],gains[0]);const local=gains[1];assert.equal(local.gain.value,1);
+ const master=gains[0],limiter=limiters[0],ceiling=ceilings[0];
+ assert.equal(master.gain.value,1.2);assert.equal(master.outputs[0],limiter);assert.equal(limiter.outputs[0],ceiling);assert.equal(ceiling.outputs[0],local);
+ assert.equal(limiter.threshold.value,-2);assert.equal(limiter.ratio.value,20);
+ assert(Math.max(...ceiling.curve)<=.951&&Math.min(...ceiling.curve)>=-.951);
+ for(let i=0;i<ceiling.curve.length;i++){const x=2*i/(ceiling.curve.length-1)-1;if(Math.abs(x)<.9)assert(Math.abs(ceiling.curve[i]-x)<1e-6);if(i)assert(ceiling.curve[i]>=ceiling.curve[i-1]);}
+ const output2=node();A.route(ctx,output2);assert.equal(output2.outputs[0],master);assert.equal(limiters.length,1);
  let castId="",state="",message="";
  const sender=A.createSender({getContext:()=>ctx,getTicket:()=>"pilot",onState:(s,m)=>{state=s;message=m},onRequest:id=>castId=id});
  const button=element(),audio=Object.assign(element(),{srcObject:null,paused:true,play(){this.paused=false;this.handlers.playing();return Promise.resolve()},pause(){this.paused=true;this.handlers.pause?.()}});
  const receiver=A.createReceiver({ticket:"screen",button,audio});
- sender.start();await until(()=>castId);assert.equal(state,"pending");assert.equal(local.gain.value,1,"phone remains audible until receiver confirms");assert.equal(silence[0].offset.value,0);assert(silence[0].started);
+ sender.start();await until(()=>castId);assert.equal(state,"pending");assert.equal(local.gain.value,1,"phone remains audible until receiver confirms");assert.equal(silence[0].offset.value,0);assert(silence[0].started);assert(ceiling.outputs.includes(castDestinations[0]));assert(!master.outputs.includes(castDestinations[0]));
  receiver.observe(castId);assert.equal(button.style.display,"block");
  // A TV that allows autoplay connects and plays without any button press.
  await until(()=>state==="active");assert.equal(local.gain.value,0);assert.equal(audio.paused,false);assert.equal(button.style.display,"none");
- sender.start();assert.equal(state,"idle");assert.equal(castId,"");assert.equal(local.gain.value,1,"turning off TV restores phone immediately");
+ sender.start();assert.equal(state,"idle");assert.equal(castId,"");assert.equal(local.gain.value,1,"turning off TV restores phone immediately");assert(!ceiling.outputs.includes(castDestinations[0]));
  receiver.observe("");assert.equal(audio.srcObject,null);
  // Simulate Firefox blocking the initial asynchronous play attempt. Verify
  // TURN credentials (when configured) are provided to both peers.
@@ -81,6 +89,9 @@ function element(){return {style:{},handlers:{},focus(){},addEventListener(e,fn)
  window.RTCPeerConnection=undefined;receiver.observe(castId);await until(()=>state==="error");
  assert.match(message,/nie obsługuje/);assert.equal(local.gain.value,1);receiver.observe("");
  window.RTCPeerConnection=Peer;
+ // A legacy audio context without a protection node retains unity volume.
+ const legacy={destination:node(),createGain:()=>node()},legacyInput=node();A.route(legacy,legacyInput);
+ assert.equal(legacyInput.outputs[0].gain.value,1);
  // Test the controller’s production pairing flow, not only the WebRTC helper.
  const html=read("public/index.html");
  const connectCode=html.slice(html.indexOf("async function connect(code,withoutTV=false)"),html.indexOf("let savedRoom=room;"));
