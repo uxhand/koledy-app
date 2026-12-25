@@ -7,33 +7,34 @@
   let plan=null,source=null,layout=null,plannedRhythm=null,plannedBassPulse=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
   const voiceTracks=new WeakMap();
   let plateNodes=[];
-  // Medium plate-style reverb: process the existing melody signal only.
-  // Three all-pass diffusers feed a damped delay tank; no generated source.
+  // Finite plate-style diffusion on the existing melody. Every signal path
+  // is feed-forward, so no feedback loop can sustain or amplify itself.
   function connectMelodyPlate(context,input,output){
     if(typeof context.createDelay!=="function"||typeof context.createBiquadFilter!=="function"){input.connect(output);return []}
     const nodes=[];
     const keep=node=>{nodes.push(node);return node};
     const gain=value=>{const n=keep(context.createGain());n.gain.value=value;return n};
-    const delay=seconds=>{const n=keep(context.createDelay(.2));n.delayTime.value=seconds;return n};
+    const delay=seconds=>{const n=keep(context.createDelay(1.6));n.delayTime.value=seconds;return n};
     const filter=(type,hz)=>{const n=keep(context.createBiquadFilter());n.type=type;n.frequency.value=hz;n.Q.value=.707;return n};
     try{
       const rt60=1.5,mix=.10,dry=gain(1-mix),wet=gain(mix);
       const pre=delay(.012),hp=filter("highpass",170),lp=filter("lowpass",6500);
       pre.connect(hp);hp.connect(lp);
       let diffuse=lp;
-      for(const seconds of [.0047,.0091,.0133]){
-        const d=delay(seconds),feedback=gain(.65),direct=gain(-.65),tap=gain(1-.65*.65),sum=gain(1);
-        diffuse.connect(d);diffuse.connect(direct);direct.connect(sum);
-        d.connect(feedback);feedback.connect(d);d.connect(tap);tap.connect(sum);
+      for(const seconds of [.0047,.0091,.0133,.0217]){
+        const d=delay(seconds),direct=gain(.55),tap=gain(-.45),sum=gain(1);
+        diffuse.connect(direct);direct.connect(sum);
+        diffuse.connect(d);d.connect(tap);tap.connect(sum);
         diffuse=sum;
       }
-      for(const seconds of [.0311,.0437,.0593,.0719]){
-        const d=delay(seconds),damping=filter("lowpass",4800);
-        const feedback=gain(Math.pow(10,-3*seconds/rt60)),tap=gain(.25);
-        diffuse.connect(d);d.connect(damping);damping.connect(feedback);feedback.connect(d);
-        d.connect(tap);tap.connect(wet);
+      // Finite, irregular reflections with a decaying envelope. Normalize
+      // absolute tap weights to 1, further bounding the wet signal.
+      const times=[.018,.034,.053,.077,.103,.139,.181,.239,.303,.379,.467,.569,.687,.819,.967,1.129,1.303,1.429];
+      const weights=times.map(t=>Math.pow(10,-3*t/rt60)),total=weights.reduce((a,b)=>a+b,0);
+      for(let i=0;i<times.length;i++){
+        const d=delay(times[i]),tap=gain(weights[i]/total*(i%2===0?1:-1));
+        diffuse.connect(d);d.connect(tap);tap.connect(wet);
       }
-      // Connect the live input last, so a failed effect never breaks playback.
       dry.connect(output);wet.connect(output);input.connect(dry);input.connect(pre);
       return nodes;
     }catch(e){

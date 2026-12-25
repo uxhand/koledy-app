@@ -23,12 +23,18 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  const wet=nodes.find(n=>n.gain?.value===.1&&n.links.includes(output));assert(wet);
  const dryTracks=source.map(n=>n.links[0].links[0]).filter(n=>n!==melody);
  assert(dryTracks.length>=2&&dryTracks.every(n=>n.links.length===1&&n.links[0]===output));
- for(const seconds of [.0311,.0437,.0593,.0719]){
-  const d=nodes.find(n=>n.delayTime?.value===seconds);assert(d);
-  const damping=d.links.find(n=>n.type==="lowpass");assert(damping.frequency.value===4800);
-  const feedback=damping.links[0];assert(feedback.gain.value<1&&Math.abs(feedback.gain.value-Math.pow(10,-3*seconds/1.5))<1e-8);
-  assert(feedback.links.includes(d));
- }
+ // The complete live graph must be acyclic, not merely have gains below 1.
+ const visited=new Set(),active=new Set();
+ function visit(n){assert(!active.has(n),"feedback cycle detected");if(visited.has(n))return;active.add(n);for(const target of n.links||[])visit(target);active.delete(n);visited.add(n)}
+ for(const n of nodes)visit(n);
+ const taps=nodes.filter(n=>n.delayTime?.value>=.018&&n.links.length===1&&n.links[0].links.includes(wet));
+ assert.equal(taps.length,18);
+ const sum=taps.reduce((n,d)=>n+Math.abs(d.links[0].gain.value),0);
+ assert(Math.abs(sum-1)<1e-8,"absolute reflection weights are bounded");
+ // The longest possible path is under 1.5s: after the input stops no
+ // further signal can be produced by the finite delay network.
+ function pathDelay(n){return (n.delayTime?.value||0)+Math.max(0,...(n.links||[]).map(pathDelay))}
+ assert(pathDelay(melody)<1.5);
  const before=nodes.length;B.schedule(config);assert.equal(nodes.length,before,"plate reused during playback");
  const plate=nodes.filter(n=>n.type==="delay"||n.type==="lowpass"||n.type==="highpass"||n.gain?.value===.1||n.gain?.value===.9);
  B.reset();assert(plate.every(n=>n.disconnected),"stop disposes the complete plate network");
@@ -36,5 +42,5 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  delete audio.createDelay;const start=nodes.length;B.schedule(config);
  const fallback=nodes.slice(start).filter(n=>n.type==="source").map(n=>n.links[0].links[0]);
  assert(fallback.length&&fallback.every(n=>n.links.length===1&&n.links[0]===output));B.reset();
- console.log("Melody-only plate: 10% wet, stable 1.5s feedback, reuse, stop cleanup and fallback verified (silent mocks).");
+ console.log("Melody-only plate: 10% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
 })().catch(e=>{console.error(e);process.exit(1)});
