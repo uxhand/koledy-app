@@ -389,7 +389,7 @@ html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-
 html.start-screen:not(.pair-confirm-screen) .start-features>div{padding:4px 3px;gap:4px}
 html.start-screen:not(.pair-confirm-screen) .start-features .feature-icons{height:28px}
 html.start-screen:not(.pair-confirm-screen) .start-features svg{width:26px;height:26px}
-html.start-screen:not(.pair-confirm-screen) .welcome-middle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0}
+html.start-screen:not(.pair-confirm-screen) .welcome-middle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:32px;min-width:0}
 html.start-screen:not(.pair-confirm-screen) .start-welcome{margin:0;gap:8px;padding:0 2px}
 html.start-screen:not(.pair-confirm-screen) .start-welcome p{font-size:14px;line-height:1.4}
 html.start-screen:not(.pair-confirm-screen) .start-support .coffee-btn{box-sizing:border-box;min-height:44px;padding:6px 12px}
@@ -399,7 +399,7 @@ html.start-screen:not(.pair-confirm-screen) .start-connect .start-no-tv{box-sizi
 html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
 @media(max-height:720px),(max-width:360px){
   html.start-screen:not(.pair-confirm-screen) #pilot{gap:9px}
-  html.start-screen:not(.pair-confirm-screen) .welcome-middle{gap:14px}
+  html.start-screen:not(.pair-confirm-screen) .welcome-middle{gap:24px}
   html.start-screen:not(.pair-confirm-screen) .start-welcome{gap:6px}
   html.start-screen:not(.pair-confirm-screen) .start-welcome p{font-size:13px;line-height:1.35}
   html.start-screen:not(.pair-confirm-screen) .start-features{font-size:13px;line-height:1.25}
@@ -412,7 +412,7 @@ html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
   html.start-screen:not(.pair-confirm-screen) .start-features .feature-icons{height:24px}
   html.start-screen:not(.pair-confirm-screen) .start-features svg{width:23px;height:23px}
   html.start-screen:not(.pair-confirm-screen) .start-features>div{padding:2px 3px}
-  html.start-screen:not(.pair-confirm-screen) .welcome-middle{gap:10px}
+  html.start-screen:not(.pair-confirm-screen) .welcome-middle{gap:18px}
   html.start-screen:not(.pair-confirm-screen) .start-welcome{gap:5px}
   html.start-screen:not(.pair-confirm-screen) .start-connect{gap:6px}
   html.start-screen:not(.pair-confirm-screen) .start-connect .welcome-connect,
@@ -430,7 +430,7 @@ html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
   html.start-screen:not(.pair-confirm-screen) .start-heading.has-install{--welcome-brand-height:54px}
   html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-logo-frame .welcome-mark{font-size:22px;margin:3px auto}
   html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-header-actions button{height:54px;min-height:54px}
-  html.start-screen:not(.pair-confirm-screen) #pilot>.welcome-middle{grid-column:1;grid-row:2;align-self:stretch;justify-content:center}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.welcome-middle{grid-column:1;grid-row:2;align-self:stretch;justify-content:center;gap:clamp(10px,calc((100vh - 320px)/3 + 10px),20px)}
   html.start-screen:not(.pair-confirm-screen) #pilot>.start-connect{grid-column:2;grid-row:2;align-self:center}
 }
 </style>
