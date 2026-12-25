@@ -130,7 +130,7 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  await B.initBank(audio);assert.equal(B.state(),"ready");
  const html=fs.readFileSync(path.join(__dirname,"../public/index.html"),"utf8");
  const tracks=vm.runInNewContext(html.match(/const v4Tracks=([\s\S]*?);/)[1]);
- assert.equal(tracks.length,4);assert.deepEqual(Array.from(tracks.find(t=>t.id==="bass").options),["Kontrabas","Synth Bass"]);
+ assert.equal(tracks.length,4);assert.deepEqual(Array.from(tracks.find(t=>t.id==="bass").options),["Kontrabas","Gitara basowa"]);
  const arp=tracks.find(t=>t.id==="arpeggio");
  assert(tracks.find(t=>t.id==="melody").options.includes("Dzwonki"));
  assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Dzwonki","Pizzicato"]);
@@ -194,5 +194,23 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  assert(remaining.every(v=>!v.cancelled),"other accompaniment continues");
  assert(created.slice(eighthStart).length>0&&created.slice(eighthStart).every(v=>Math.abs(v.target.target.gain.value-bassGain)<1e-9));
  B.reset();
- console.log("Sample-bank decoding, scheduling, transposition, level and boundary checks passed.");
+ // Verify legato with a silent mock: adjacent pitches join, rests remain silent,
+ // repeated notes rearticulate, and the transport limit is respected.
+ const fixture={sourceHash:"legato",measureStarts:[0],tracks:{melody:[[0,1,60],[1,2,62],[2.5,3,64],[3,4,64]]}};
+ ctx.window.BackingScores.legato=fixture;
+ const testSong={score:"legato",sourceHash:"legato",measureStarts:[0],meter:[4,4]},testTimeline={lines:[{start:0,end:4,sourceStart:0,sourceEnd:4,verse:0}]};
+ for(const instrument of ["Fortepian","Skrzypce","Flet"]){
+  const cfg={context:audio,song:testSong,timeline:testTimeline,tracks:[{id:"melody",enabled:true,volume:80,instrument}],output:{},position:0,limit:4,tempo:1,transpose:0};
+  B.reset();B.schedule(cfg);const first=created.at(-1),firstEnd=first.target.gain.ramps.at(-1)[1]-first.startTime;
+  const overlap=instrument==="Skrzypce"?.035:instrument==="Fortepian"?.018:0;
+  assert(Math.abs(firstEnd-1-overlap)<1e-8,"legato joins adjacent unlike notes");
+  B.schedule({...cfg,position:1});const second=created.at(-1);
+  assert(Math.abs(second.target.gain.ramps.at(-1)[1]-second.startTime-1)<1e-8,"legato respects rests");
+  B.schedule({...cfg,position:2.5});const repeated=created.at(-1);
+  assert(Math.abs(repeated.target.gain.ramps.at(-1)[1]-repeated.startTime-.5)<1e-8,"repeated pitch rearticulates");
+  B.reset();B.schedule({...cfg,limit:1});const boundary=created.at(-1);
+  assert(Math.abs(boundary.target.gain.ramps.at(-1)[1]-boundary.startTime-1)<1e-8,"legato respects playback boundary");
+ }
+ B.reset();
+ console.log("Sample-bank decoding, scheduling, transposition, levels, legato and boundary checks passed.");
 })().catch(e=>{console.error(e);process.exit(1)});

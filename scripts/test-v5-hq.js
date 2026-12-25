@@ -1,8 +1,8 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const dir=path.join(__dirname,"../public/data/backing"),read=f=>fs.readFileSync(path.join(dir,f)),manifest=JSON.parse(read("hq/manifest.json")),old=JSON.parse(read("instruments.json"));
-const names=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy","Skrzypce","Pizzicato"];
+const names=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy","Skrzypce","Pizzicato","Gitara basowa"];
 assert.deepEqual(Object.keys(manifest.instruments).sort(),[...names].sort());
-assert(!old.patches["Gitara basowa"]);
+assert(old.patches["Gitara basowa"]);assert(!old.patches["Synth Bass"]);
 let count=0;
 for(const name of names){
  const {file,zones}=manifest.instruments[name],bytes=read("hq/"+file);
@@ -10,7 +10,7 @@ for(const name of names){
  for(const z of zones){assert(z.offset===end&&z.length>1000&&z.root===z.anchor&&Math.abs(z.tune)<=35);end+=z.length;assert.equal(bytes.subarray(z.offset,z.offset+3).toString(),"ID3");count++}
  assert.equal(end,bytes.length);
 }
-assert.equal(count,69);
+assert.equal(count,79);
 const param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},cancelScheduledValues(){},setTargetAtTime(){}});
 async function test(fail){
  const made=[],decoded=[],ctx={currentTime:3,createBuffer(ch,n,r){return {duration:n/r,getChannelData:()=>new Float32Array(n),legacy:true}},
@@ -28,7 +28,7 @@ async function test(fail){
  vm.runInContext(read("engine.js").toString(),c);const B=c.window.Backing;
  c.window.BackingScores={'test':{sourceHash:'abc',measureStarts:[0],tracks:{melody:[[0,1,69]],chords:[[0,1,48],[0,1,52],[0,1,55]],bass:[[0,1,40]]}}};
  const song={score:'test',sourceHash:'abc',measureStarts:[0],meter:[4,4]},timeline={lines:[{start:0,end:1,sourceStart:0,sourceEnd:1,verse:0}]};
- await B.initBank(ctx);assert.equal(B.state(),"ready");const failed=names.find(n=>manifest.instruments[n].file===fail);assert.equal(decoded.length,69-(failed?manifest.instruments[failed].zones.length:0));
+ await B.initBank(ctx);assert.equal(B.state(),"ready");const failed=names.find(n=>manifest.instruments[n].file===fail);assert.equal(decoded.length,79-(failed?manifest.instruments[failed].zones.length:0));
  for(const name of [...names,"Obój"]){
   const before=made.length;
   B.schedule({context:ctx,song,timeline,tracks:[{id:"melody",enabled:true,volume:80,instrument:name}],output:{},position:0,limit:1,tempo:1,transpose:0});
@@ -44,4 +44,4 @@ async function test(fail){
 
  B.reset();
 }
-(async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");await test("organ.bin");await test("violin.bin");await test("pizzicato.bin");console.log("69 HQ sample ranges, ten replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");await test("organ.bin");await test("violin.bin");await test("pizzicato.bin");await test("electricbass.bin");console.log("79 HQ sample ranges, eleven replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});

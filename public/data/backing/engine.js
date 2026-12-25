@@ -99,11 +99,11 @@
   // V5: sample banks for selected instruments only. A complete
   // patch is replaced atomically; an unsupported codec or failed download
   // leaves the original TimGM patch available.
-  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy","Skrzypce","Pizzicato"];
+  const hqNames=["Flet","Rhodes","Kontrabas","Smyczki","Gitara","Dzwonki","Fortepian","Organy","Skrzypce","Pizzicato","Gitara basowa"];
   async function loadHQ(context,completed){
     if(typeof context.decodeAudioData!=="function")return [];
     const base="/data/backing/hq/";
-    const response=await fetch(base+"manifest.json?v=6",{credentials:"same-origin"});
+    const response=await fetch(base+"manifest.json?v=7",{credentials:"same-origin"});
     if(!response.ok)throw Error("HQ manifest unavailable");
     const manifest=await response.json();
     if(manifest.version!==1||!manifest.instruments)return [];
@@ -151,7 +151,7 @@
     if(bank&&audioContext===context)return Promise.resolve();
     if(loading&&audioContext===context)return loading;
     audioContext=context;bank=null;state="loading";
-    loading=fetch("/data/backing/instruments.json?v=5",{credentials:"same-origin"})
+    loading=fetch("/data/backing/instruments.json?v=6",{credentials:"same-origin"})
       .then(r=>{if(!r.ok)throw Error("Sample bank unavailable");return r.json()})
       .then(async data=>{
         if(audioContext!==context)return;
@@ -200,7 +200,7 @@
       gain.gain.setTargetAtTime(trackLevel(track,track.id),audioContext.currentTime,.015);
     }
   }
-  function playNote(context,event,track,position,limit,tempo,transpose,time){
+  function playNote(context,event,track,position,limit,tempo,transpose,time,nextMelody){
     const patch=bank.patches[track.instrument];
     if(!patch?.length)return;
     // Glockenspiel uses its high register; organ stays one octave above the score.
@@ -215,17 +215,23 @@
       src.loop=true;src.loopStart=s.loop0;src.loopEnd=s.loop1;
     }
     // Apply level envelope to the existing sample; no pitches or rhythms are generated.
-    const short=Math.min(zone.recorded?.005:.012,duration/3),tail=Math.min(.09,duration/3);
+    const legato=event.track==="melody"&&["Fortepian","Skrzypce"].includes(track.instrument);
+    // Join different pitches only when the next written note is adjacent.
+    // Never extend a note into a rest, interlude or playback boundary.
+    const joined=legato&&nextMelody&&nextMelody.note!==event.note&&Math.abs(nextMelody.start-event.end)<1e-7;
+    const overlap=joined?Math.max(0,Math.min(track.instrument==="Skrzypce"?.035:.018,(limit-end)/tempo,(nextMelody.end-nextMelody.start)/tempo*.15)):0;
+    const short=Math.min(zone.recorded?.005:.012,duration/3),tail=Math.min(legato?.012:.09,duration/3);
+    const hold=overlap>0?duration:Math.max(short,duration-tail);
     const level=event.level??1;
     env.gain.setValueAtTime(0,now);env.gain.linearRampToValueAtTime(level,now+short);
-    const plucked=["Fortepian","Rhodes","Gitara","Dzwonki","Harfa","Kontrabas","Pizzicato"].includes(track.instrument);
+    const plucked=["Fortepian","Rhodes","Gitara","Dzwonki","Harfa","Kontrabas","Pizzicato","Gitara basowa"].includes(track.instrument);
     // The new recordings already contain the natural decay/attack dynamics.
-    env.gain.linearRampToValueAtTime(level*(zone.recorded?1:plucked?.35:.85),now+Math.max(short,duration-tail));
-    env.gain.linearRampToValueAtTime(0,now+duration);
+    env.gain.linearRampToValueAtTime(level*(zone.recorded?1:plucked?.35:.85),now+hold);
+    env.gain.linearRampToValueAtTime(0,now+duration+overlap);
     src.connect(env);env.connect(gains.get(event.track));
     const set=voices;set.add(src);voiceTracks.set(src,event.track);
     src.onended=()=>{set.delete(src);src.disconnect();env.disconnect()};
-    src.start(now);src.stop(now+duration+.01);
+    src.start(now);src.stop(now+duration+overlap+.01);
   }
   function schedule(options){
     const {context,song,timeline,tracks,output,position,limit,tempo,transpose,interlude,subdivision}=options;
@@ -251,7 +257,8 @@
       if(e.end<=position||e.start>=limit||scheduled.has(key))continue;
       const track=tracks.find(t=>t.id===e.track);
       if(!track||!gains.has(e.track)||!track.enabled)continue;
-      scheduled.add(key);playNote(context,e,track,position,limit,tempo,transpose,time);
+      const nextMelody=e.track==="melody"&&["Fortepian","Skrzypce"].includes(track.instrument)?events.slice(i+1).find(n=>n.track==="melody"):null;
+      scheduled.add(key);playNote(context,e,track,position,limit,tempo,transpose,time,nextMelody);
     }
   }
   root.Backing={scoreFor,playbackMeter,arpeggioEvents,planEvents,bassEvents,bassPulseFor,interludeEvents,initBank,reset,invalidate,updateTrack,schedule,state:()=>state};
