@@ -77,6 +77,18 @@ for(const mode of ["click","backing"]){
  pilot.goSong(special);assert.equal(bars(),0);
  pilot.goSong(ordinary);assert.equal(bars(),next);
 }
+// Per-song tempo and rhythmic defaults are applied in either playback mode.
+const catalog=vm.runInNewContext(fs.readFileSync(path.join(root,"data/songs.js"),"utf8")+"\nK");
+const slowCarol=catalog.find(s=>s.id==="gdy-sliczna-panna");
+assert.equal(slowCarol.bpm,45);assert.equal(slowCarol.defaultSubdivision,"eighth");
+for(const mode of ["click","backing"]){
+ pilot.v4Tab=mode;pilot.goSong(slowCarol);assert.equal(vm.runInContext("bpm",pilot),45);assert.equal(pilot.subdivision,"eighth");
+ pilot.goSong(ordinary);assert.equal(pilot.subdivision,"quarter");
+}
+pilot.savedSongs[slowCarol.id]={bpm:55,subdivision:"swing"};
+pilot.goSong(slowCarol);assert.equal(vm.runInContext("bpm",pilot),55);assert.equal(pilot.subdivision,"swing");
+delete pilot.savedSongs[slowCarol.id];
+pilot.goSong(ordinary);
 // Explicit choice schedules exactly the selected length in both modes.
 for(const meter of [2,3,4,6])for(const mode of ["click","backing"])for(const expected of [0,2,4]){
  Object.assign(pilot,{v4Tab:mode,beats:meter,last:0,playing:true,timeline:{boundaries:[meter===6?3:meter,40],duration:100}});

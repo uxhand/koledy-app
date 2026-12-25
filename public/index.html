@@ -360,7 +360,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 <iframe id="previewScore" title="Podgląd nut" hidden></iframe><button id="previewInvite" class="preview-invite" type="button" aria-label="Dodaj ekran (tekst / nuty)" title="Dodaj ekran (tekst / nuty)" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="preview-transport"><button id="previewStart" class="go">▶ Start</button><button id="previewStop">■ Stop</button><button id="previewIntro" class="introbtn" aria-pressed="false" title="Wstęp muzyczny: bez uruchamiania tekstu i nut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16"/></svg><span>Wstęp</span></button></div></div>
 <div id="pilot"></div>
 </main>
-<script src="/data/songs.js?v=v3-5"></script>
+<script src="/data/songs.js?v=v5-6"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
 <script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=14"></script><script src="/data/audio-cast.js?v=4"></script>
 <script>
@@ -1073,7 +1073,7 @@ function syncRefrain(l,li){
 const norm=s=>s.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const plain=s=>s.l.filter(x=>x[0]!=="#").map(x=>x.replace(/\[[^\]]+\]/g,"")).join(" ");
 const sorted=()=>catalogSongs().sort((a,b)=>a.t.localeCompare(b.t,activeCatalog==="pl"?"pl":"en"));
-function goSong(s){stopAll(true);chooseCatalog(catalogOf(s),false);cur=s.id;selectSongInterlude(cur);dbl=s.defaultRepeat;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=Backing.playbackMeter(s)[0];subdivision=(beats===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]).includes(v.subdivision)?v.subdivision:(beats===6?"eighth":"quarter");bpl=2;renderTV(true);renderPilot();if(v4Tab==="backing")prepareBacking();window.scrollTo(0,0)}
+function goSong(s){stopAll(true);chooseCatalog(catalogOf(s),false);cur=s.id;selectSongInterlude(cur);dbl=s.defaultRepeat;pol=0;libOpen=false;const v=savedSongs[s.id]||{};bpm=Number.isFinite(v.bpm)?Math.max(20,Math.min(200,v.bpm)):s.bpm;beats=Backing.playbackMeter(s)[0];subdivision=(beats===6?["eighth","dotted"]:["quarter","eighth","swing","triplet"]).includes(v.subdivision)?v.subdivision:(beats===6?"eighth":s.defaultSubdivision||"quarter");bpl=2;renderTV(true);renderPilot();if(v4Tab==="backing")prepareBacking();window.scrollTo(0,0)}
 function stepSong(d){
   const a=sorted();if(!a.length)return;
   const i=a.findIndex(s=>s.id===cur);

@@ -16,6 +16,8 @@ IDS = dict(zip(
     'wsrod-nocnej-ciszy bog-sie-rodzi lulajze-jezuniu dzisiaj-w-betlejem ach-ubogi cicha-noc przybiezeli-do-betlejem pojdzmy-wszyscy-do-stajenki gdy-sie-chrystus-rodzi jezus-malusienki mizerna-cicha w-zlobie-lezy aniol-pasterzom-mowil do-szopy oj-maluski'.split(),
     'abcdefghijklmno'))
 BPM = dict(zip('abcdefghijklmno',[92,108,76,124,84,75,132,116,96,76,80,108,92,112,88]))
+BPM['gdy-sliczna-panna'] = 45
+DEFAULT_SUBDIVISION = {'gdy-sliczna-panna':'eighth'}
 MAJ = ['Cb','Gb','Db','Ab','Eb','Bb','F','C','G','D','A','E','H','F#','C#']
 MIN = ['Ab','Eb','Bb','F','C','G','D','A','E','H','F#','C#','G#','D#','A#']
 SUFFIX = {'major':'','minor':'m','dominant':'7','minor-seventh':'m7','diminished':'dim','diminished-seventh':'dim7','augmented':'aug'}
@@ -197,7 +199,8 @@ def parse(path):
                 catalog=catalog,language=doc.findtext("identification/miscellaneous/miscellaneous-field[@name='language']") or 'pl',score=path.name,sourceHash=hashlib.sha256(path.read_bytes()).hexdigest(),measureStarts=[float(t) for t in starts],
                 lyricVerses=lyric_verses,verseNumbers=verses,refStart=ref,defaultRepeat=bool(repeat or path.stem in WRITTEN_REPEAT),
                 writtenRepeat=path.stem in WRITTEN_REPEAT,l=line_text,form=block_meta,
-                harmony={'status':'musicxml','source':path.name,'notation':'MusicXML'})
+                harmony={'status':'musicxml','source':path.name,'notation':'MusicXML'},
+                **({'defaultSubdivision':DEFAULT_SUBDIVISION[ident]} if ident in DEFAULT_SUBDIVISION else {}))
 
 def main():
     songs=sorted((parse(p) for p in DATA.glob('*.musicxml')),key=lambda s:s['id'])
