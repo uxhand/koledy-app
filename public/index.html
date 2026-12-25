@@ -128,7 +128,7 @@ button.introbtn[aria-pressed="true"]{background:#a9d1f6;border-color:#b9dfff;col
 .preview-transport>.introbtn{gap:5px}
 .preview-transport>.introbtn svg{width:18px;height:18px}
 @media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
-@media(orientation:landscape) and (max-height:500px){.tvwrap{position:static}.tv{max-width:320px;margin:auto}}
+@media(orientation:landscape) and (max-height:500px){.tvwrap:not(.expanded){position:static}.tvwrap:not(.expanded)>.tv{max-width:320px;margin:auto}}
 
 .sc .tag{margin-top:2.4cqw}
 .sc .tag ~ .tag{margin-top:calc(2.4cqw + 7.26cqw)}
@@ -182,6 +182,16 @@ html.library-open #pilot>.pilot-utility-bar{flex:none;margin-top:12px}
 .preview-tools button{width:100%;min-width:0}
 .tvwrap.expanded>.preview-tools{width:calc(100% - 12px);max-width:532px;align-self:center}
 @media(max-width:380px){.tvwrap.expanded>.preview-tools{width:100%}}
+/* Fullscreen lyrics must never inherit the compact landscape preview width. */
+.tvwrap.expanded:not(.notes)>#tv{width:100%;max-width:none;min-width:0;margin:0;box-sizing:border-box}
+@media(orientation:landscape){
+ .tvwrap.expanded{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,3fr);grid-template-rows:auto minmax(0,1fr);gap:6px;align-items:stretch}
+ .tvwrap.expanded>.preview-tools{grid-area:1/1;grid-template-columns:minmax(0,.6fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,1.4fr);gap:6px;max-width:none;width:100%;margin:0;align-self:stretch}
+ .tvwrap.expanded>.preview-transport{grid-area:1/2;gap:6px;padding:0;margin:0;align-items:stretch}
+ .tvwrap.expanded>.preview-tools>button,.tvwrap.expanded>.preview-transport>button{height:44px;min-height:44px;min-width:0;padding:4px 3px;font-size:clamp(11px,2.4vw,16px);gap:4px;box-sizing:border-box;white-space:nowrap}
+ .tvwrap.expanded>.preview-transport>button svg{width:16px;height:16px}
+ .tvwrap.expanded:not(.notes)>#tv,.tvwrap.expanded>#previewScore:not([hidden]){grid-area:2/1/3/3;width:100%;height:100%;min-height:0;min-width:0;max-width:none;margin:0;box-sizing:border-box}
+}
 /* Same inset and column gap in both rows of the song card. */
 .selected-song-card{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:transparent}
 .selected-song-card>*+*{margin-top:0}
@@ -1454,7 +1464,7 @@ function renderPilot(){
   const toggle=btn("","v4-key-toggle",()=>{v4KeyOpen=!v4KeyOpen;renderPilot()});toggle.setAttribute("aria-label",v4KeyOpen?"Zwiń ustawienia tonacji":"Rozwiń ustawienia tonacji");toggle.setAttribute("aria-expanded",String(v4KeyOpen));h3.append(toggle);c3.append(h3);if(v4KeyOpen)c3.append(r1,rE);
 pi.append(c3,c2);
 }
-window.addEventListener("resize",()=>{measure();if(!playing)y=y0;apply()});
+window.addEventListener("resize",()=>{requestAnimationFrame(resizePreview)});
 renderTV();renderPilot();
 I18n.onchange(()=>{if(!catalogChosen&&!cur)activeCatalog=I18n.lang()==="pl"?"pl":"international";renderPilot();I18n.localize(document.body)});
 
@@ -1528,7 +1538,7 @@ let tvTextScale=1,sessionWithoutTV=false;
 try{const saved=Number(localStorage.getItem("koledy-tv-text-scale-v1"));if(saved>=.7&&saved<=1.5)tvTextScale=Math.round(saved*10)/10}catch{}
 const previewWrap=document.querySelector(".tvwrap"),previewFrame=document.getElementById("previewScore"),previewMode=document.getElementById("previewMode"),previewFull=document.getElementById("previewFull"),previewMinus=document.getElementById("previewMinus"),previewPlus=document.getElementById("previewPlus");
 function changeTVTextScale(value){tvTextScale=Math.max(.7,Math.min(1.5,Math.round(value*10)/10));paintPreviewControls();syncPreviewTextScale();try{localStorage.setItem("koledy-tv-text-scale-v1",String(tvTextScale))}catch{}pushTV(true)}
-function resizePreview(){const oldSpan=Math.max(1,y0-endY),p=(y0-y)/oldSpan;measure();if(playing)showSyncedWindow();else if(selectedStart>=0&&lines[selectedStart])y=tv.clientWidth*.025-lines[selectedStart].offsetTop;else y=y0-p*Math.max(1,y0-endY);apply()}
+function resizePreview(){const oldSpan=Math.max(1,y0-endY),p=Math.max(0,Math.min(1,(y0-y)/oldSpan));measure();if(playing)showSyncedWindow();else if(selectedStart>=0&&lines[selectedStart])y=tv.clientWidth*.025-lines[selectedStart].offsetTop;else y=y0-p*Math.max(1,y0-endY);apply()}
 function syncPreviewTextScale(){sc.style.setProperty("--preview-scale",sessionWithoutTV?previewScale:tvTextScale);resizePreview()}
 function paintPreviewControls(){
   const local=sessionWithoutTV,notes=previewNotes;
