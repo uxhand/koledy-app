@@ -130,7 +130,7 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  await B.initBank(audio);assert.equal(B.state(),"ready");
  const html=fs.readFileSync(path.join(__dirname,"../public/index.html"),"utf8");
  const tracks=vm.runInNewContext(html.match(/const v4Tracks=([\s\S]*?);/)[1]);
- assert.equal(tracks.length,4);
+ assert.equal(tracks.length,4);assert.deepEqual(Array.from(tracks.find(t=>t.id==="bass").options),["Kontrabas","Synth Bass"]);
  const arp=tracks.find(t=>t.id==="arpeggio");
  assert(tracks.find(t=>t.id==="melody").options.includes("Dzwonki"));
  assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Dzwonki"]);
