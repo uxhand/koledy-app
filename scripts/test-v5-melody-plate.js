@@ -3,7 +3,7 @@ const dir=path.join(__dirname,"../public/data/backing"),bank=JSON.parse(fs.readF
 const ctx=vm.createContext({window:{},setTimeout,clearTimeout,atob:s=>Buffer.from(s,"base64").toString("binary"),fetch:async()=>({ok:true,json:async()=>bank})});
 vm.runInContext(fs.readFileSync(path.join(dir,"engine.js"),"utf8"),ctx);
 const B=ctx.window.Backing;
-ctx.window.BackingScores={test:{sourceHash:"mock",measureStarts:[0],tracks:{melody:[[0,1,69]],chords:[[0,1,48]],bass:[[0,1,40]]}}};
+ctx.window.BackingScores={test:{sourceHash:"mock",measureStarts:[0],tracks:{melody:[[0,1,69]],chords:[[0,1,48],[0,1,52],[0,1,55]],bass:[[0,1,40]]}}};
 const nodes=[],param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},cancelScheduledValues(){},setTargetAtTime(v){this.value=v}});
 function node(type){const n={type,links:[],connect(dst){this.links.push(dst)},disconnect(){this.links=[];this.disconnected=true}};nodes.push(n);return n}
 const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelData:()=>new Float32Array(n)}},
@@ -38,9 +38,25 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  const before=nodes.length;B.schedule(config);assert.equal(nodes.length,before,"plate reused during playback");
  const plate=nodes.filter(n=>n.type==="delay"||n.type==="lowpass"||n.type==="highpass"||n.gain?.value===.2||n.gain?.value===.8);
  B.reset();assert(plate.every(n=>n.disconnected),"stop disposes the complete plate network");
+ // Independent plate on bells: melody retains 20% and arpeggio uses 24%.
+ tracks.find(t=>t.id==="arpeggio").instrument="Dzwonki";
+ const bothStart=nodes.length;B.schedule(config);
+ const both=nodes.slice(bothStart),arpeggio=both.filter(n=>n.type==="source").map(n=>n.links[0].links[0]).find(n=>Math.abs(n.gain.value-.55*.23)<1e-8);
+ assert(arpeggio&&arpeggio.links.length===2);
+ assert.equal(arpeggio.links.find(n=>n.type==="gain").gain.value,.76);
+ const arpWet=both.find(n=>n.gain?.value===.24&&n.links.includes(output));assert(arpWet);
+ assert(both.some(n=>n.gain?.value===.20&&n.links.includes(output)));
+ assert(pathDelay(arpeggio)<1.5);for(const n of both)visit(n);
+ B.reset();assert(both.filter(n=>n.type==="delay").every(n=>n.disconnected));
+ // Pizzicato remains dry, like guitar.
+ tracks.find(t=>t.id==="arpeggio").instrument="Pizzicato";
+ const pizzStart=nodes.length;B.schedule(config);
+ const pizz=nodes.slice(pizzStart).filter(n=>n.type==="source").map(n=>n.links[0].links[0]).find(n=>Math.abs(n.gain.value-.55*.23)<1e-8);
+ assert(pizz&&pizz.links.length===1&&pizz.links[0]===output);B.reset();
+ tracks.find(t=>t.id==="arpeggio").instrument="Dzwonki";
  // A missing audio feature must preserve dry playback.
  delete audio.createDelay;const start=nodes.length;B.schedule(config);
  const fallback=nodes.slice(start).filter(n=>n.type==="source").map(n=>n.links[0].links[0]);
  assert(fallback.length&&fallback.every(n=>n.links.length===1&&n.links[0]===output));B.reset();
- console.log("Melody-only plate: 20% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
+ console.log("Melody 20% and arpeggio bells 24% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
 })().catch(e=>{console.error(e);process.exit(1)});

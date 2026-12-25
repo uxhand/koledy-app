@@ -7,9 +7,9 @@
   let plan=null,source=null,layout=null,plannedRhythm=null,plannedBassPulse=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
   const voiceTracks=new WeakMap();
   let plateNodes=[];
-  // Finite plate-style diffusion on the existing melody. Every signal path
+  // Finite plate-style diffusion on selected existing instrument tracks. Every signal path
   // is feed-forward, so no feedback loop can sustain or amplify itself.
-  function connectMelodyPlate(context,input,output){
+  function connectPlate(context,input,output,mix){
     if(typeof context.createDelay!=="function"||typeof context.createBiquadFilter!=="function"){input.connect(output);return []}
     const nodes=[];
     const keep=node=>{nodes.push(node);return node};
@@ -17,7 +17,7 @@
     const delay=seconds=>{const n=keep(context.createDelay(1.6));n.delayTime.value=seconds;return n};
     const filter=(type,hz)=>{const n=keep(context.createBiquadFilter());n.type=type;n.frequency.value=hz;n.Q.value=.707;return n};
     try{
-      const rt60=1.5,mix=.20,dry=gain(1-mix),wet=gain(mix);
+      const rt60=1.5,dry=gain(1-mix),wet=gain(mix);
       const pre=delay(.012),hp=filter("highpass",170),lp=filter("lowpass",6500);
       pre.connect(hp);hp.connect(lp);
       let diffuse=lp;
@@ -241,8 +241,9 @@
   function playNote(context,event,track,position,limit,tempo,transpose,time,nextMelody){
     const patch=bank.patches[track.instrument];
     if(!patch?.length)return;
-    // Glockenspiel uses its high register; organ stays one octave above the score.
-    const note=event.note+transpose+(track.instrument==="Dzwonki"?24:track.instrument==="Organy"?12:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
+    // Arpeggio glockenspiel is an additional octave above the melody glockenspiel.
+    // Organ stays one octave above the score.
+    const note=event.note+transpose+(track.instrument==="Dzwonki"?(event.track==="arpeggio"?36:24):track.instrument==="Organy"?12:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
     if(!s)return;
     const start=Math.max(event.start,position),end=Math.min(event.end,limit);
     const duration=(end-start)/tempo;
@@ -285,7 +286,7 @@
     }
     if(route!==output){
       reset();route=output;
-      for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);if(track.id==="melody")plateNodes=connectMelodyPlate(context,gain,output);else gain.connect(output);gains.set(track.id,gain)}
+      for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);const mix=track.id==="melody"?.20:track.id==="arpeggio"&&track.instrument==="Dzwonki"?.24:0;if(mix)plateNodes.push(...connectPlate(context,gain,output,mix));else gain.connect(output);gains.set(track.id,gain)}
     }
     const horizon=Math.min(limit,position+tempo*.13),time=context.currentTime+.012;
     const events=interlude?interludeEvents(score,interlude.barBeats,interlude.totalBars):plan;

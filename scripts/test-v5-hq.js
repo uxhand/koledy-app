@@ -42,6 +42,13 @@ async function test(fail){
   B.reset();
  }
 
+ // Arpeggio bells play an additional octave, without changing source pitches.
+ const zones=failed==="Dzwonki"?old.patches.Dzwonki:manifest.instruments.Dzwonki.zones;
+ const note=48+36,zone=zones.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a);
+ const before=made.length;
+ B.schedule({context:ctx,song,timeline,tracks:[{id:"arpeggio",enabled:true,volume:55,instrument:"Dzwonki"}],output:{},position:0,limit:1,tempo:1,transpose:0});
+ assert.equal(made.length,before+1);
+ assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"arpeggio bells use additional octave for HQ and fallback");
  B.reset();
 }
 (async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");await test("organ.bin");await test("violin.bin");await test("pizzicato.bin");await test("electricbass.bin");console.log("79 HQ sample ranges, eleven replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});
