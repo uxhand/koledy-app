@@ -378,10 +378,19 @@ html.start-screen:not(.pair-confirm-screen) .start-heading .welcome-brand-copy .
 html.start-screen:not(.pair-confirm-screen) .start-heading .brand-tagline{font-size:clamp(11px,3.3vw,16px);line-height:1.25;margin-top:3px}
 html.start-screen:not(.pair-confirm-screen) .welcome-header-actions{position:static;gap:4px;min-width:0}
 html.start-screen:not(.pair-confirm-screen) .welcome-header-actions button{box-sizing:border-box;min-height:40px;padding:4px 7px!important;white-space:nowrap;gap:3px}
+/* The square logo and the brand align precisely with the two stacked 40px controls. */
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install{--welcome-brand-height:84px}
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .start-brand{min-height:var(--welcome-brand-height);gap:8px}
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-logo-frame{width:var(--welcome-brand-height);height:var(--welcome-brand-height);flex-basis:var(--welcome-brand-height)}
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-logo-frame .welcome-mark{font-size:32px;margin:4px auto}
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-brand-copy{display:flex;flex-direction:column;justify-content:center;min-height:var(--welcome-brand-height)}
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-brand-copy .welcome-name{font-size:clamp(20px,6.6vw,34px)}
+html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-header-actions button{height:40px;min-height:40px}
 html.start-screen:not(.pair-confirm-screen) .start-features>div{padding:4px 3px;gap:4px}
 html.start-screen:not(.pair-confirm-screen) .start-features .feature-icons{height:28px}
 html.start-screen:not(.pair-confirm-screen) .start-features svg{width:26px;height:26px}
-html.start-screen:not(.pair-confirm-screen) .start-welcome{margin: auto 0 0;gap:8px;padding:0 2px}
+html.start-screen:not(.pair-confirm-screen) .welcome-middle{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0}
+html.start-screen:not(.pair-confirm-screen) .start-welcome{margin:0;gap:8px;padding:0 2px}
 html.start-screen:not(.pair-confirm-screen) .start-welcome p{font-size:14px;line-height:1.4}
 html.start-screen:not(.pair-confirm-screen) .start-support .coffee-btn{box-sizing:border-box;min-height:44px;padding:6px 12px}
 html.start-screen:not(.pair-confirm-screen) .start-connect{gap:8px;margin:0}
@@ -390,6 +399,7 @@ html.start-screen:not(.pair-confirm-screen) .start-connect .start-no-tv{box-sizi
 html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
 @media(max-height:720px),(max-width:360px){
   html.start-screen:not(.pair-confirm-screen) #pilot{gap:9px}
+  html.start-screen:not(.pair-confirm-screen) .welcome-middle{gap:14px}
   html.start-screen:not(.pair-confirm-screen) .start-welcome{gap:6px}
   html.start-screen:not(.pair-confirm-screen) .start-welcome p{font-size:13px;line-height:1.35}
   html.start-screen:not(.pair-confirm-screen) .start-features{font-size:13px;line-height:1.25}
@@ -402,6 +412,7 @@ html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
   html.start-screen:not(.pair-confirm-screen) .start-features .feature-icons{height:24px}
   html.start-screen:not(.pair-confirm-screen) .start-features svg{width:23px;height:23px}
   html.start-screen:not(.pair-confirm-screen) .start-features>div{padding:2px 3px}
+  html.start-screen:not(.pair-confirm-screen) .welcome-middle{gap:10px}
   html.start-screen:not(.pair-confirm-screen) .start-welcome{gap:5px}
   html.start-screen:not(.pair-confirm-screen) .start-connect{gap:6px}
   html.start-screen:not(.pair-confirm-screen) .start-connect .welcome-connect,
@@ -410,15 +421,17 @@ html.start-screen:not(.pair-confirm-screen) .welcome-pair-panel{padding:10px}
 /* Short landscape screens keep the controls beside the description instead of below it. */
 @media(orientation:landscape) and (max-height:540px) and (min-width:500px){
   html.start-screen:not(.pair-confirm-screen) main{max-width:880px}
-  html.start-screen:not(.pair-confirm-screen) #pilot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;column-gap:14px}
+  html.start-screen:not(.pair-confirm-screen) #pilot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;column-gap:14px}
   html.start-screen:not(.pair-confirm-screen) #pilot>.start-heading{grid-column:1/-1}
   html.start-screen:not(.pair-confirm-screen) .welcome-header-actions{flex-direction:row}
   html.start-screen:not(.pair-confirm-screen) .welcome-header-actions button{min-width:72px;width:auto}
   html.start-screen:not(.pair-confirm-screen) .welcome-logo-frame{width:54px;height:54px;flex-basis:54px}
   html.start-screen:not(.pair-confirm-screen) .welcome-logo-frame .welcome-mark{font-size:22px}
-  html.start-screen:not(.pair-confirm-screen) #pilot>.start-features{grid-column:1;grid-row:2}
-  html.start-screen:not(.pair-confirm-screen) #pilot>.start-welcome{grid-column:1;grid-row:3;margin:0;align-self:start}
-  html.start-screen:not(.pair-confirm-screen) #pilot>.start-connect{grid-column:2;grid-row:2/4;align-self:center}
+  html.start-screen:not(.pair-confirm-screen) .start-heading.has-install{--welcome-brand-height:54px}
+  html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-logo-frame .welcome-mark{font-size:22px;margin:3px auto}
+  html.start-screen:not(.pair-confirm-screen) .start-heading.has-install .welcome-header-actions button{height:54px;min-height:54px}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.welcome-middle{grid-column:1;grid-row:2;align-self:stretch;justify-content:center}
+  html.start-screen:not(.pair-confirm-screen) #pilot>.start-connect{grid-column:2;grid-row:2;align-self:center}
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -1386,7 +1399,7 @@ let hideTVChords=false,pairChallenge=null;
 // The author's support page.
 const SUPPORT_URL="https://suppi.pl/seengapp";
 function renderWelcome(){
-  const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","O"));logoTitle.append(el("span","welcome-name","seeng.app"));const brandCopy=el("div","welcome-brand-copy");brandCopy.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));brand.append(mark,brandCopy);const actions=el("div","welcome-header-actions");actions.append(languageButton());if(window.seengCanInstall&&window.seengCanInstall()){const install=btn(I18n.lang()==="pl"?"Instaluj":"Install","welcome-install-small",()=>window.seengInstall());install.type="button";const glyph=el("span","install-glyph","↓");glyph.setAttribute("aria-hidden","true");install.prepend(glyph);actions.append(install)}heading.append(brand,actions);
+  const heading=el("div","start-heading"),brand=el("div","start-brand"),logoTitle=el("h1"),logo=el("img","start-logo");logo.src="/seeng-logo.png";logo.alt="seeng.app";logo.width=1200;logo.height=1200;const mark=el("span","welcome-logo-frame");mark.append(el("span","welcome-mark","ee"),el("span","welcome-mark","O"));logoTitle.append(el("span","welcome-name","seeng.app"));const brandCopy=el("div","welcome-brand-copy");brandCopy.append(logoTitle,el("p","brand-tagline","Zobacz i śpiewaj"));brand.append(mark,brandCopy);const actions=el("div","welcome-header-actions");actions.append(languageButton());if(window.seengCanInstall&&window.seengCanInstall()){heading.classList.add("has-install");const install=btn(I18n.lang()==="pl"?"Instaluj":"Install","welcome-install-small",()=>window.seengInstall());install.type="button";const glyph=el("span","install-glyph","↓");glyph.setAttribute("aria-hidden","true");install.prepend(glyph);actions.append(install)}heading.append(brand,actions);
   if(pairChallenge){
     // Avoid the welcome area and the first-step instructions while the
     // pending connection waits for its second code.
@@ -1432,7 +1445,8 @@ function renderWelcome(){
     visual.append(svg(icon));item.append(visual,el("span",null,I18n.text(label)));features.append(item);
   });
   c.append(open,panel,local);
-  pi.append(heading,features,welcome,c);
+  const middle=el("div","welcome-middle");middle.append(features,welcome);
+  pi.append(heading,middle,c);
 }
 let v4KeyOpen=false,v4Tab="click";
 const v4Tracks=[
