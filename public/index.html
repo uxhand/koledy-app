@@ -1431,6 +1431,7 @@ function addPlaybackModes(card){
   panels.set("click",clickPanel);panels.set("backing",backingPanel);
   function paint(){
     const backing=v4Tab==="backing";
+    const audioIcon=ui.audio?.querySelector("svg");if(audioIcon)audioIcon.innerHTML=ICON[backing?"music":"metronome"];
     clickSettings.className=backing?"v4-track v4-click-settings":"v4-click-settings";
     clickLabel.textContent=backing?"Metronom":"Dźwięk metronomu";
     clickMute.hidden=!backing;
@@ -1477,7 +1478,7 @@ function renderPilot(){
 
   const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
-  const m=ibtn("metronome","On/Off","sound-toggle",toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
+  const m=ibtn(v4Tab==="backing"?"music":"metronome","On/Off","sound-toggle",toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
   const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();
   
   const bd=btn("REF x2",null,()=>{

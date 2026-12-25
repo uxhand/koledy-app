@@ -80,12 +80,15 @@ Object.assign(sandbox,{el,btn:button,ibtn:(icon,label,cls,fn)=>button(label,cls,
 sandbox.document={createElementNS:(ns,type)=>el(type)};
 vm.runInContext(get("const ICON={","function ibtn(")+get("function addPlaybackModes(","function renderPilot("),sandbox);
 const card=el("div","card"),shared=el("div","transport");
+const audioToggleIcon=el("svg");sandbox.ui.audio={querySelector:n=>n==="svg"?audioToggleIcon:null};
+const iconFor=name=>vm.runInContext("ICON["+JSON.stringify(name)+"]",sandbox);
+
 card.append(shared);sandbox.addPlaybackModes(card);
 const [tabs,transport,clickPanel,backingPanel]=card.children;
 const [clickTab,backingTab]=tabs.children;
-assert.equal(transport,shared);assert.equal(clickTab.attrs["aria-selected"],"true");assert(backingPanel.hidden);
+assert.equal(transport,shared);assert.equal(clickTab.attrs["aria-selected"],"true");assert(backingPanel.hidden);assert.equal(audioToggleIcon.innerHTML,iconFor("metronome"));
 const settings=clickPanel.children[0];assert(settings.className.includes("v4-click-settings"));
-backingTab.onclick();
+backingTab.onclick();assert.equal(audioToggleIcon.innerHTML,iconFor("music"));
 assert.equal(backingTab.attrs["aria-selected"],"true");assert.equal(clickTab.attrs["aria-selected"],"false");assert(clickPanel.hidden);assert(!backingPanel.hidden);assert.equal(card.children[1],shared);assert.equal(backingPanel.children[0].children[1],settings);assert.equal(clickPanel.children.length,0);
 const clickMute=settings.children[0].children[0],melodyMute=backingPanel.children[0].children[2].children[0].children[0];
 assert(clickMute.className.includes("v4-speaker"));assert.equal(melodyMute.className,"v4-speaker");
@@ -96,6 +99,6 @@ for(const mute of [clickMute,melodyMute]){
  mute.onclick();assert.notEqual(mute.attrs["aria-pressed"],enabled);assert.notEqual(mute.children[0].innerHTML,icon);
  mute.onclick();assert.equal(mute.attrs["aria-pressed"],enabled);assert.equal(mute.children[0].innerHTML,icon);
 }
-backingTab.events.keydown({key:"ArrowLeft",preventDefault(){}});
+backingTab.events.keydown({key:"ArrowLeft",preventDefault(){}});assert.equal(audioToggleIcon.innerHTML,iconFor("metronome"));
 assert.equal(clickTab.attrs["aria-selected"],"true");assert(clickTab.focused);assert.equal(card.children[1],shared);assert.equal(clickPanel.children[0],settings);
 console.log("V4 shared player and tab state checks passed");
