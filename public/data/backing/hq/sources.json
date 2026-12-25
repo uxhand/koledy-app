@@ -578,5 +578,115 @@
     "ext": "wav",
     "instrument": "glockenspiel",
     "size": 492418
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_f.wav",
+    "sha": "82964f15bb0ca3d34dbdfdd43ad0148f9d8767af",
+    "id": "violin-57",
+    "pitch": 57,
+    "ext": "wav",
+    "instrument": "violin",
+    "size": 2864482
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav",
+    "sha": "6b1bcdf57513dd089a2172adc0ddbac4a335b3a0",
+    "id": "violin-64",
+    "pitch": 64,
+    "ext": "wav",
+    "instrument": "violin",
+    "size": 2416566
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav",
+    "sha": "3155c72c1f9ea1518ddb6c1a20eb5c0a094bd537",
+    "id": "violin-69",
+    "pitch": 69,
+    "ext": "wav",
+    "instrument": "violin",
+    "size": 2488526
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav",
+    "sha": "269658d510e82345227ac10d22f928cfae428c99",
+    "id": "violin-76",
+    "pitch": 76,
+    "ext": "wav",
+    "instrument": "violin",
+    "size": 2365174
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_f.wav",
+    "sha": "eebb9f220dc2a93557acc849d5dd3273b8f0ff8f",
+    "id": "violin-81",
+    "pitch": 81,
+    "ext": "wav",
+    "instrument": "violin",
+    "size": 1986834
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_f.wav",
+    "sha": "26855bca28a7be29386cbd6db56d2ae6f7c3b66c",
+    "id": "violin-88",
+    "pitch": 88,
+    "ext": "wav",
+    "instrument": "violin",
+    "size": 2363554
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+    "sha": "a77d940699042d211e6e329d2331d95ca76842c8",
+    "id": "pizzicato-47",
+    "pitch": 47,
+    "ext": "wav",
+    "instrument": "pizzicato",
+    "size": 890366
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+    "sha": "65b06f53a4d2c449f38b30a22aeea6bf1ce814af",
+    "id": "pizzicato-53",
+    "pitch": 53,
+    "ext": "wav",
+    "instrument": "pizzicato",
+    "size": 662600
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/pizzT/pizzT_C3_v1_RR1.wav",
+    "sha": "0e8a8a7eadd8ea2b5f009f70fd4b1c2e325ec137",
+    "id": "pizzicato-60",
+    "pitch": 60,
+    "ext": "wav",
+    "instrument": "pizzicato",
+    "size": 704396
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/pizzT/pizzT_G3_v1_RR1.wav",
+    "sha": "3e51a603e5395b476a41ebdcf91e2b6902fe5bfd",
+    "id": "pizzicato-67",
+    "pitch": 67,
+    "ext": "wav",
+    "instrument": "pizzicato",
+    "size": 746396
+  },
+  {
+    "repo": "sgossner/VSCO-2-CE",
+    "path": "Strings/Cello Section/pizzT/pizzT_D4_v1_RR1.wav",
+    "sha": "d431933dfc477cab274a7ba5e17bbad5ab68f768",
+    "id": "pizzicato-74",
+    "pitch": 74,
+    "ext": "wav",
+    "instrument": "pizzicato",
+    "size": 246806
   }
 ]

@@ -133,7 +133,7 @@ const audio={currentTime:10,createBuffer(ch,n,rate){return {duration:n/rate,getC
  assert.equal(tracks.length,4);assert.deepEqual(Array.from(tracks.find(t=>t.id==="bass").options),["Kontrabas","Synth Bass"]);
  const arp=tracks.find(t=>t.id==="arpeggio");
  assert(tracks.find(t=>t.id==="melody").options.includes("Dzwonki"));
- assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Dzwonki"]);
+ assert(arp.enabled);assert.equal(arp.instrument,"Gitara");assert.deepEqual(Array.from(arp.options),["Gitara","Dzwonki","Pizzicato"]);
  const timeline=ctx.buildScoreTimeline(g,b=>1),options={context:audio,song:g,timeline,tracks,output:{},position:0,limit:timeline.boundaries[0],tempo:g.bpm/60,transpose:0};
  B.schedule(options);const initial=created.length;assert(initial>0);
  B.schedule(options);assert.equal(created.length,initial,"no double-scheduling");

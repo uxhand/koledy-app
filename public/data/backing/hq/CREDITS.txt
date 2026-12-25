@@ -1,6 +1,6 @@
 SEENG V5 — źródła nagrań instrumentów
 
-Flet, kontrabas pizzicato, smyczki (sekcje wiolonczel i skrzypiec), dzwonki orkiestrowe (glockenspiel), bongosy (metronom):
+Flet, kontrabas pizzicato, smyczki (sekcje wiolonczel i skrzypiec), dzwonki orkiestrowe (glockenspiel), bongosy (metronom), skrzypce solo arco vibrato (Lily Lyons) i sekcja wiolonczel pizzicato:
 VSCO 2 Community Edition — Versilian Studios and contributors.
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 https://github.com/sgossner/VSCO-2-CE

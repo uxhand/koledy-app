@@ -125,6 +125,7 @@ button{touch-action:manipulation;min-width:0}
 .stopbtn:active,.stopbtn.flash{background:#e14c56;color:white;box-shadow:0 0 0 3px #e14c5655}
 button.introbtn{background:#355f8b;border-color:#729fcd;color:#fff}
 button.introbtn[aria-pressed="true"]{background:#a9d1f6;border-color:#b9dfff;color:#14273c}
+button.introbtn[data-pending="true"]{outline:2px dashed #e6c97e;outline-offset:-4px}
 .preview-transport>.introbtn{gap:5px}
 .preview-transport>.introbtn svg{width:18px;height:18px}
 @media(max-width:380px){main{padding-inline:8px}.card{padding:10px}.grid3,.tempo{gap:6px}.tempo{padding:7px}.hd{flex-wrap:wrap}}
@@ -331,8 +332,8 @@ html.start-screen:not(.pair-confirm-screen) main{padding-top:40px;padding-left:2
 .key-card .key-meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:44px}.key-card .key-meter>.meter-info{justify-content:center;text-align:left}.key-card .key-meter .v4-key-toggle{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;padding:0;margin:0;display:grid;place-items:center;position:relative;justify-self:end;transform:none}.key-card .v4-key-toggle::after{content:"";display:block;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);border-radius:1px}.key-card .v4-key-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(225deg)}.key-card .v4-key-toggle:active{transform:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<link rel="stylesheet" href="/data/interlude.css?v=1">
-<script src="/data/i18n.js?v=31"></script><script src="/data/interlude.js?v=5"></script><script src="/data/qr-scanner.js?v=2"></script>
+<link rel="stylesheet" href="/data/interlude.css?v=2">
+<script src="/data/i18n.js?v=32"></script><script src="/data/interlude.js?v=6"></script><script src="/data/qr-scanner.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#151F37"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -372,7 +373,7 @@ window.addEventListener('load',function(){if('serviceWorker' in navigator&&mobil
 </main>
 <script src="/data/songs.js?v=v5-6"></script>
 <script src="/data/timeline.js?v=musicxml-3"></script>
-<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=14"></script><script src="/data/audio-cast.js?v=5"></script>
+<script src="/data/bongos.js?v=1"></script><script src="/data/backing/scores.js?v=2"></script><script src="/data/backing/engine.js?v=15"></script><script src="/data/audio-cast.js?v=5"></script>
 <script>
 const IDX=["C","C#","D","D#","E","F","F#","G","G#","A","B","H"];
 const SS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
@@ -443,6 +444,7 @@ function heart(song,onChange){
  b.onclick=()=>{toggleFavorite(song.id);paint();if(onChange)onChange()};paint();return b;
 }
 let edit=false,pos=null,eNote="C",eSharp=false,eKind="",hist=[];
+let introPending=null,nextBarAudioAt=0;
 let playing=false,counting=false,starting=false,audioEnabled=true,nabij=true,intro=false,held=false,y=0,last=0,raf=0,timer=null,gen=0,ctx=null,taps=[];
 const storageKey="koledy-song-settings-musicxml-v1";
 let savedSongs={};
@@ -490,7 +492,7 @@ function apply(){
   const inIntro=showIntroPanel(),showCountdown=counting||interludeRemaining>0&&playing||inIntro;
   if(inIntro){
     const now=Date.now();ov.className="ov s interlude";
-    InterludeView.paint(ov,1,metroPulseAt,metroPulsePeriod||60000/bpm,now,{kind:"intro",running:held&&metroPulseAt>0,pulseStartAt:metroFirstPulseAt});
+    InterludeView.paint(ov,1,metroPulseAt,metroPulsePeriod||60000/bpm,now,{kind:"intro",running:held&&metroPulseAt>0,pulseStartAt:metroFirstPulseAt,beatCount:primaryBeats(),pulseIndex:metroPulseIndex});
   }else if(ov.__interludeView?.kind==="intro"&&ov.__interludeView.title.parentNode===ov){ov.className="ov";ov.textContent=""}
   if(showCountdown){const top=InterludeView.align(sc,lines,musicalLine(),tv,inIntro?1:0);if(top!==null)y=top}
   else InterludeView.clearLayout(sc);
@@ -685,7 +687,7 @@ function clickJanczary(t){
   kg.gain.setValueAtTime(.3,t);kg.gain.exponentialRampToValueAtTime(.001,t+.15);
   k.connect(kg);kg.connect(dest);k.start(t);k.stop(t+.16);
 }
-let metroPulseAt=0,metroPulsePeriod=0,metroFirstPulseAt=0,countInAnchor=null;
+let metroPulseAt=0,metroPulsePeriod=0,metroFirstPulseAt=0,metroPulseIndex=0,countInAnchor=null;
 function displayedMeter(){return Backing.playbackMeter(K.find(s=>s.id===cur)).join("/")}
 function primaryBeats(){return beats===6?2:beats}
 function barDurationMs(){return 60000*beatLength()/(bpm*(beats===6?1.5:1))}
@@ -696,13 +698,13 @@ function paintCountIn(){
  if(!counting)return;
  const now=Date.now(),pulseAt=metroPulseAt||countInAnchor?.at||now;
  ov.className="ov s interlude";
- InterludeView.paint(ov,countInRemaining(now),pulseAt,metroPulsePeriod||60000/bpm,now,{kind:"countIn",meter:displayedMeter(),beatCount:primaryBeats()});
+ InterludeView.paint(ov,countInRemaining(now),pulseAt,metroPulsePeriod||60000/bpm,now,{kind:"countIn",meter:displayedMeter(),beatCount:primaryBeats(),pulseIndex:metroPulseIndex,pulseStartAt:metroFirstPulseAt});
  apply();raf=requestAnimationFrame(paintCountIn);
 }
 function flash(k,g){
   if(g!==gen)return;
   // The main beat (quarter, or dotted quarter in 6/8), at its audible time.
-  if(beats!==6||k%3===0){metroPulseAt=Date.now()+currentClickDelay()*1000;metroPulsePeriod=60000/bpm;if(!metroFirstPulseAt)metroFirstPulseAt=metroPulseAt}
+  if(beats!==6||k%3===0){metroPulseAt=Date.now()+currentClickDelay()*1000;metroPulsePeriod=60000/bpm;metroPulseIndex=beats===6?Math.floor(k%6/3):k%beats;if(!metroFirstPulseAt)metroFirstPulseAt=metroPulseAt}
   const i=k%beats;
   dots.forEach((d,j)=>d.classList.toggle("on",j===i));
   if(counting)countInAnchor={remaining:Math.max(0,2-k/beats),at:Date.now()+currentClickDelay()*1000,barMs:barDurationMs()};
@@ -711,7 +713,8 @@ const retiringAudio=new Set();
 function disconnectAudio(bus){bus.output.disconnect();bus.delay.disconnect();bus.input.disconnect();retiringAudio.delete(bus)}
 function stopClicks(drain=false){
   Backing.reset(drain);
-  clearInterval(timer);timer=null;gen++;metroPulseAt=0;metroPulsePeriod=0;metroFirstPulseAt=0;
+  clearInterval(timer);timer=null;gen++;metroPulseAt=0;metroPulsePeriod=0;metroFirstPulseAt=0;metroPulseIndex=0;nextBarAudioAt=0;
+  if(introPending){introPending=null;paintIntro()}
   if(!drain)for(const bus of retiringAudio)disconnectAudio(bus);
   const buses=[transportAudio,clickAudio,countInAudio];transportAudio=clickAudio=countInAudio=null;
   for(const bus of buses){
@@ -729,7 +732,7 @@ function startClicks(total,after,fn){
   const g=++gen;let bt=0,ph=0,next=ctx.currentTime+.1,pattern=null;
   // Even without count-in, align the beginning of the score with the
   // first scheduled click rather than starting the backing 100ms early.
-  if(after===0&&fn)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000));
+  if(after===0&&fn){const at=next;setTimeout(()=>{if(g===gen)fn(at,g)},Math.max(0,(at-ctx.currentTime)*1000))}
   timer=setInterval(()=>{
     while(bt<total&&next<ctx.currentTime+.2){
       const k=bt,t=next,compound=beats===6,countInBeat=counting&&bt<after;
@@ -743,9 +746,11 @@ function startClicks(total,after,fn){
         const bongoHit=!countInBeat&&subdivision==="eighth"?((compound?k+ph:ph)%2===0?"low":"high"):undefined;
         click(t,ph>0?.45:k%beats===0?1:.8,(countInBeat?countInAudio:clickAudio).input,bongoHit);
       }
-      if(compound||ph===0)setTimeout(()=>flash(k+(compound?ph:0),g),Math.max(0,(t-ctx.currentTime)*1000));
+      const downbeat=ph===0&&k%beats===0;
+      if(downbeat){nextBarAudioAt=t;if(introPending)armIntroGate()}
+      if(compound||ph===0){const pulse=k+(compound?ph:0);setTimeout(()=>{if(g!==gen)return;flash(pulse,g);if(downbeat)commitIntroAtBar(t,g)},Math.max(0,(t-ctx.currentTime)*1000))}
       next+=60/bpm*((pattern[ph+1]??1)-pattern[ph]);
-      if(++ph>=pattern.length){ph=0;bt+=compound?3:1;if(bt===after)setTimeout(()=>{if(g===gen)fn()},Math.max(0,(next-ctx.currentTime)*1000))}
+      if(++ph>=pattern.length){ph=0;bt+=compound?3:1;if(bt===after){const at=next;setTimeout(()=>{if(g===gen&&fn)fn(at,g)},Math.max(0,(at-ctx.currentTime)*1000))}}
     }
     scheduleBacking();
     if(bt>=total){clearInterval(timer);timer=null}
@@ -791,7 +796,7 @@ function paintInterludeButton(){
 function paintInterlude(){
   const now=Date.now();
   ov.className="ov s interlude";
-  InterludeView.paint(ov,interludeRemaining/beatLength(),metroPulseAt||now,metroPulsePeriod||60000/bpm,now,{meter:displayedMeter(),totalBars:interludeTotalBars});
+  InterludeView.paint(ov,interludeRemaining/beatLength(),metroPulseAt||now,metroPulsePeriod||60000/bpm,now,{meter:displayedMeter(),totalBars:interludeTotalBars,beatCount:primaryBeats(),pulseIndex:metroPulseIndex,pulseStartAt:metroFirstPulseAt});
   apply();
 }
 function tick(ts){
@@ -910,7 +915,7 @@ function startTransport(){
   const chosen=selectedStart;stopAll(true);selectedStart=chosen;if(chosen>=0&&lines[chosen]){scoreBeats=lineStart(chosen);y=readY-lines[chosen].offsetTop;apply()}
   keepScreen=true;requestScreenWake();
   if(intro){held=true;startClicks(Infinity,-1,null);tickIntro();pushTV(true);return}
-  const go=()=>{starting=false;counting=false;countInAnchor=null;cancelAnimationFrame(raf);ov.className="ov";ov.textContent="";if(intro){held=true;tickIntro()}else startScroll();pushTV(true)};
+  const go=(at,g)=>{commitIntroAtBar(at,g);if(!starting&&!counting)return;starting=false;counting=false;countInAnchor=null;cancelAnimationFrame(raf);ov.className="ov";ov.textContent="";if(intro){held=true;tickIntro()}else startScroll();pushTV(true)};
   if(nabij){counting=true;countInAnchor={remaining:2,at:Date.now()+100+currentClickDelay()*1000,barMs:barDurationMs()};startClicks(Infinity,beats*2,go);paintCountIn();pushTV(true)}
   else {starting=true;startClicks(Infinity,0,go)}
 }
@@ -927,7 +932,7 @@ function resetRegularClickRoute(){
 function resetBackingRoute(){
   Backing.reset();
   for(const bus of retiringAudio)if(bus.kind==="backing")disconnectAudio(bus);
-  if(transportAudio){disconnectAudio(transportAudio);transportAudio=makeTransportAudio("backing")}
+  if(transportAudio){disconnectAudio(transportAudio);transportAudio=makeTransportAudio("backing");if(introPending)armIntroGate()}
 }
 function toggleBackingClick(){
   backingClickEnabled=!backingClickEnabled;
@@ -947,31 +952,71 @@ function toggleAudio(){
   if(!audioEnabled){resetRegularClickRoute();resetBackingRoute()}
   if(audioEnabled&&ctx)ctx.resume();
 }
+// A pending toggle is committed by the shared audio clock, not a second timer.
+function armIntroGate(){
+  const gain=transportAudio?.input?.gain;
+  if(!gain||!ctx)return;
+  const now=ctx.currentTime;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(1,now);
+  if(introPending?.target&&nextBarAudioAt>introPending.at&&nextBarAudioAt>=now)gain.setValueAtTime(0,nextBarAudioAt);
+}
+function pauseBackingAtBar(){
+  if(!transportAudio)return;
+  const bus=transportAudio;
+  if(bus.input.gain){bus.input.gain.cancelScheduledValues(ctx.currentTime);bus.input.gain.setValueAtTime(0,ctx.currentTime)}
+  // Retain already buffered sound through the user's delay and room tail.
+  Backing.reset();transportAudio=makeTransportAudio("backing");
+  retiringAudio.add(bus);setTimeout(()=>{if(retiringAudio.has(bus))disconnectAudio(bus)},2000);
+}
 function paintIntro(){
-  const state=String(intro);
-  if(ui.intro)ui.intro.setAttribute("aria-pressed",state);
-  document.getElementById("previewIntro").setAttribute("aria-pressed",state);
+  const pending=!!introPending;
+  for(const button of [ui.intro,document.getElementById("previewIntro")]){
+    if(!button)continue;
+    button.setAttribute("aria-pressed",String(intro));button.setAttribute("data-pending",String(pending));
+    const label=pending?"Wstęp – zmiana od następnego taktu":"Wstęp muzyczny";
+    button.title=I18n.text(label);button.setAttribute("aria-label",I18n.text(label));
+  }
 }
 function tickIntro(){
   if(!held||!intro)return;
   apply();raf=requestAnimationFrame(tickIntro);
 }
-function toggleIntro(){
-  intro=!intro;paintIntro();
-  if(!intro&&held){
-    held=false;cancelAnimationFrame(raf);ov.className="ov";ov.textContent="";
+function skipIntroInterlude(){
+  // If the intro paused on a section change, it replaces that interlude.
+  const boundary=timeline.boundaries.find(n=>Math.abs(n-scoreBeats)<.05);
+  if(boundary!==undefined){scoreBeats=boundary;interludeDone.add(boundary)}
+  interludeRemaining=0;
+}
+function commitIntroAtBar(at,g){
+  if(g!==gen||!introPending||at<=introPending.at)return;
+  const target=introPending.target;introPending=null;
+  if(target){
+    if(playing){
+      const boundaryTime=performance.now()+(at-ctx.currentTime)*1000;
+      tick(Math.max(last,boundaryTime));
+      if(!playing){paintIntro();return}
+    }
+    skipIntroInterlude();
+    if(v4Tab==="backing")pauseBackingAtBar();
+    intro=true;held=true;playing=false;starting=false;counting=false;countInAnchor=null;
+    cancelAnimationFrame(raf);tickIntro();
+  }else if(held){
+    intro=false;held=false;skipIntroInterlude();cancelAnimationFrame(raf);
+    ov.className="ov";ov.textContent="";
     startScroll(true);
-  }else if(intro&&(playing||counting)){
-    if(v4Tab==="backing")resetBackingRoute();
-    const wasCounting=counting;
-    held=true;playing=false;counting=false;countInAnchor=null;cancelAnimationFrame(raf);interludeRemaining=0;
-    if(wasCounting||timer===null)startClicks(Infinity,-1,null);
-    tickIntro();
-  }else{
-    if(!intro){y=selectedStart>=0&&lines[selectedStart]?tv.clientWidth*.025-lines[selectedStart].offsetTop:y0}
-    apply();
   }
-  pushTV(true);
+  paintIntro();pushTV(true);
+}
+function toggleIntro(){
+  if(timer!==null&&(playing||held||counting||starting)){
+    const target=!(introPending?introPending.target:intro);
+    introPending=target===intro?null:{target,at:ctx.currentTime};
+    armIntroGate();paintIntro();return;
+  }
+  intro=!intro;introPending=null;paintIntro();
+  if(!intro)y=selectedStart>=0&&lines[selectedStart]?tv.clientWidth*.025-lines[selectedStart].offsetTop:y0;
+  apply();pushTV(true);
 }
 function toggleNabij(){nabij=!nabij;ui.nabij.setAttribute("aria-pressed",String(nabij))}
 
@@ -1298,7 +1343,7 @@ const v4Tracks=[
   ["melody","Melodia",["Flet","Fortepian","Skrzypce","Obój","Dzwonki"],80,true],
   ["chords","Akordy",["Rhodes","Fortepian","Gitara","Organy","Smyczki"],65,true],
   ["bass","Bas",["Kontrabas","Synth Bass"],75,true],
-  ["arpeggio","Arpeggio",["Gitara","Dzwonki"],55,true]
+  ["arpeggio","Arpeggio",["Gitara","Dzwonki","Pizzicato"],55,true]
 ].map(([id,name,options,volume,enabled])=>({id,name,options,volume,instrument:options[0],enabled,arpeggio:id==="arpeggio"}));
 function addPlaybackModes(card){
   const tabs=el("div","v4-tabs"),buttons=new Map(),panels=new Map();
@@ -1401,7 +1446,7 @@ function renderPilot(){
   const c2=el("div","card playback-card"),r5=el("div","grid3 playback-options"),r4=el("div","grid3 transport-controls");
   const nb=btn("Nabicie",null,toggleNabij);nb.setAttribute("aria-pressed",String(nabij));ui.nabij=nb;
   const m=ibtn("metronome","On/Off","sound-toggle",toggleAudio);m.setAttribute("aria-pressed",String(audioEnabled));ui.audio=m;
-  const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();wi.title="Wstęp muzyczny: po naciśnięciu Start działa wybrany tryb, a tekst i nuty czekają. Naciśnij Wstęp ponownie, aby rozpocząć śpiew.";wi.setAttribute("aria-label","Wstęp muzyczny – bez uruchamiania tekstu i nut");
+  const wi=ibtn("pause","Wstęp","introbtn",toggleIntro);ui.intro=wi;paintIntro();
   
   const bd=btn("REF x2",null,()=>{
     // Preserve the line currently at the reading position, including its pixel offset.
@@ -1574,7 +1619,7 @@ function pushTV(force){
   const now=Date.now(),inInterlude=playing&&interludeRemaining>0,inCount=counting,inIntro=showIntroPanel(),showCountdown=inInterlude||inCount||inIntro;
   const remainingBars=inCount?countInRemaining(now):inInterlude?interludeRemaining/beatLength():0;
   const interlude=inInterlude?InterludeView.barsLeft(remainingBars,interludeTotalBars):0,countIn=inCount?InterludeView.barsLeft(remainingBars,2):0;
-  const meter=displayedMeter(),overlayText=inIntro?"♫ Wstęp muzyczny aktywny":inCount?"♫ Nabicie "+meter+" · "+countIn+" / 2 takty":inInterlude?"♫ Przygrywka "+meter+" · "+interlude+" / "+interludeTotalBars+" takty":ov.textContent;
+  const meter=displayedMeter(),overlayText=inIntro?"Wstęp":inCount?"Nabicie · Takt "+(3-countIn)+" z 2":inInterlude?"Przygrywka · Takt "+(interludeTotalBars-interlude+1)+" z "+interludeTotalBars:ov.textContent;
   const castId=tvCast?tvCast.requestId():"";
   const cue=playing&&!showCountdown?currentLyricCue():null;
   const activeLine=showCountdown?-1:cue?cue.active:selectedStart;
@@ -1591,7 +1636,7 @@ function pushTV(force){
     msg.interludeAt=inCount&&countInAnchor&&remainingBars>=2&&now<countInAnchor.at?countInAnchor.at:now;
     msg.interludeBarMs=inCount&&countInAnchor?countInAnchor.barMs:barDurationMs();
     msg.interludePulseAt=metroPulseAt||(inCount?countInAnchor?.at||now:now);msg.interludePulsePeriod=metroPulsePeriod||60000/bpm;
-    if(inIntro)msg.introPulseStartAt=metroFirstPulseAt;
+    msg.introPulseStartAt=metroFirstPulseAt;msg.interludePulseIndex=metroPulseIndex;
   }
   if(force||h!==lastH)msg.h=tree;
   lastH=h;lastM=m;

@@ -6,7 +6,7 @@ let beatTick=null,clicks=[],disconnected=[],busy=0,nextBus=0,backingResets=0,cal
 const param=()=>({value:0,cancelScheduledValues(){},setTargetAtTime(v){this.value=v}});
 const ctx={currentTime:0,resume(){}};
 const sandbox={
- ctx,transportAudio:null,clickAudio:null,countInAudio:null,previewClickGain:null,retiringAudio:new Set(),v4Tab:"click",audioEnabled:true,backingClickEnabled:true,clickVolume:75,beats:4,subdivision:"quarter",counting:false,bpm:120,gen:0,timer:null,ui:{},
+ ctx,introPending:null,nextBarAudioAt:0,commitIntroAtBar(){},transportAudio:null,clickAudio:null,countInAudio:null,previewClickGain:null,retiringAudio:new Set(),v4Tab:"click",audioEnabled:true,backingClickEnabled:true,clickVolume:75,beats:4,subdivision:"quarter",counting:false,bpm:120,gen:0,timer:null,ui:{},
  makeTransportAudio(kind){return {input:++nextBus,kind,output:{gain:param()}}},disconnectAudio(bus){disconnected.push(bus.input);sandbox.retiringAudio.delete(bus)},
  Backing:{reset(){backingResets++},scoreFor(){return {tracks:{melody:[[0,1,60]]}}}},scheduleBacking(){},cancelBackingStart(){},paintInterludeButton(){},prepareBacking(){},paintBackingStatus(){},songNow(){return {}},setTimeout(fn,delay){callbacks.push({fn,delay})},setInterval(fn){beatTick=fn;return ++busy},clearInterval(){beatTick=null},
  stopClicks(){sandbox.gen++;for(const bus of [sandbox.transportAudio,sandbox.clickAudio,sandbox.countInAudio])if(bus)sandbox.disconnectAudio(bus);sandbox.transportAudio=sandbox.clickAudio=sandbox.countInAudio=null},click(t,soft,input,bongoHit){clicks.push({t,soft,input,bongoHit})},flash(){}

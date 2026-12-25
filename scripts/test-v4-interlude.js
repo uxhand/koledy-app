@@ -16,16 +16,22 @@ const V=ctx.window.InterludeView,now=10000;
 for(const total of [2,4]){
  const overlay=new Element(),clock=V.clock({interlude:total,interludeTotalBars:total,interludeRemainingBars:total,interludeAt:now,interludeBarMs:3000,meter:"3/4",beats:3,bpm:60},now);
  assert.equal(clock.remaining,total);assert.equal(clock.options.totalBars,total);
- V.paintClock(overlay,clock,now);assert.equal(overlay.__interludeView.items.length,total);assert.equal(overlay.__interludeView.label.textContent,"Pozostało: "+total+" takty");
- V.paintClock(overlay,clock,now+3000);assert.equal(overlay.__interludeView.items[0].className,"done");
+ V.paintClock(overlay,clock,now);assert.equal(overlay.__interludeView.items.length,3);assert.equal(overlay.__interludeView.label.textContent,"Takt 1 z "+total);assert.equal(overlay.__interludeView.title.textContent,"Przygrywka");
+ V.paintClock(overlay,clock,now+1000);assert.equal(overlay.__interludeView.items[1].className,"current");
+ V.paintClock(overlay,clock,now+2000);assert.equal(overlay.__interludeView.items[2].className,"current");
+ V.paintClock(overlay,clock,now+3000);assert.equal(overlay.__interludeView.items[0].className,"current");assert.equal(overlay.__interludeView.label.textContent,"Takt 2 z "+total);
 }
+const compound=new Element(),compoundClock=V.clock({interlude:2,interludeTotalBars:2,interludeRemainingBars:2,interludeAt:now,interludeBarMs:2000,interludePulseAt:now+200,interludePulseIndex:0,introPulseStartAt:now+200,meter:"6/8",beats:6,bpm:60},now);
+V.paintClock(compound,compoundClock,now);assert.equal(compound.__interludeView.items.length,2);assert(compound.__interludeView.items.every(x=>x.className===""));
+V.paintClock(compound,compoundClock,now+200);assert.equal(compound.__interludeView.items[0].className,"current");
+V.paintClock(compound,compoundClock,now+1200);assert.equal(compound.__interludeView.items[1].className,"current");
 assert.equal(V.clock({interlude:4},now).options.totalBars,4,"legacy four-bar message");
 assert.equal(V.clock({countIn:2,interludeTotalBars:4},now).options.totalBars,2,"count-in unchanged");
 assert.equal(V.clock({introActive:true,interludeTotalBars:4},now).options.totalBars,1);
 const overlay=new Element(),pilot=vm.createContext({
  playing:true,dragPointer:null,last:0,bpm:60,beats:4,v4Tab:"backing",timeline:{boundaries:[4,40],duration:100},
  beatLength(){return pilot.beats===6?3:pilot.beats},ov:overlay,requestAnimationFrame(){return 1},apply(){},showSyncedWindow(){},stopClicks(){},releaseScreenWake(){},
- metroPulseAt:0,metroPulsePeriod:1000,displayedMeter(){return pilot.beats+"/4"},InterludeView:V,
+ metroPulseAt:0,metroPulsePeriod:1000,metroPulseIndex:0,metroFirstPulseAt:0,primaryBeats(){return pilot.beats===6?2:pilot.beats},displayedMeter(){return pilot.beats+"/4"},InterludeView:V,
  ui:{interlude:new Element()},I18n:{text:s=>s}
 });
 vm.runInContext(get("let scoreBeats=0;","function startScroll("),pilot);
@@ -36,7 +42,7 @@ for(const meter of [3,4])for(const mode of ["click","backing"]){
  assert.equal(pilot.ui.interlude.textContent,"Przygrywka "+total+" takty");
  assert.equal(vm.runInContext("interludeTotalBars",pilot),total);
  assert.equal(vm.runInContext("interludeRemaining",pilot),meter*total);
- assert.equal(overlay.__interludeView.items.length,total);
+ assert.equal(overlay.__interludeView.items.length,meter);
  // Switching tabs during an interlude doesn't shorten/extend that interlude.
  pilot.v4Tab=mode==="click"?"backing":"click";
  vm.runInContext("tick(2000)",pilot);
