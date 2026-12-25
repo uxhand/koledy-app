@@ -19,8 +19,8 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  const source=nodes.filter(n=>n.type==="source"),melody=source.map(n=>n.links[0].links[0]).find(n=>Math.abs(n.gain.value-.8*.34)<1e-8);
  assert(melody);assert.equal(melody.links.length,2);
  const dry=melody.links.find(n=>n.type==="gain"),pre=melody.links.find(n=>n.type==="delay");
- assert.equal(dry.gain.value,.9);assert.equal(pre.delayTime.value,.012);
- const wet=nodes.find(n=>n.gain?.value===.1&&n.links.includes(output));assert(wet);
+ assert.equal(dry.gain.value,.8);assert.equal(pre.delayTime.value,.012);
+ const wet=nodes.find(n=>n.gain?.value===.2&&n.links.includes(output));assert(wet);
  const dryTracks=source.map(n=>n.links[0].links[0]).filter(n=>n!==melody);
  assert(dryTracks.length>=2&&dryTracks.every(n=>n.links.length===1&&n.links[0]===output));
  // The complete live graph must be acyclic, not merely have gains below 1.
@@ -36,11 +36,11 @@ const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelDa
  function pathDelay(n){return (n.delayTime?.value||0)+Math.max(0,...(n.links||[]).map(pathDelay))}
  assert(pathDelay(melody)<1.5);
  const before=nodes.length;B.schedule(config);assert.equal(nodes.length,before,"plate reused during playback");
- const plate=nodes.filter(n=>n.type==="delay"||n.type==="lowpass"||n.type==="highpass"||n.gain?.value===.1||n.gain?.value===.9);
+ const plate=nodes.filter(n=>n.type==="delay"||n.type==="lowpass"||n.type==="highpass"||n.gain?.value===.2||n.gain?.value===.8);
  B.reset();assert(plate.every(n=>n.disconnected),"stop disposes the complete plate network");
  // A missing audio feature must preserve dry playback.
  delete audio.createDelay;const start=nodes.length;B.schedule(config);
  const fallback=nodes.slice(start).filter(n=>n.type==="source").map(n=>n.links[0].links[0]);
  assert(fallback.length&&fallback.every(n=>n.links.length===1&&n.links[0]===output));B.reset();
- console.log("Melody-only plate: 10% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
+ console.log("Melody-only plate: 20% wet, acyclic bounded 1.5s reflections, reuse, stop cleanup and fallback verified (silent mocks).");
 })().catch(e=>{console.error(e);process.exit(1)});

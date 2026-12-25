@@ -17,7 +17,7 @@
     const delay=seconds=>{const n=keep(context.createDelay(1.6));n.delayTime.value=seconds;return n};
     const filter=(type,hz)=>{const n=keep(context.createBiquadFilter());n.type=type;n.frequency.value=hz;n.Q.value=.707;return n};
     try{
-      const rt60=1.5,mix=.10,dry=gain(1-mix),wet=gain(mix);
+      const rt60=1.5,mix=.20,dry=gain(1-mix),wet=gain(mix);
       const pre=delay(.012),hp=filter("highpass",170),lp=filter("lowpass",6500);
       pre.connect(hp);hp.connect(lp);
       let diffuse=lp;
