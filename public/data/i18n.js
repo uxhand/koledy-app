@@ -4,6 +4,13 @@
   var key="koledy-language-v3",manual=false,lang=/^pl(?:-|$)/i.test(navigator.language||navigator.userLanguage||"pl")?"pl":"en",listeners=[];
   try{var saved=localStorage.getItem(key);if(saved==="pl"||saved==="en"){lang=saved;manual=true;}}catch(e){}
   var strings={
+    "Zainstaluj seeng.app":"Install seeng.app",
+    "Więcej miejsca na tekst, akordy i nuty! Dodaj seeng.app do ekranu głównego i korzystaj z aplikacji bez pasków przeglądarki.":"More space for lyrics, chords and sheet music! Add seeng.app to your home screen and use the app without browser toolbars.",
+    "Może później":"Maybe later",
+    "Zainstaluj aplikację":"Install app",
+    "Naciśnij Udostępnij, wybierz „Do ekranu głównego” (lub „Do ekranu początkowego”), włącz „Otwórz jako aplikację internetową”, jeśli dostępne, i potwierdź „Dodaj”. Następnie otwórz seeng.app z ekranu głównego.":"Tap Share, choose Add to Home Screen, enable Open as Web App if available, and confirm Add. Then open seeng.app from your home screen.",
+    "Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Jeśli tej opcji nie ma, otwórz seeng.app w Chrome.":"Open the browser menu (⋮) and choose Install app or Add to Home Screen. If these options are missing, open seeng.app in Chrome.",
+    "W Safari naciśnij Udostępnij, wybierz „Do ekranu początkowego”, włącz „Otwórz jako aplikację internetową”, jeśli dostępne, i naciśnij „Dodaj”.":"In Safari, tap Share, choose Add to Home Screen, enable Open as Web App if available, and tap Add.",
     "Kolędy":"Christmas carols","Kolędy – telewizor":"Christmas carols – TV","Kolędy – pilot":"Christmas carols – controller",
     "Dołącz do muzykowania":"Join the music","Wybierz, do czego chcesz używać tego urządzenia.":"Choose how to use this device.",
     "URZĄDZENIE STERUJĄCE · WYMAGANE":"CONTROLLER · REQUIRED","DODATKOWE EKRANY · OPCJONALNE":"EXTRA SCREENS · OPTIONAL",
