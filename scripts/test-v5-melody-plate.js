@@ -1,0 +1,40 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const dir=path.join(__dirname,"../public/data/backing"),bank=JSON.parse(fs.readFileSync(path.join(dir,"instruments.json")));
+const ctx=vm.createContext({window:{},setTimeout,clearTimeout,atob:s=>Buffer.from(s,"base64").toString("binary"),fetch:async()=>({ok:true,json:async()=>bank})});
+vm.runInContext(fs.readFileSync(path.join(dir,"engine.js"),"utf8"),ctx);
+const B=ctx.window.Backing;
+ctx.window.BackingScores={test:{sourceHash:"mock",measureStarts:[0],tracks:{melody:[[0,1,69]],chords:[[0,1,48]],bass:[[0,1,40]]}}};
+const nodes=[],param=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},cancelScheduledValues(){},setTargetAtTime(v){this.value=v}});
+function node(type){const n={type,links:[],connect(dst){this.links.push(dst)},disconnect(){this.links=[];this.disconnected=true}};nodes.push(n);return n}
+const audio={currentTime:0,createBuffer(ch,n,r){return{duration:n/r,getChannelData:()=>new Float32Array(n)}},
+ createGain(){return Object.assign(node("gain"),{gain:param()})},
+ createDelay(){return Object.assign(node("delay"),{delayTime:param()})},
+ createBiquadFilter(){return Object.assign(node("filter"),{frequency:param(),Q:param()})},
+ createBufferSource(){return Object.assign(node("source"),{playbackRate:param(),start(){},stop(){}})}};
+(async()=>{
+ await B.initBank(audio); const output=node("output"),song={score:"test",sourceHash:"mock",measureStarts:[0],meter:[4,4]},timeline={lines:[{start:0,end:1,sourceStart:0,sourceEnd:1,verse:0}]};
+ const tracks=[{id:"melody",enabled:true,volume:80,instrument:"Skrzypce"},{id:"chords",enabled:true,volume:65,instrument:"Fortepian"},{id:"bass",enabled:true,volume:75,instrument:"Kontrabas"},{id:"arpeggio",enabled:true,volume:55,instrument:"Gitara"}];
+ const config={context:audio,song,timeline,tracks,output,position:0,limit:1,tempo:1,transpose:0};
+ B.schedule(config);
+ const source=nodes.filter(n=>n.type==="source"),melody=source.map(n=>n.links[0].links[0]).find(n=>Math.abs(n.gain.value-.8*.34)<1e-8);
+ assert(melody);assert.equal(melody.links.length,2);
+ const dry=melody.links.find(n=>n.type==="gain"),pre=melody.links.find(n=>n.type==="delay");
+ assert.equal(dry.gain.value,.9);assert.equal(pre.delayTime.value,.012);
+ const wet=nodes.find(n=>n.gain?.value===.1&&n.links.includes(output));assert(wet);
+ const dryTracks=source.map(n=>n.links[0].links[0]).filter(n=>n!==melody);
+ assert(dryTracks.length>=2&&dryTracks.every(n=>n.links.length===1&&n.links[0]===output));
+ for(const seconds of [.0311,.0437,.0593,.0719]){
+  const d=nodes.find(n=>n.delayTime?.value===seconds);assert(d);
+  const damping=d.links.find(n=>n.type==="lowpass");assert(damping.frequency.value===4800);
+  const feedback=damping.links[0];assert(feedback.gain.value<1&&Math.abs(feedback.gain.value-Math.pow(10,-3*seconds/1.5))<1e-8);
+  assert(feedback.links.includes(d));
+ }
+ const before=nodes.length;B.schedule(config);assert.equal(nodes.length,before,"plate reused during playback");
+ const plate=nodes.filter(n=>n.type==="delay"||n.type==="lowpass"||n.type==="highpass"||n.gain?.value===.1||n.gain?.value===.9);
+ B.reset();assert(plate.every(n=>n.disconnected),"stop disposes the complete plate network");
+ // A missing audio feature must preserve dry playback.
+ delete audio.createDelay;const start=nodes.length;B.schedule(config);
+ const fallback=nodes.slice(start).filter(n=>n.type==="source").map(n=>n.links[0].links[0]);
+ assert(fallback.length&&fallback.every(n=>n.links.length===1&&n.links[0]===output));B.reset();
+ console.log("Melody-only plate: 10% wet, stable 1.5s feedback, reuse, stop cleanup and fallback verified (silent mocks).");
+})().catch(e=>{console.error(e);process.exit(1)});

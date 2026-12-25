@@ -6,6 +6,42 @@
   let bank=null,loading=null,state="idle",audioContext=null;
   let plan=null,source=null,layout=null,plannedRhythm=null,plannedBassPulse=null,voices=new Set(),gains=new Map(),scheduled=new Set(),route=null;
   const voiceTracks=new WeakMap();
+  let plateNodes=[];
+  // Medium plate-style reverb: process the existing melody signal only.
+  // Three all-pass diffusers feed a damped delay tank; no generated source.
+  function connectMelodyPlate(context,input,output){
+    if(typeof context.createDelay!=="function"||typeof context.createBiquadFilter!=="function"){input.connect(output);return []}
+    const nodes=[];
+    const keep=node=>{nodes.push(node);return node};
+    const gain=value=>{const n=keep(context.createGain());n.gain.value=value;return n};
+    const delay=seconds=>{const n=keep(context.createDelay(.2));n.delayTime.value=seconds;return n};
+    const filter=(type,hz)=>{const n=keep(context.createBiquadFilter());n.type=type;n.frequency.value=hz;n.Q.value=.707;return n};
+    try{
+      const rt60=1.5,mix=.10,dry=gain(1-mix),wet=gain(mix);
+      const pre=delay(.012),hp=filter("highpass",170),lp=filter("lowpass",6500);
+      pre.connect(hp);hp.connect(lp);
+      let diffuse=lp;
+      for(const seconds of [.0047,.0091,.0133]){
+        const d=delay(seconds),feedback=gain(.65),direct=gain(-.65),tap=gain(1-.65*.65),sum=gain(1);
+        diffuse.connect(d);diffuse.connect(direct);direct.connect(sum);
+        d.connect(feedback);feedback.connect(d);d.connect(tap);tap.connect(sum);
+        diffuse=sum;
+      }
+      for(const seconds of [.0311,.0437,.0593,.0719]){
+        const d=delay(seconds),damping=filter("lowpass",4800);
+        const feedback=gain(Math.pow(10,-3*seconds/rt60)),tap=gain(.25);
+        diffuse.connect(d);d.connect(damping);damping.connect(feedback);feedback.connect(d);
+        d.connect(tap);tap.connect(wet);
+      }
+      // Connect the live input last, so a failed effect never breaks playback.
+      dry.connect(output);wet.connect(output);input.connect(dry);input.connect(pre);
+      return nodes;
+    }catch(e){
+      try{input.disconnect()}catch{}
+      for(const node of nodes)try{node.disconnect()}catch{}
+      input.connect(output);return [];
+    }
+  }
   function scoreFor(song){
     if(!song)return null;
     const score=root.BackingScores?.[song.score];
@@ -177,10 +213,11 @@
   }
   function trackLevel(track,id){return (track?.enabled?Math.max(0,Math.min(1,track.volume/100)):0)*(levels[id]||0)}
   function reset(drain=false){
-    const oldVoices=voices,oldGains=gains;voices=new Set();gains=new Map();scheduled=new Set();route=null;
+    const oldVoices=voices,oldGains=gains,oldPlate=plateNodes;voices=new Set();gains=new Map();plateNodes=[];scheduled=new Set();route=null;
     const dispose=()=>{
       for(const src of oldVoices){try{src.stop()}catch{}}
       for(const gain of oldGains.values()){try{gain.disconnect()}catch{}}
+      for(const node of oldPlate){try{node.disconnect()}catch{}}
       oldVoices.clear();oldGains.clear();
     };
     if(drain)setTimeout(dispose,1500);else dispose();
@@ -247,7 +284,7 @@
     }
     if(route!==output){
       reset();route=output;
-      for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);gain.connect(output);gains.set(track.id,gain)}
+      for(const track of tracks){if(!names.includes(track.id))continue;const gain=context.createGain();gain.gain.value=trackLevel(track,track.id);if(track.id==="melody")plateNodes=connectMelodyPlate(context,gain,output);else gain.connect(output);gains.set(track.id,gain)}
     }
     const horizon=Math.min(limit,position+tempo*.13),time=context.currentTime+.012;
     const events=interlude?interludeEvents(score,interlude.barBeats,interlude.totalBars):plan;
