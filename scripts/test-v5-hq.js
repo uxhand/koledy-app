@@ -50,5 +50,19 @@ async function test(fail){
  assert.equal(made.length,before+1);
  assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(note-zone.root+zone.tune/100)/12))<1e-9,"arpeggio bells use additional octave for HQ and fallback");
  B.reset();
+ // Strict G4 threshold after transposition, for both bass instruments and HQ fallback.
+ for(const instrument of ["Kontrabas","Gitara basowa"]){
+  const patch=failed===instrument?old.patches[instrument]:manifest.instruments[instrument].zones;
+  for(const [written,transpose,expected] of [[66,0,66],[67,0,67],[68,0,56],[67,1,56],[68,-1,67],[76,0,64]]){
+   const fixture={sourceHash:"bass-range",measureStarts:[0],tracks:{bass:[[0,1,written]]}};
+   c.window.BackingScores["bass-range"]=fixture;
+   const before=made.length;
+   B.schedule({context:ctx,song:{...song,score:"bass-range",sourceHash:"bass-range"},timeline,tracks:[{id:"bass",enabled:true,volume:75,instrument}],output:{},position:0,limit:1,tempo:1,transpose});
+   assert.equal(made.length,before+1);
+   const z=patch.reduce((a,b)=>Math.abs(b.anchor-expected)<Math.abs(a.anchor-expected)?b:a);
+   assert(Math.abs(made.at(-1).playbackRate.value-Math.pow(2,(expected-z.root+z.tune/100)/12))<1e-9,"bass octave reduction only strictly above G4 after transposition");
+   B.reset();
+  }
+ }
 }
 (async()=>{await test();await test("rhodes.bin");await test("glockenspiel.bin");await test("organ.bin");await test("violin.bin");await test("pizzicato.bin");await test("electricbass.bin");console.log("79 HQ sample ranges, eleven replacement patches, original instruments and per-instrument fallback verified.")})().catch(e=>{console.error(e);process.exit(1)});

@@ -243,7 +243,10 @@
     if(!patch?.length)return;
     // Arpeggio glockenspiel is an additional octave above the melody glockenspiel.
     // Organ stays one octave above the score.
-    const note=event.note+transpose+(track.instrument==="Dzwonki"?(event.track==="arpeggio"?36:24):track.instrument==="Organy"?12:0),zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
+    let note=event.note+transpose+(track.instrument==="Dzwonki"?(event.track==="arpeggio"?36:24):track.instrument==="Organy"?12:0);
+    // Bass only: notes strictly above G4 (g razkreślne, MIDI 67) sound 8va lower.
+    if(event.track==="bass"&&note>67)note-=12;
+    const zone=patch.reduce((a,b)=>Math.abs(b.anchor-note)<Math.abs(a.anchor-note)?b:a),s=bank.buffers[zone.sample];
     if(!s)return;
     const start=Math.max(event.start,position),end=Math.min(event.end,limit);
     const duration=(end-start)/tempo;
