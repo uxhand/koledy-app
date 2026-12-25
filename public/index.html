@@ -1180,7 +1180,7 @@ function renderLibrary(){
     c.append(h,L,navRow());pi.append(c);return;
   }
   c.classList.add("library-picker");
-  const header=el("div","hd");header.append(el("span","ttl2","Wybierz kolędę"));
+  const header=el("div","hd");header.append(el("span","ttl2","Wybierz piosenkę"));
   if(s0)header.append(btn("Wróć","sm",closeLibrary));
   const lab=el("label","lbl","Szukaj w bibliotece ("+catalogSongs().length+" kolęd)"),inp=document.createElement("input");
   inp.type="search";inp.className="search";inp.value=q;inp.placeholder="tytuł lub fragment tekstu";
