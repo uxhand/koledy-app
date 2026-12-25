@@ -14,7 +14,7 @@
     "Graj z nut dostosowanych do Twojego instrumentu.":"Play sheet music adapted to your instrument.",
     "Dodatkowe ekrany synchronizują się automatycznie z pilotem.":"Extra screens sync automatically with the controller.",
     "Brak zaproszenia. Możesz rozpocząć nową sesję.":"No invitation. You can start a new session.",
-    "Wybierz kolędę":"Choose a song","Zmień piosenkę":"Change song","Wybrana kolęda":"Selected song","Wróć":"Back",
+    "Wybierz piosenkę":"Choose a song","Zmień piosenkę":"Change song","Wybrana kolęda":"Selected song","Wróć":"Back",
     "Polskie kolędy":"Polish carols","Światowe kolędy":"Christmas Carols & Songs","Wybierz katalog":"Choose a catalog",
     "tytuł lub fragment tekstu":"title or lyrics","Nie masz jeszcze ulubionych. Wyłącz filtr i dotknij serduszka przy utworze.":"No favorites yet. Turn off the filter and tap a song’s heart.",
     "Nie znaleziono. Sprawdź pisownię albo wpisz fragment tekstu.":"No results. Check the spelling or try a line of lyrics.",
